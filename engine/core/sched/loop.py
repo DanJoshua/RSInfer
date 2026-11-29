@@ -1,3 +1,4 @@
+# Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 """The scheduler's step loop: requests in, plans out to every rank, results back, tokens out.
 
 The structure follows mini-sglang (9a91cfa, MIT, see LICENSE.mini-sglang): a prefill batch if one
@@ -1122,12 +1123,13 @@ class Scheduler:
         """What can run, and each domain's view of it."""
         kinds: dict[int, tuple[Kind, Request, int]] = {}
         views = [_View() for _ in self.domains]
+        single_domain = len(views) == 1
         queued = [0] * len(self.domains)
         for request in self.table.entries():
             if request.row is not None:
                 dom = self._domain(request.row)
                 views[dom].free_rows -= 1
-                if not request.finished():
+                if not single_domain and not request.finished():
                     rem = len(request.prompt_tokens) - (request.computed + tokens.get(request.input.request, 0))
                     if rem > 0:
                         queued[dom] += rem
@@ -1142,6 +1144,9 @@ class Scheduler:
             if request.row is not None:
                 view = views[self._domain(request.row)]
                 planned = request.computed + tokens.get(rid, 0)
+            elif single_domain:
+                view = views[0]
+                planned = self.ledgers[0].match(rid, request.prompt_tokens) if view.free_rows > 0 else 0
             else:
                 domain, planned = self._route(request, views, room, queued)
                 view = views[domain]
@@ -1174,7 +1179,7 @@ class Scheduler:
         extent = self._extent(len(prompt), request.input.max_tokens)
         balance = self.balance_prefill()
         open_ = [d for d, view in enumerate(views) if view.free_rows > 0 and
-                 (len(views) == 1 or self.ledgers[d].fits(extent))]
+                 self.ledgers[d].fits(extent)]
         if not open_:
             domain = (max(range(len(room)), key=lambda d: (-queued[d], room[d], -d))
                       if balance else max(range(len(room)), key=lambda d: (room[d], -d)))
@@ -1445,7 +1450,12 @@ class Scheduler:
                 step.next_tokens.append(-1)
             else:
                 step.from_previous.append(0)
-                step.tokens.extend(request.prompt_tokens[planned:planned + n])
+                chunk = request.prompt_tokens[planned:planned + n]
+                if isinstance(chunk, memoryview) and chunk.format == "q" and chunk.c_contiguous:
+                    # Copy the packed i64 column without boxing each prompt token.
+                    step.tokens.frombytes(chunk.cast("B"))
+                else:
+                    step.tokens.extend(chunk)
                 step.prefills += 1
                 step.prefill_rows.add(row)
                 # the draft model's extend takes the token after the chunk (BatchPlan.next_tokens)

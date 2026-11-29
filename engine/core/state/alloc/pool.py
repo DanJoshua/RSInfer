@@ -1,3 +1,4 @@
+# Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 """Basic non-caching accounting, adapted from mini-sglang TableManager/CacheManager.
 
 Source: mini-sglang 9a91cfa, MIT (LICENSE.mini-sglang). Retains free-slot allocation
@@ -56,11 +57,27 @@ class Free:
         yield from range(self.fresh)
         yield from self.returned
 
-    def pop(self) -> int:
-        if self.returned:
-            return self.returned.pop()
-        self.fresh -= 1
-        return self.fresh
+    def take(self, count: int) -> list[int] | None:
+        """Take items in stack order, or leave the pool untouched if it is short."""
+        if count <= 0:
+            return []
+        if count > len(self):
+            return None
+        if count == 1:
+            if self.returned:
+                return [self.returned.pop()]
+            self.fresh -= 1
+            return [self.fresh]
+        reused = min(count, len(self.returned))
+        items: list[int] = []
+        if reused:
+            items = self.returned[-reused:]
+            del self.returned[-reused:]
+            items.reverse()
+        previous_fresh = self.fresh
+        self.fresh -= count - reused
+        items.extend(range(previous_fresh - 1, self.fresh - 1, -1))
+        return items
 
     def extend(self, items: Iterable[int]) -> None:
         self.returned.extend(items)
@@ -110,16 +127,11 @@ class Pool:
     def reusable(self, block_hashes: Sequence[int], limit: int) -> int:
         return 0  # prefix caching is off, just as in mini-sglang's NaivePrefixCache
 
-    def _allocate(self, n: int) -> list[int] | None:
-        if n > len(self.free):
-            return None
-        return [self.free.pop() for _ in range(n)]
-
     def admit(self, request: int, block_hashes: Sequence[int], length: int, new_tokens: int,
               step: int) -> Admitted | None:
         if request in self.holdings or length:
             raise ValueError("request already admitted or prefix caching was requested")
-        items = self._allocate(self.count(new_tokens))
+        items = self.free.take(self.count(new_tokens))
         if items is None:
             return None
         self.holdings[request] = Holding(items)
@@ -131,7 +143,7 @@ class Pool:
         return max(0, self.count(holding.position + new_tokens) - len(holding.items))
 
     def take(self, request: int, n: int) -> list[int] | None:
-        items = self._allocate(n)
+        items = self.free.take(n)
         if items is not None:
             holding = self.holdings[request]
             holding.items.extend(items)

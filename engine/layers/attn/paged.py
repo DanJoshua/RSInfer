@@ -1,3 +1,4 @@
+# Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 # Copyright 2023-2026 SGLang Team
 # SPDX-License-Identifier: Apache-2.0
 """The backend of the paged attention kernels (``attn.paged_extend@1``, ``attn.paged_decode@1``):
@@ -20,6 +21,7 @@ runs, and every later replay is planned in ``prepare``.
 
 from __future__ import annotations
 
+from array import array
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any
@@ -88,12 +90,18 @@ class PagedAttnBackend:
         self.verify_metadata: dict[int, Metadata] = {}
         self.operators_version = -1
         """The kernel resolution the operators were made by (``Kernels.version``)."""
+        self._stage_i64: torch.Tensor | None = None
+        self._stage_indptr: torch.Tensor | None = None
+        self._stage_cursor = 0
 
     def release_graphs(self) -> None:
         self.graph_metadata.clear()
         self.verify_metadata.clear()
         self.graph_buffers.clear()
         self.kv_indices_buffer = None
+        self._stage_i64 = None
+        self._stage_indptr = None
+        self._stage_cursor = 0
         self.operators = {key: op for key, op in self.operators.items() if key[0] != GRAPH}
         self.forward_metadata = None
         self.generation += 1
@@ -116,12 +124,38 @@ class PagedAttnBackend:
             assert m.req_pool_indices is not None and m.seq_lens is not None
             # init_forward_metadata_replay_cuda_graph: a padded lane is the padding row, index 0,
             # with one token, so it reads and writes the padding slot only.
-            pad = key.bucket - len(rows)
+            size = key.bucket
+            pad = size - len(rows)
             lengths = [int(p) + 1 for p in plan.positions.values()] + [1] * pad
-            m.req_pool_indices.copy_(on_device(torch.tensor(rows + [0] * pad, dtype=torch.int64), device))
-            m.kv_indptr_cpu = indptr_of(lengths)
-            m.kv_indptr.copy_(on_device(m.kv_indptr_cpu, device))
-            m.seq_lens.copy_(on_device(torch.tensor(lengths, dtype=torch.int64), device))
+            if device.type == "cuda":
+                if self._stage_i64 is None or self._stage_i64.shape[2] < size:
+                    cap = max(size, 64)
+                    self._stage_i64 = torch.empty((8, 2, cap), dtype=torch.int64, pin_memory=True)
+                    self._stage_indptr = torch.empty((8, cap + 1), dtype=torch.int32, pin_memory=True)
+                assert self._stage_indptr is not None
+                slot = self._stage_cursor
+                self._stage_cursor = (slot + 1) & 7
+                pin_req = self._stage_i64[slot, 0, :size]
+                pin_seq = self._stage_i64[slot, 1, :size]
+                pin_indptr = self._stage_indptr[slot, :size + 1]
+                req_vals = rows + [0] * pad if pad else rows
+                indptr_vals = array("i", [0])
+                acc = 0
+                for length in lengths:
+                    acc += length
+                    indptr_vals.append(acc)
+                pin_req.copy_(torch.frombuffer(array("q", req_vals), dtype=torch.int64))
+                pin_seq.copy_(torch.frombuffer(array("q", lengths), dtype=torch.int64))
+                pin_indptr.copy_(torch.frombuffer(indptr_vals, dtype=torch.int32))
+                m.req_pool_indices.copy_(pin_req, non_blocking=True)
+                m.seq_lens.copy_(pin_seq, non_blocking=True)
+                m.kv_indptr_cpu = pin_indptr
+                m.kv_indptr.copy_(pin_indptr, non_blocking=True)
+            else:
+                m.req_pool_indices.copy_(on_device(torch.tensor(rows + [0] * pad, dtype=torch.int64), device))
+                m.kv_indptr_cpu = indptr_of(lengths)
+                m.kv_indptr.copy_(on_device(m.kv_indptr_cpu, device))
+                m.seq_lens.copy_(on_device(torch.tensor(lengths, dtype=torch.int64), device))
             # The slot lists and each lane's slot to store at, one kernel (SGLang's
             # create_flashinfer_kv_indices_triton, with the last slot of each row added).
             self.kernels(m.table, KV_INDICES)(req_to_token, m.req_pool_indices, m.seq_lens, m.kv_indptr, m.kv_indices,

@@ -1,0 +1,62 @@
+{
+  "chunked-896": {
+    "base": {
+      "count": 12,
+      "ttft_ms": 95.39166,
+      "plan_ms": 0.4592255,
+      "worker_ms": 87.9740595
+    },
+    "after": {
+      "count": 12,
+      "ttft_ms": 89.0384555,
+      "plan_ms": 0.4313105,
+      "worker_ms": 81.7358435
+    }
+  },
+  "concurrent-64": {
+    "base": {
+      "count": 10,
+      "ttft_ms": 124.9563135,
+      "plan_ms": 0.221363,
+      "worker_ms": 62.747881500000005
+    },
+    "after": {
+      "count": 10,
+      "ttft_ms": 118.9652265,
+      "plan_ms": 0.2308645,
+      "worker_ms": 64.9810805
+    }
+  },
+  "concurrent-96": {
+    "base": {
+      "count": 10,
+      "ttft_ms": 119.89022299999999,
+      "plan_ms": 0.22306399999999998,
+      "worker_ms": 62.230273499999996
+    },
+    "after": {
+      "count": 10,
+      "ttft_ms": 110.1150735,
+      "plan_ms": 0.212391,
+      "worker_ms": 49.850536
+    }
+  },
+  "concurrent-896": {
+    "base": {
+      "count": 10,
+      "ttft_ms": 125.736167,
+      "plan_ms": 0.5849420000000001,
+      "worker_ms": 116.667683
+    },
+    "after": {
+      "count": 10,
+      "ttft_ms": 116.362594,
+      "plan_ms": 0.5427425,
+      "worker_ms": 108.29887149999999
+    }
+  },
+  "concurrent_wave_ms": {
+    "base": 272.60177,
+    "after": 262.831491
+  }
+}

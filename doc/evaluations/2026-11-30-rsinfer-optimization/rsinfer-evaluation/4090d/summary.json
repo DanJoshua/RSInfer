@@ -1,0 +1,164 @@
+{
+  "serial_4096": {
+    "runs": [
+      {
+        "run": 0,
+        "variant": "base",
+        "requests": 8,
+        "ttft_p50_ms": 149.623897,
+        "ttft_p95_ms": 154.185625,
+        "generated_tokens_per_s": 22.08210286076893,
+        "scheduler_ms": 34.158894,
+        "worker_ms": 1068.798631,
+        "worker_gap_p50_ms": 2.804589
+      },
+      {
+        "run": 1,
+        "variant": "after",
+        "requests": 8,
+        "ttft_p50_ms": 146.884026,
+        "ttft_p95_ms": 150.469953,
+        "generated_tokens_per_s": 22.392660082375084,
+        "scheduler_ms": 26.142437,
+        "worker_ms": 1061.796265,
+        "worker_gap_p50_ms": 2.758439
+      },
+      {
+        "run": 2,
+        "variant": "after",
+        "requests": 8,
+        "ttft_p50_ms": 137.850095,
+        "ttft_p95_ms": 143.3291,
+        "generated_tokens_per_s": 24.26823847800347,
+        "scheduler_ms": 21.705928,
+        "worker_ms": 998.94234,
+        "worker_gap_p50_ms": 1.663739
+      },
+      {
+        "run": 3,
+        "variant": "base",
+        "requests": 8,
+        "ttft_p50_ms": 147.5921395,
+        "ttft_p95_ms": 151.265722,
+        "generated_tokens_per_s": 22.25262208556887,
+        "scheduler_ms": 34.068224,
+        "worker_ms": 1063.085922,
+        "worker_gap_p50_ms": 2.80416
+      }
+    ],
+    "output_differences": {
+      "0-3": 0,
+      "1-2": 0,
+      "0-1": 0,
+      "3-2": 0
+    }
+  },
+  "concurrent_4096": {
+    "runs": [
+      {
+        "run": 0,
+        "variant": "base",
+        "requests": 48,
+        "ttft_p50_ms": 624.3071255,
+        "ttft_p95_ms": 1045.663867,
+        "generated_tokens_per_s": 56.806697626103855,
+        "scheduler_ms": 213.638187,
+        "worker_ms": 5620.171233,
+        "worker_gap_p50_ms": 2.831938
+      },
+      {
+        "run": 1,
+        "variant": "after",
+        "requests": 48,
+        "ttft_p50_ms": 621.992829,
+        "ttft_p95_ms": 1058.42923,
+        "generated_tokens_per_s": 56.49225377061443,
+        "scheduler_ms": 146.41837,
+        "worker_ms": 5614.555475,
+        "worker_gap_p50_ms": 2.797211
+      },
+      {
+        "run": 2,
+        "variant": "after",
+        "requests": 48,
+        "ttft_p50_ms": 585.241435,
+        "ttft_p95_ms": 963.176064,
+        "generated_tokens_per_s": 61.40574315068456,
+        "scheduler_ms": 123.320394,
+        "worker_ms": 5299.726445,
+        "worker_gap_p50_ms": 2.696037
+      },
+      {
+        "run": 3,
+        "variant": "base",
+        "requests": 48,
+        "ttft_p50_ms": 627.7209685,
+        "ttft_p95_ms": 1056.16785,
+        "generated_tokens_per_s": 56.01917042067734,
+        "scheduler_ms": 216.88378,
+        "worker_ms": 5629.724298,
+        "worker_gap_p50_ms": 2.814305
+      }
+    ],
+    "output_differences": {
+      "0-3": 0,
+      "1-2": 1,
+      "0-1": 0,
+      "3-2": 1
+    }
+  },
+  "weka": {
+    "runs": [
+      {
+        "run": 0,
+        "variant": "base",
+        "requests": 32,
+        "ttft_p50_ms": 562.9384729999999,
+        "ttft_p95_ms": 1051.972591,
+        "generated_tokens_per_s": 125.30054452173331,
+        "scheduler_ms": 125.014142,
+        "worker_ms": 3305.736485,
+        "worker_gap_p50_ms": 2.8236334999999997
+      },
+      {
+        "run": 1,
+        "variant": "after",
+        "requests": 32,
+        "ttft_p50_ms": 429.214249,
+        "ttft_p95_ms": 714.002601,
+        "generated_tokens_per_s": 145.71274674455447,
+        "scheduler_ms": 93.828584,
+        "worker_ms": 2903.996251,
+        "worker_gap_p50_ms": 2.795576
+      },
+      {
+        "run": 2,
+        "variant": "after",
+        "requests": 32,
+        "ttft_p50_ms": 441.64787,
+        "ttft_p95_ms": 670.519226,
+        "generated_tokens_per_s": 152.91241358234836,
+        "scheduler_ms": 82.955842,
+        "worker_ms": 2753.830023,
+        "worker_gap_p50_ms": 2.7223335
+      },
+      {
+        "run": 3,
+        "variant": "base",
+        "requests": 32,
+        "ttft_p50_ms": 441.4065775,
+        "ttft_p95_ms": 709.661499,
+        "generated_tokens_per_s": 144.031121641634,
+        "scheduler_ms": 122.149046,
+        "worker_ms": 2851.970537,
+        "worker_gap_p50_ms": 2.807071
+      }
+    ],
+    "output_differences": {
+      "0-3": 2,
+      "1-2": 2,
+      "0-1": 3,
+      "3-2": 1
+    }
+  }
+}

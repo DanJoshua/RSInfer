@@ -1,0 +1,130 @@
+{
+  "arc": {
+    "pairs": [
+      {
+        "runs": [
+          0,
+          1
+        ],
+        "n": 256,
+        "base_correct": 204,
+        "fp8_correct": 202,
+        "lost": 5,
+        "gained": 3,
+        "delta_pp": -0.78125,
+        "paired_wave_bootstrap_95_pp": [
+          -2.734375,
+          1.171875
+        ],
+        "invalid": [
+          0,
+          0
+        ],
+        "ttft_p50_ms": [
+          64.7015995,
+          72.0031415
+        ],
+        "output_tok_s": [
+          298.901794219858,
+          309.33970082362487
+        ]
+      },
+      {
+        "runs": [
+          3,
+          2
+        ],
+        "n": 256,
+        "base_correct": 204,
+        "fp8_correct": 202,
+        "lost": 5,
+        "gained": 3,
+        "delta_pp": -0.78125,
+        "paired_wave_bootstrap_95_pp": [
+          -2.734375,
+          1.171875
+        ],
+        "invalid": [
+          0,
+          0
+        ],
+        "ttft_p50_ms": [
+          64.6548975,
+          66.4845875
+        ],
+        "output_tok_s": [
+          312.21522432822564,
+          342.50738551535187
+        ]
+      }
+    ],
+    "same_variant_prediction_disagreements": [
+      0,
+      0
+    ]
+  },
+  "retrieval": {
+    "pairs": [
+      {
+        "runs": [
+          0,
+          1
+        ],
+        "n": 64,
+        "base_correct": 64,
+        "fp8_correct": 64,
+        "lost": 0,
+        "gained": 0,
+        "delta_pp": 0.0,
+        "paired_wave_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "invalid": [
+          0,
+          0
+        ],
+        "ttft_p50_ms": [
+          582.237477,
+          647.8146764999999
+        ],
+        "output_tok_s": [
+          60.37061477253301,
+          52.99395905900396
+        ]
+      },
+      {
+        "runs": [
+          3,
+          2
+        ],
+        "n": 64,
+        "base_correct": 64,
+        "fp8_correct": 64,
+        "lost": 0,
+        "gained": 0,
+        "delta_pp": 0.0,
+        "paired_wave_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "invalid": [
+          0,
+          0
+        ],
+        "ttft_p50_ms": [
+          577.491758,
+          630.0493935
+        ],
+        "output_tok_s": [
+          59.79315770007207,
+          55.086152528888015
+        ]
+      }
+    ],
+    "same_variant_prediction_disagreements": [
+      0,
+      0
+    ]
+  }
+}

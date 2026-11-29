@@ -1,0 +1,118 @@
+{
+  "device": "cpu",
+  "torch": "2.9.1",
+  "same_pids": true,
+  "switches": [
+    {
+      "target": true,
+      "checks": {
+        "committed": true,
+        "requested_config_in_plan": true,
+        "under_one_second": false,
+        "no_drain_or_restart": true,
+        "single_stream_crossed_both_identities": false,
+        "probes_complete": true
+      },
+      "apply": {
+        "status": "committed",
+        "change_id": 2,
+        "identity": {
+          "old": "b4154fb40cdf16de",
+          "new": "c280203f97f040a7"
+        },
+        "processes": {
+          "host-a/sched/0": {
+            "config": {
+              "policy.mixed_chunk": true
+            }
+          }
+        },
+        "done": {
+          "host-a/frontend/0": {
+            "unloaded": [],
+            "loaded": [],
+            "modules_reimported": 0
+          },
+          "host-a/sched/0": {
+            "unloaded": [],
+            "loaded": [],
+            "modules_reimported": 0
+          },
+          "host-a/worker/0": {
+            "unloaded": [],
+            "loaded": [],
+            "modules_reimported": 0
+          }
+        },
+        "timings_s": {
+          "check+plan": 1.059,
+          "prepare": 0.062,
+          "pause": 0.021,
+          "execute": 0.111,
+          "commit": 0.122
+        }
+      },
+      "anchor_identities": [
+        "b4154fb40cdf16de"
+      ],
+      "probes": 62,
+      "probe_errors": []
+    },
+    {
+      "target": false,
+      "checks": {
+        "committed": true,
+        "requested_config_in_plan": true,
+        "under_one_second": false,
+        "no_drain_or_restart": true,
+        "single_stream_crossed_both_identities": true,
+        "probes_complete": true
+      },
+      "apply": {
+        "status": "committed",
+        "change_id": 3,
+        "identity": {
+          "old": "c280203f97f040a7",
+          "new": "b571c99b8ca8d122"
+        },
+        "processes": {
+          "host-a/sched/0": {
+            "config": {
+              "policy.mixed_chunk": false
+            }
+          }
+        },
+        "done": {
+          "host-a/frontend/0": {
+            "unloaded": [],
+            "loaded": [],
+            "modules_reimported": 0
+          },
+          "host-a/sched/0": {
+            "unloaded": [],
+            "loaded": [],
+            "modules_reimported": 0
+          },
+          "host-a/worker/0": {
+            "unloaded": [],
+            "loaded": [],
+            "modules_reimported": 0
+          }
+        },
+        "timings_s": {
+          "check+plan": 0.953,
+          "prepare": 0.057,
+          "pause": 0.013,
+          "execute": 0.006,
+          "commit": 0.115
+        }
+      },
+      "anchor_identities": [
+        "c280203f97f040a7",
+        "b571c99b8ca8d122"
+      ],
+      "probes": 54,
+      "probe_errors": []
+    }
+  ]
+}

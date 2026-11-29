@@ -1,0 +1,34 @@
+[
+  {
+    "variant": "after",
+    "run": 0,
+    "before": {
+      "free_mib": 9226,
+      "used_mib": 2719,
+      "temp_c": 65,
+      "util_pct": 2
+    },
+    "active": {
+      "free_mib": 9043,
+      "used_mib": 2902,
+      "temp_c": 65,
+      "util_pct": 2
+    },
+    "after_requests": {
+      "free_mib": 9011,
+      "used_mib": 2934,
+      "temp_c": 65,
+      "util_pct": 3
+    },
+    "after_stop": {
+      "free_mib": 9236,
+      "used_mib": 2709,
+      "temp_c": 65,
+      "util_pct": 2
+    },
+    "warm": {
+      "ttft_ms": 10630.041979,
+      "output": "w154 w285"
+    }
+  }
+]

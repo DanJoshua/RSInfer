@@ -1,0 +1,34 @@
+{
+  "device": "cpu",
+  "dtype": "f32",
+  "tracked_kinds": [
+    "conv",
+    "temporal"
+  ],
+  "upto": 256,
+  "mixed_counts": [
+    1,
+    97
+  ],
+  "bitwise_equal_to_row": [
+    true,
+    true
+  ],
+  "relative_to_pure_decode": [
+    1.3534169340800872e-07,
+    1.8372412569078733e-07
+  ],
+  "sampled_pure": [
+    98,
+    247
+  ],
+  "sampled_mixed": [
+    98,
+    247
+  ],
+  "checks": {
+    "exact": true,
+    "near_pure_state": true,
+    "same_token": true
+  }
+}

@@ -1,3 +1,4 @@
+# Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 """``core.sched`` with scheduling domains (``sched.domains``, doc/specs/v1-ds1017.md stage 3): ranks
 that hold different requests, each with a ledger of its own, all stepping together.
 
@@ -81,6 +82,40 @@ def test_a_domain_composes_its_own_step() -> None:
                    for epoch, plan, _ in b.workers[rank].fixture.plans_seen if epoch == e and len(plan.rows)}
                   for e in b.workers[0].fixture.received]
         assert {0: "prefill", 1: "decode"} in phases
+
+
+@pytest.mark.parametrize("balance", [False, True])
+def test_mixed_and_decode_can_share_an_epoch_across_overlapped_domains(balance: bool) -> None:
+    cfg = {**TWO, "policy.mixed_chunk": True, "sched.balance_prefill": balance}
+    active = [request(1, [1, 2, 3], 32), request(2, [4, 5, 6], 32)]
+    long = request(3, list(range(1, 50)), 4)
+    with bed(overlap=True, delay_s=0.002, token_budget=8, config=cfg) as b:
+        b.client.send(active)
+        b.run_until(lambda: all(len(b.client.outputs[r.request].tokens) >= 2 for r in active))
+        b.client.send([long])
+        b.run_until(b.finished(1, 2, 3))
+        check(b, [*active, long])
+        left, right = (w.fixture.plans_seen for w in b.workers)
+        assert [epoch for epoch, _, _ in left] == [epoch for epoch, _, _ in right]
+        assert any(p.phase == "mixed" and len(p.rows) == 2 and q.phase == "decode" and len(q.rows) == 1
+                   for (_, p, _), (_, q, _) in zip(left, right, strict=True))
+        assert served(b, 0) == {1, 3} and served(b, 1) == {2}
+
+
+@pytest.mark.parametrize("balance, third_domain", [(False, 0), (True, 1)])
+def test_mixed_domains_route_by_queued_prompt_work_when_balancing(balance: bool, third_domain: int) -> None:
+    active = [request(1, [1, 2], 24), request(2, [3, 4], 24)]
+    arriving = [request(3, list(range(1, 13)), 3), request(4, [17, 18], 3), request(5, [19, 20], 3)]
+    cfg = {**TWO, "policy.mixed_chunk": True, "sched.balance_prefill": balance}
+    with bed(overlap=True, delay_s=0.002, token_budget=16, config=cfg) as b:
+        b.client.send(active)
+        b.run_until(lambda: all(len(b.client.outputs[r.request].tokens) >= 2 for r in active))
+        b.client.send(arriving)
+        b.run_until(b.finished(1, 2, 3, 4, 5))
+        check(b, [*active, *arriving])
+        assert 3 in served(b, 0) and 4 in served(b, 1)
+        # The domains have equal row counts, but 12 versus 2 queued prompt tokens.
+        assert 5 in served(b, third_domain) and 5 not in served(b, 1 - third_domain)
 
 
 def test_each_domain_has_the_rows_and_the_items_of_its_own_ranks() -> None:

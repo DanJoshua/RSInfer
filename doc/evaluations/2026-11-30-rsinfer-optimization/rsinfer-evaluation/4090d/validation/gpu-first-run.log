@@ -1,0 +1,1114 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /root/autodl-tmp/rsinfer-ab/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /root/autodl-tmp/rsinfer-ab/after-dirb
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 41 items
+
+tests/gpu/test_cuda_graph.py::test_platform_reuses_stream_and_recovers_failed_capture PASSED [  2%]
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches PASSED [  4%]
+tests/gpu/test_cuda_graph.py::test_hf_guard_refit_and_kernel_reload PASSED [  7%]
+tests/gpu/test_cuda_graph.py::test_required_and_auto_handle_uncapturable_backend PASSED [  9%]
+tests/gpu/test_cuda_graph.py::test_a_kernel_of_another_layer_that_is_not_capturable_means_eager_under_auto PASSED [ 12%]
+tests/gpu/test_cuda_graph.py::test_graphs_that_keep_more_than_their_memory_mean_eager_under_auto PASSED [ 14%]
+tests/gpu/test_cuda_graph.py::test_the_graphs_take_nothing_from_the_state_pools PASSED [ 17%]
+tests/gpu/test_cuda_graph.py::test_candidate_failure_releases_partial_set PASSED [ 19%]
+tests/gpu/test_cuda_graph.py::test_overlap_and_repeated_rebuild_keep_outputs_and_memory PASSED [ 21%]
+tests/gpu/test_prefix_cache.py::test_a_state_kept_inside_or_at_the_end_of_a_prefill_chunk_is_the_state_computed_up_to_there PASSED [ 24%]
+tests/gpu/test_prefix_cache.py::test_a_decode_step_replayed_from_a_graph_keeps_the_states_the_eager_one_keeps PASSED [ 26%]
+tests/gpu/test_prefix_cache.py::test_a_row_restored_from_a_kept_state_continues_where_the_whole_prompt_does PASSED [ 29%]
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time ERROR [ 31%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_verify_kernels_stay_within_their_definitions[dtype0-ssm_dtype0] PASSED [ 34%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_verify_kernels_stay_within_their_definitions[dtype1-ssm_dtype1] PASSED [ 36%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_decode_kernels_stay_within_their_definitions[dtype0-ssm_dtype0] PASSED [ 39%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_decode_kernels_stay_within_their_definitions[dtype1-ssm_dtype1] PASSED [ 41%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_decode_kernels_stay_within_their_definitions[dtype2-ssm_dtype2] PASSED [ 43%]
+tests/gpu/test_real_kernels.py::test_triton_attention_glue_stays_within_its_definitions[dtype0-True] PASSED [ 46%]
+tests/gpu/test_real_kernels.py::test_triton_attention_glue_stays_within_its_definitions[dtype1-True] PASSED [ 48%]
+tests/gpu/test_real_kernels.py::test_triton_attention_glue_stays_within_its_definitions[dtype2-False] PASSED [ 51%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_prefill_kernels_stay_within_their_definitions[dtype0] PASSED [ 53%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_prefill_kernels_stay_within_their_definitions[dtype1] PASSED [ 56%]
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions PASSED [ 58%]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype0] PASSED [ 60%]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype1] PASSED [ 63%]
+tests/gpu/test_real_kernels.py::test_flashinfer_silu_and_mul_stays_within_its_definition[dtype0] PASSED [ 65%]
+tests/gpu/test_real_kernels.py::test_flashinfer_silu_and_mul_stays_within_its_definition[dtype1] PASSED [ 68%]
+tests/gpu/test_real_kernels.py::test_cuda_kv_store_stays_within_its_definition[dtype0] PASSED [ 70%]
+tests/gpu/test_real_kernels.py::test_cuda_kv_store_stays_within_its_definition[dtype1] PASSED [ 73%]
+tests/gpu/test_real_kernels.py::test_cuda_kv_store_stays_within_its_definition[dtype2] PASSED [ 75%]
+tests/gpu/test_real_kernels.py::test_triton_kv_indices_stays_within_its_definition PASSED [ 78%]
+tests/gpu/test_real_kernels.py::test_auto_runs_the_real_kernels_and_a_replayed_step_is_the_eager_step ERROR [ 80%]
+tests/gpu/test_real_kernels.py::test_a_padded_bucket_gives_the_real_rows_what_they_get_alone ERROR [ 82%]
+tests/gpu/test_real_kernels.py::test_what_the_graphs_keep_is_counted_alike_cold_and_after_a_reload ERROR [ 85%]
+tests/gpu/test_real_kernels.py::test_graphs_that_are_refused_or_only_checked_leave_nothing_in_the_backends ERROR [ 87%]
+tests/gpu/test_real_kernels.py::test_a_cache_of_another_16_bit_dtype_than_the_model_is_not_flashinfers ERROR [ 90%]
+tests/gpu/test_real_kernels.py::test_the_kernel_units_reload_under_running_requests ERROR [ 92%]
+tests/gpu/test_real_kernels.py::test_the_backends_start_when_named_as_sglang_names_them ERROR [ 95%]
+tests/gpu/test_real_kernels.py::test_flashinfer_named_for_an_fp32_model_fails_the_start[attn.backend] ERROR [ 97%]
+tests/gpu/test_real_kernels.py::test_flashinfer_named_for_an_fp32_model_fails_the_start[attn.decode_backend] ERROR [100%]
+
+==================================== ERRORS ====================================
+_ ERROR at setup of test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fbc98ce83b0>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def checkpoint(tmp_path_factory: pytest.TempPathFactory) -> Path:
+>       return make_checkpoint(tmp_path_factory, LAYERS)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_qwen38_overlap.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gpu/support.py:46: in make_checkpoint
+    subprocess.run([sys.executable, str(REPO / "deploy" / "rsinfer.py"), "checkpoint", "--config", str(src),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 1800, check = True
+popenargs = (['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config1', '--layers', ...],)
+kwargs = {'env': {'PYTHONPATH': '/root/autodl-tmp/rsinfer-ab/after-dirb/engine', 'SHELL': '/bin/bash', 'TORCH_EXTENSIONS_DIR': '/root/autodl-tmp/rsinfer-ab/torch-extensions', 'PWD': '/root/autodl-tmp/rsinfer-ab/after-dirb', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config1', '--layers', '4', '--out', '/tmp/pytest-of-root/pytest-1/ckpt1', '--dtype', 'bf16', '--seed', '1']' returned non-zero exit status 1.
+
+/root/miniconda3/lib/python3.12/subprocess.py:571: CalledProcessError
+---------------------------- Captured stderr setup -----------------------------
+Traceback (most recent call last):
+  File "/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py", line 756, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py", line 750, in main
+    return cmd_checkpoint(args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py", line 587, in cmd_checkpoint
+    return recipe_for(read_config(args.config.resolve())).checkpoint(args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/models/qwen38.py", line 102, in checkpoint
+    model = Qwen3_5ForCausalLM._from_config(hf_cfg, dtype=dtype)  # pyright: ignore[reportPrivateUsage]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 1452, in _from_config
+    model = cls(config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1674, in __init__
+    self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 109, in __init__
+    torch.empty((out_features, in_features), **factory_kwargs)
+  File "/root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 116, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.37 GiB. GPU 0 has a total capacity of 23.52 GiB of which 914.44 MiB is free. Process 71142 has 17.01 GiB memory in use. Including non-PyTorch memory, this process has 5.60 GiB memory in use. Of the allocated memory 5.20 GiB is allocated by PyTorch, and 879.50 KiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+_ ERROR at setup of test_auto_runs_the_real_kernels_and_a_replayed_step_is_the_eager_step _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fbc98ce83b0>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def checkpoint(tmp_path_factory: pytest.TempPathFactory) -> Path:
+>       return Path(os.environ["QWEN38_MODEL"]) if os.environ.get("QWEN38_MODEL") else make_checkpoint(tmp_path_factory, 4)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_real_kernels.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gpu/support.py:46: in make_checkpoint
+    subprocess.run([sys.executable, str(REPO / "deploy" / "rsinfer.py"), "checkpoint", "--config", str(src),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 1800, check = True
+popenargs = (['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', ...],)
+kwargs = {'env': {'PYTHONPATH': '/root/autodl-tmp/rsinfer-ab/after-dirb/engine', 'SHELL': '/bin/bash', 'TORCH_EXTENSIONS_DIR': '/root/autodl-tmp/rsinfer-ab/torch-extensions', 'PWD': '/root/autodl-tmp/rsinfer-ab/after-dirb', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', '4', '--out', '/tmp/pytest-of-root/pytest-1/ckpt2', '--dtype', 'bf16', '--seed', '1']' returned non-zero exit status 1.
+
+/root/miniconda3/lib/python3.12/subprocess.py:571: CalledProcessError
+---------------------------- Captured stderr setup -----------------------------
+Traceback (most recent call last):
+  File "/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py", line 756, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py", line 750, in main
+    return cmd_checkpoint(args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py", line 587, in cmd_checkpoint
+    return recipe_for(read_config(args.config.resolve())).checkpoint(args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/models/qwen38.py", line 102, in checkpoint
+    model = Qwen3_5ForCausalLM._from_config(hf_cfg, dtype=dtype)  # pyright: ignore[reportPrivateUsage]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 1452, in _from_config
+    model = cls(config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1674, in __init__
+    self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 109, in __init__
+    torch.empty((out_features, in_features), **factory_kwargs)
+  File "/root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 116, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.37 GiB. GPU 0 has a total capacity of 23.52 GiB of which 910.44 MiB is free. Process 71142 has 17.02 GiB memory in use. Including non-PyTorch memory, this process has 5.60 GiB memory in use. Of the allocated memory 5.20 GiB is allocated by PyTorch, and 879.50 KiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+_ ERROR at setup of test_a_padded_bucket_gives_the_real_rows_what_they_get_alone _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fbc98ce83b0>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def checkpoint(tmp_path_factory: pytest.TempPathFactory) -> Path:
+>       return Path(os.environ["QWEN38_MODEL"]) if os.environ.get("QWEN38_MODEL") else make_checkpoint(tmp_path_factory, 4)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_real_kernels.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gpu/support.py:46: in make_checkpoint
+    subprocess.run([sys.executable, str(REPO / "deploy" / "rsinfer.py"), "checkpoint", "--config", str(src),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 1800, check = True
+popenargs = (['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', ...],)
+kwargs = {'env': {'PYTHONPATH': '/root/autodl-tmp/rsinfer-ab/after-dirb/engine', 'SHELL': '/bin/bash', 'TORCH_EXTENSIONS_DIR': '/root/autodl-tmp/rsinfer-ab/torch-extensions', 'PWD': '/root/autodl-tmp/rsinfer-ab/after-dirb', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', '4', '--out', '/tmp/pytest-of-root/pytest-1/ckpt2', '--dtype', 'bf16', '--seed', '1']' returned non-zero exit status 1.
+
+/root/miniconda3/lib/python3.12/subprocess.py:571: CalledProcessError
+_ ERROR at setup of test_what_the_graphs_keep_is_counted_alike_cold_and_after_a_reload _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fbc98ce83b0>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def checkpoint(tmp_path_factory: pytest.TempPathFactory) -> Path:
+>       return Path(os.environ["QWEN38_MODEL"]) if os.environ.get("QWEN38_MODEL") else make_checkpoint(tmp_path_factory, 4)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_real_kernels.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gpu/support.py:46: in make_checkpoint
+    subprocess.run([sys.executable, str(REPO / "deploy" / "rsinfer.py"), "checkpoint", "--config", str(src),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 1800, check = True
+popenargs = (['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', ...],)
+kwargs = {'env': {'PYTHONPATH': '/root/autodl-tmp/rsinfer-ab/after-dirb/engine', 'SHELL': '/bin/bash', 'TORCH_EXTENSIONS_DIR': '/root/autodl-tmp/rsinfer-ab/torch-extensions', 'PWD': '/root/autodl-tmp/rsinfer-ab/after-dirb', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', '4', '--out', '/tmp/pytest-of-root/pytest-1/ckpt2', '--dtype', 'bf16', '--seed', '1']' returned non-zero exit status 1.
+
+/root/miniconda3/lib/python3.12/subprocess.py:571: CalledProcessError
+_ ERROR at setup of test_graphs_that_are_refused_or_only_checked_leave_nothing_in_the_backends _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fbc98ce83b0>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def checkpoint(tmp_path_factory: pytest.TempPathFactory) -> Path:
+>       return Path(os.environ["QWEN38_MODEL"]) if os.environ.get("QWEN38_MODEL") else make_checkpoint(tmp_path_factory, 4)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_real_kernels.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gpu/support.py:46: in make_checkpoint
+    subprocess.run([sys.executable, str(REPO / "deploy" / "rsinfer.py"), "checkpoint", "--config", str(src),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 1800, check = True
+popenargs = (['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', ...],)
+kwargs = {'env': {'PYTHONPATH': '/root/autodl-tmp/rsinfer-ab/after-dirb/engine', 'SHELL': '/bin/bash', 'TORCH_EXTENSIONS_DIR': '/root/autodl-tmp/rsinfer-ab/torch-extensions', 'PWD': '/root/autodl-tmp/rsinfer-ab/after-dirb', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', '4', '--out', '/tmp/pytest-of-root/pytest-1/ckpt2', '--dtype', 'bf16', '--seed', '1']' returned non-zero exit status 1.
+
+/root/miniconda3/lib/python3.12/subprocess.py:571: CalledProcessError
+_ ERROR at setup of test_a_cache_of_another_16_bit_dtype_than_the_model_is_not_flashinfers _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fbc98ce83b0>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def checkpoint(tmp_path_factory: pytest.TempPathFactory) -> Path:
+>       return Path(os.environ["QWEN38_MODEL"]) if os.environ.get("QWEN38_MODEL") else make_checkpoint(tmp_path_factory, 4)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_real_kernels.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gpu/support.py:46: in make_checkpoint
+    subprocess.run([sys.executable, str(REPO / "deploy" / "rsinfer.py"), "checkpoint", "--config", str(src),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 1800, check = True
+popenargs = (['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', ...],)
+kwargs = {'env': {'PYTHONPATH': '/root/autodl-tmp/rsinfer-ab/after-dirb/engine', 'SHELL': '/bin/bash', 'TORCH_EXTENSIONS_DIR': '/root/autodl-tmp/rsinfer-ab/torch-extensions', 'PWD': '/root/autodl-tmp/rsinfer-ab/after-dirb', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', '4', '--out', '/tmp/pytest-of-root/pytest-1/ckpt2', '--dtype', 'bf16', '--seed', '1']' returned non-zero exit status 1.
+
+/root/miniconda3/lib/python3.12/subprocess.py:571: CalledProcessError
+____ ERROR at setup of test_the_kernel_units_reload_under_running_requests _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fbc98ce83b0>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def checkpoint(tmp_path_factory: pytest.TempPathFactory) -> Path:
+>       return Path(os.environ["QWEN38_MODEL"]) if os.environ.get("QWEN38_MODEL") else make_checkpoint(tmp_path_factory, 4)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_real_kernels.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gpu/support.py:46: in make_checkpoint
+    subprocess.run([sys.executable, str(REPO / "deploy" / "rsinfer.py"), "checkpoint", "--config", str(src),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 1800, check = True
+popenargs = (['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', ...],)
+kwargs = {'env': {'PYTHONPATH': '/root/autodl-tmp/rsinfer-ab/after-dirb/engine', 'SHELL': '/bin/bash', 'TORCH_EXTENSIONS_DIR': '/root/autodl-tmp/rsinfer-ab/torch-extensions', 'PWD': '/root/autodl-tmp/rsinfer-ab/after-dirb', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', '4', '--out', '/tmp/pytest-of-root/pytest-1/ckpt2', '--dtype', 'bf16', '--seed', '1']' returned non-zero exit status 1.
+
+/root/miniconda3/lib/python3.12/subprocess.py:571: CalledProcessError
+__ ERROR at setup of test_the_backends_start_when_named_as_sglang_names_them ___
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fbc98ce83b0>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def checkpoint(tmp_path_factory: pytest.TempPathFactory) -> Path:
+>       return Path(os.environ["QWEN38_MODEL"]) if os.environ.get("QWEN38_MODEL") else make_checkpoint(tmp_path_factory, 4)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_real_kernels.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gpu/support.py:46: in make_checkpoint
+    subprocess.run([sys.executable, str(REPO / "deploy" / "rsinfer.py"), "checkpoint", "--config", str(src),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 1800, check = True
+popenargs = (['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', ...],)
+kwargs = {'env': {'PYTHONPATH': '/root/autodl-tmp/rsinfer-ab/after-dirb/engine', 'SHELL': '/bin/bash', 'TORCH_EXTENSIONS_DIR': '/root/autodl-tmp/rsinfer-ab/torch-extensions', 'PWD': '/root/autodl-tmp/rsinfer-ab/after-dirb', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', '4', '--out', '/tmp/pytest-of-root/pytest-1/ckpt2', '--dtype', 'bf16', '--seed', '1']' returned non-zero exit status 1.
+
+/root/miniconda3/lib/python3.12/subprocess.py:571: CalledProcessError
+_ ERROR at setup of test_flashinfer_named_for_an_fp32_model_fails_the_start[attn.backend] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fbc98ce83b0>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def checkpoint(tmp_path_factory: pytest.TempPathFactory) -> Path:
+>       return Path(os.environ["QWEN38_MODEL"]) if os.environ.get("QWEN38_MODEL") else make_checkpoint(tmp_path_factory, 4)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_real_kernels.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gpu/support.py:46: in make_checkpoint
+    subprocess.run([sys.executable, str(REPO / "deploy" / "rsinfer.py"), "checkpoint", "--config", str(src),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 1800, check = True
+popenargs = (['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', ...],)
+kwargs = {'env': {'PYTHONPATH': '/root/autodl-tmp/rsinfer-ab/after-dirb/engine', 'SHELL': '/bin/bash', 'TORCH_EXTENSIONS_DIR': '/root/autodl-tmp/rsinfer-ab/torch-extensions', 'PWD': '/root/autodl-tmp/rsinfer-ab/after-dirb', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', '4', '--out', '/tmp/pytest-of-root/pytest-1/ckpt2', '--dtype', 'bf16', '--seed', '1']' returned non-zero exit status 1.
+
+/root/miniconda3/lib/python3.12/subprocess.py:571: CalledProcessError
+_ ERROR at setup of test_flashinfer_named_for_an_fp32_model_fails_the_start[attn.decode_backend] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fbc98ce83b0>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def checkpoint(tmp_path_factory: pytest.TempPathFactory) -> Path:
+>       return Path(os.environ["QWEN38_MODEL"]) if os.environ.get("QWEN38_MODEL") else make_checkpoint(tmp_path_factory, 4)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_real_kernels.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/gpu/support.py:46: in make_checkpoint
+    subprocess.run([sys.executable, str(REPO / "deploy" / "rsinfer.py"), "checkpoint", "--config", str(src),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 1800, check = True
+popenargs = (['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', ...],)
+kwargs = {'env': {'PYTHONPATH': '/root/autodl-tmp/rsinfer-ab/after-dirb/engine', 'SHELL': '/bin/bash', 'TORCH_EXTENSIONS_DIR': '/root/autodl-tmp/rsinfer-ab/torch-extensions', 'PWD': '/root/autodl-tmp/rsinfer-ab/after-dirb', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/root/autodl-tmp/rsinfer-ab/venv/bin/python', '/root/autodl-tmp/rsinfer-ab/after-dirb/deploy/rsinfer.py', 'checkpoint', '--config', '/tmp/pytest-of-root/pytest-1/config2', '--layers', '4', '--out', '/tmp/pytest-of-root/pytest-1/ckpt2', '--dtype', 'bf16', '--seed', '1']' returned non-zero exit status 1.
+
+/root/miniconda3/lib/python3.12/subprocess.py:571: CalledProcessError
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+tests/gpu/test_prefix_cache.py:59
+  /root/autodl-tmp/rsinfer-ab/after-dirb/tests/gpu/test_prefix_cache.py:59: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1800)
+
+tests/gpu/test_prefix_cache.py:92
+  /root/autodl-tmp/rsinfer-ab/after-dirb/tests/gpu/test_prefix_cache.py:92: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1800)
+
+tests/gpu/test_prefix_cache.py:126
+  /root/autodl-tmp/rsinfer-ab/after-dirb/tests/gpu/test_prefix_cache.py:126: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1800)
+
+tests/gpu/test_real_kernels.py:482
+  /root/autodl-tmp/rsinfer-ab/after-dirb/tests/gpu/test_real_kernels.py:482: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1800)
+
+tests/gpu/test_real_kernels.py:515
+  /root/autodl-tmp/rsinfer-ab/after-dirb/tests/gpu/test_real_kernels.py:515: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1800)
+
+tests/gpu/test_real_kernels.py:618
+  /root/autodl-tmp/rsinfer-ab/after-dirb/tests/gpu/test_real_kernels.py:618: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1800)
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3459: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2386: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    epi_layout: utils.LayoutEnum,
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:102: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+tests/gpu/test_prefix_cache.py::test_a_state_kept_inside_or_at_the_end_of_a_prefill_chunk_is_the_state_computed_up_to_there
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype0]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype1]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype1]
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/norm/kernels/rmsnorm.py:267: DeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+    smem = cutlass.utils.SmemAllocator()
+
+tests/gpu/test_cuda_graph.py::test_full_forward_state_padding_and_bucket_switches
+tests/gpu/test_prefix_cache.py::test_a_state_kept_inside_or_at_the_end_of_a_prefill_chunk_is_the_state_computed_up_to_there
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype0]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype1]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype1]
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/norm/kernels/fused_add_rmsnorm.py:251: DeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+    smem = cutlass.utils.SmemAllocator()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+ERROR tests/gpu/test_real_kernels.py::test_auto_runs_the_real_kernels_and_a_replayed_step_is_the_eager_step
+ERROR tests/gpu/test_real_kernels.py::test_a_padded_bucket_gives_the_real_rows_what_they_get_alone
+ERROR tests/gpu/test_real_kernels.py::test_what_the_graphs_keep_is_counted_alike_cold_and_after_a_reload
+ERROR tests/gpu/test_real_kernels.py::test_graphs_that_are_refused_or_only_checked_leave_nothing_in_the_backends
+ERROR tests/gpu/test_real_kernels.py::test_a_cache_of_another_16_bit_dtype_than_the_model_is_not_flashinfers
+ERROR tests/gpu/test_real_kernels.py::test_the_kernel_units_reload_under_running_requests
+ERROR tests/gpu/test_real_kernels.py::test_the_backends_start_when_named_as_sglang_names_them
+ERROR tests/gpu/test_real_kernels.py::test_flashinfer_named_for_an_fp32_model_fails_the_start[attn.backend]
+ERROR tests/gpu/test_real_kernels.py::test_flashinfer_named_for_an_fp32_model_fails_the_start[attn.decode_backend]
+============ 31 passed, 34 warnings, 10 errors in 104.71s (0:01:44) ============

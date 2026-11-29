@@ -1,0 +1,517 @@
+{
+  "dp4-stress24": {
+    "trace_sha256": "b06cfac15c57c12b6d9c48f3fae6bed6e34c06145ec7f221ad51e32d29cb5dac",
+    "window_s": [
+      15,
+      75
+    ],
+    "block_s": 10,
+    "paired_block_resamples": 2000,
+    "seed": 1947,
+    "per_run": [
+      {
+        "round": 0,
+        "variant": "B1",
+        "diagnostics": {
+          "all_requests": 2091,
+          "errors": 0,
+          "steady_offered_req_s": 23.283333333333335,
+          "steady_offered_output_tok_s": 1465.8666666666666,
+          "in_flight_peak": 127,
+          "window_with_in_flight_pct": 100.0,
+          "http_non_200": 0,
+          "timeouts": 0,
+          "health_status": 200,
+          "arrival_lag_p95_ms": 18.726738511114505,
+          "arrival_lag_max_ms": 75.73303580088009,
+          "outstanding_mean": 64.25295092649758,
+          "outstanding_at_window_boundaries": [
+            71,
+            80,
+            87,
+            124,
+            74,
+            52,
+            33
+          ],
+          "drain_after_submission_window_s": 0.7756431810557842,
+          "input_token_bounds": {
+            "short": [
+              57,
+              228
+            ],
+            "long": [
+              2515,
+              5089
+            ]
+          },
+          "steady_long_over_4096": 242
+        },
+        "counts": {
+          "short_no_visible_choice": 270,
+          "long_no_visible_choice": 138,
+          "short_over_150ms": 815,
+          "short_over_200ms": 797,
+          "short_correct_of": [
+            502,
+            820
+          ],
+          "long_correct_of": [
+            470,
+            577
+          ],
+          "short_visible_correct_of": [
+            462,
+            820
+          ],
+          "long_visible_correct_of": [
+            435,
+            577
+          ]
+        },
+        "output_tok_s": 1478.8666666666666,
+        "completed_req_s": 23.916666666666668,
+        "short_tpot_p50_ms": 10.774757713079453,
+        "short_tpot_p95_ms": 167.28318892419338,
+        "short_tpot_p99_ms": 337.69714716821903,
+        "short_max_gap_p50_ms": 357.296796515584,
+        "short_max_gap_p95_ms": 597.4973535165191,
+        "short_max_gap_p99_ms": 1064.9355159327388,
+        "long_ttft_p50_ms": 241.72723665833473,
+        "long_ttft_p95_ms": 341.6477024555206,
+        "long_ttft_p99_ms": 395.39099499583256,
+        "short_over_150ms_pct": 99.39024390243902,
+        "short_over_200ms_pct": 97.1951219512195,
+        "short_accuracy_pct": 61.21951219512195,
+        "long_accuracy_pct": 81.45580589254766,
+        "short_visible_accuracy_pct": 56.34146341463414,
+        "long_visible_accuracy_pct": 75.3899480069324
+      },
+      {
+        "round": 0,
+        "variant": "C4",
+        "diagnostics": {
+          "all_requests": 2091,
+          "errors": 0,
+          "steady_offered_req_s": 23.283333333333335,
+          "steady_offered_output_tok_s": 1465.8666666666666,
+          "in_flight_peak": 89,
+          "window_with_in_flight_pct": 100.0,
+          "http_non_200": 0,
+          "timeouts": 0,
+          "health_status": 200,
+          "arrival_lag_p95_ms": 17.772566548092783,
+          "arrival_lag_max_ms": 46.567657774491344,
+          "outstanding_mean": 51.76644104241083,
+          "outstanding_at_window_boundaries": [
+            75,
+            59,
+            86,
+            87,
+            60,
+            52,
+            33
+          ],
+          "drain_after_submission_window_s": 0.7588849999010563,
+          "input_token_bounds": {
+            "short": [
+              57,
+              228
+            ],
+            "long": [
+              2515,
+              5089
+            ]
+          },
+          "steady_long_over_4096": 242
+        },
+        "counts": {
+          "short_no_visible_choice": 261,
+          "long_no_visible_choice": 125,
+          "short_over_150ms": 770,
+          "short_over_200ms": 14,
+          "short_correct_of": [
+            511,
+            820
+          ],
+          "long_correct_of": [
+            476,
+            577
+          ],
+          "short_visible_correct_of": [
+            470,
+            820
+          ],
+          "long_visible_correct_of": [
+            448,
+            577
+          ]
+        },
+        "output_tok_s": 1492.35,
+        "completed_req_s": 24.0,
+        "short_tpot_p50_ms": 12.013088911771774,
+        "short_tpot_p95_ms": 143.98087710142138,
+        "short_tpot_p99_ms": 164.7503092885017,
+        "short_max_gap_p50_ms": 165.50208255648613,
+        "short_max_gap_p95_ms": 190.6506983563304,
+        "short_max_gap_p99_ms": 202.10832256823775,
+        "long_ttft_p50_ms": 250.83275884389877,
+        "long_ttft_p95_ms": 362.78220266103733,
+        "long_ttft_p99_ms": 417.007080167532,
+        "short_over_150ms_pct": 93.90243902439023,
+        "short_over_200ms_pct": 1.707317073170732,
+        "short_accuracy_pct": 62.31707317073171,
+        "long_accuracy_pct": 82.49566724436743,
+        "short_visible_accuracy_pct": 57.3170731707317,
+        "long_visible_accuracy_pct": 77.64298093587522
+      },
+      {
+        "round": 1,
+        "variant": "C4",
+        "diagnostics": {
+          "all_requests": 2091,
+          "errors": 0,
+          "steady_offered_req_s": 23.283333333333335,
+          "steady_offered_output_tok_s": 1465.8666666666666,
+          "in_flight_peak": 90,
+          "window_with_in_flight_pct": 100.0,
+          "http_non_200": 0,
+          "timeouts": 0,
+          "health_status": 200,
+          "arrival_lag_p95_ms": 17.503879870876204,
+          "arrival_lag_max_ms": 67.16956669702157,
+          "outstanding_mean": 52.67664208461841,
+          "outstanding_at_window_boundaries": [
+            76,
+            66,
+            86,
+            84,
+            48,
+            52,
+            57
+          ],
+          "drain_after_submission_window_s": 0.7279771193861961,
+          "input_token_bounds": {
+            "short": [
+              57,
+              228
+            ],
+            "long": [
+              2515,
+              5089
+            ]
+          },
+          "steady_long_over_4096": 242
+        },
+        "counts": {
+          "short_no_visible_choice": 262,
+          "long_no_visible_choice": 135,
+          "short_over_150ms": 799,
+          "short_over_200ms": 42,
+          "short_correct_of": [
+            508,
+            820
+          ],
+          "long_correct_of": [
+            474,
+            577
+          ],
+          "short_visible_correct_of": [
+            469,
+            820
+          ],
+          "long_visible_correct_of": [
+            440,
+            577
+          ]
+        },
+        "output_tok_s": 1487.4333333333334,
+        "completed_req_s": 23.6,
+        "short_tpot_p50_ms": 12.048084288835526,
+        "short_tpot_p95_ms": 146.04555722326043,
+        "short_tpot_p99_ms": 167.0545444265008,
+        "short_max_gap_p50_ms": 167.07644425332546,
+        "short_max_gap_p95_ms": 200.0667853280902,
+        "short_max_gap_p99_ms": 210.09358160197732,
+        "long_ttft_p50_ms": 248.0759210884571,
+        "long_ttft_p95_ms": 369.9285045266151,
+        "long_ttft_p99_ms": 410.5658546090127,
+        "short_over_150ms_pct": 97.4390243902439,
+        "short_over_200ms_pct": 5.121951219512195,
+        "short_accuracy_pct": 61.951219512195124,
+        "long_accuracy_pct": 82.14904679376083,
+        "short_visible_accuracy_pct": 57.195121951219505,
+        "long_visible_accuracy_pct": 76.25649913344887
+      },
+      {
+        "round": 1,
+        "variant": "B1",
+        "diagnostics": {
+          "all_requests": 2091,
+          "errors": 0,
+          "steady_offered_req_s": 23.283333333333335,
+          "steady_offered_output_tok_s": 1465.8666666666666,
+          "in_flight_peak": 115,
+          "window_with_in_flight_pct": 100.0,
+          "http_non_200": 0,
+          "timeouts": 0,
+          "health_status": 200,
+          "arrival_lag_p95_ms": 18.526385915251353,
+          "arrival_lag_max_ms": 46.195650825914925,
+          "outstanding_mean": 62.89871183608969,
+          "outstanding_at_window_boundaries": [
+            82,
+            80,
+            87,
+            115,
+            47,
+            52,
+            33
+          ],
+          "drain_after_submission_window_s": 0.7641003653407097,
+          "input_token_bounds": {
+            "short": [
+              57,
+              228
+            ],
+            "long": [
+              2515,
+              5089
+            ]
+          },
+          "steady_long_over_4096": 242
+        },
+        "counts": {
+          "short_no_visible_choice": 267,
+          "long_no_visible_choice": 139,
+          "short_over_150ms": 811,
+          "short_over_200ms": 789,
+          "short_correct_of": [
+            507,
+            820
+          ],
+          "long_correct_of": [
+            471,
+            577
+          ],
+          "short_visible_correct_of": [
+            467,
+            820
+          ],
+          "long_visible_correct_of": [
+            434,
+            577
+          ]
+        },
+        "output_tok_s": 1504.0166666666667,
+        "completed_req_s": 24.1,
+        "short_tpot_p50_ms": 10.708171874284744,
+        "short_tpot_p95_ms": 165.92922564595943,
+        "short_tpot_p99_ms": 326.97789102792683,
+        "short_max_gap_p50_ms": 359.7440104931593,
+        "short_max_gap_p95_ms": 602.0960887894034,
+        "short_max_gap_p99_ms": 896.1820783093572,
+        "long_ttft_p50_ms": 242.0343942940235,
+        "long_ttft_p95_ms": 354.70494702458376,
+        "long_ttft_p99_ms": 420.93584239482885,
+        "short_over_150ms_pct": 98.90243902439025,
+        "short_over_200ms_pct": 96.21951219512195,
+        "short_accuracy_pct": 61.829268292682926,
+        "long_accuracy_pct": 81.62911611785096,
+        "short_visible_accuracy_pct": 56.95121951219512,
+        "long_visible_accuracy_pct": 75.21663778162912
+      }
+    ],
+    "pooled": {
+      "B1": {
+        "output_tok_s": 1491.4416666666666,
+        "completed_req_s": 24.008333333333333,
+        "short_tpot_p50_ms": 10.736590251326561,
+        "short_tpot_p95_ms": 166.3956027477979,
+        "short_tpot_p99_ms": 330.8132073283197,
+        "short_max_gap_p50_ms": 359.62969437241554,
+        "short_max_gap_p95_ms": 598.1448819860816,
+        "short_max_gap_p99_ms": 899.0281115844846,
+        "long_ttft_p50_ms": 241.74592457711697,
+        "long_ttft_p95_ms": 349.82880651950825,
+        "long_ttft_p99_ms": 407.0092260092498,
+        "short_over_150ms_pct": 99.14634146341463,
+        "short_over_200ms_pct": 96.70731707317073,
+        "short_accuracy_pct": 61.52439024390244,
+        "long_accuracy_pct": 81.5424610051993,
+        "short_visible_accuracy_pct": 56.64634146341463,
+        "long_visible_accuracy_pct": 75.30329289428076,
+        "counts": {
+          "short_no_visible_choice": 537,
+          "long_no_visible_choice": 277,
+          "short_over_150ms": 1626,
+          "short_over_200ms": 1586,
+          "short_correct_of": [
+            1009,
+            1640
+          ],
+          "long_correct_of": [
+            941,
+            1154
+          ],
+          "short_visible_correct_of": [
+            929,
+            1640
+          ],
+          "long_visible_correct_of": [
+            869,
+            1154
+          ]
+        }
+      },
+      "C4": {
+        "output_tok_s": 1489.8916666666667,
+        "completed_req_s": 23.8,
+        "short_tpot_p50_ms": 12.033917009830475,
+        "short_tpot_p95_ms": 145.04895769059652,
+        "short_tpot_p99_ms": 165.63847944140434,
+        "short_max_gap_p50_ms": 166.37028194963932,
+        "short_max_gap_p95_ms": 197.07336109131575,
+        "short_max_gap_p99_ms": 209.16933059692383,
+        "long_ttft_p50_ms": 249.83258917927742,
+        "long_ttft_p95_ms": 368.848666921258,
+        "long_ttft_p99_ms": 416.8438601121307,
+        "short_over_150ms_pct": 95.67073170731707,
+        "short_over_200ms_pct": 3.414634146341464,
+        "short_accuracy_pct": 62.13414634146341,
+        "long_accuracy_pct": 82.32235701906413,
+        "short_visible_accuracy_pct": 57.256097560975604,
+        "long_visible_accuracy_pct": 76.94974003466204,
+        "counts": {
+          "short_no_visible_choice": 523,
+          "long_no_visible_choice": 260,
+          "short_over_150ms": 1569,
+          "short_over_200ms": 56,
+          "short_correct_of": [
+            1019,
+            1640
+          ],
+          "long_correct_of": [
+            950,
+            1154
+          ],
+          "short_visible_correct_of": [
+            939,
+            1640
+          ],
+          "long_visible_correct_of": [
+            888,
+            1154
+          ]
+        }
+      }
+    },
+    "comparisons": {
+      "C4 minus B1": {
+        "delta": {
+          "output_tok_s": -1.5499999999999545,
+          "completed_req_s": -0.20833333333333215,
+          "short_tpot_p50_ms": 1.2973267585039139,
+          "short_tpot_p95_ms": -21.346645057201385,
+          "short_tpot_p99_ms": -165.17472788691538,
+          "short_max_gap_p50_ms": -193.25941242277622,
+          "short_max_gap_p95_ms": -401.07152089476585,
+          "short_max_gap_p99_ms": -689.8587809875607,
+          "long_ttft_p50_ms": 8.086664602160454,
+          "long_ttft_p95_ms": 19.019860401749725,
+          "long_ttft_p99_ms": 9.834634102880898,
+          "short_over_150ms_pct": -3.4756097560975547,
+          "short_over_200ms_pct": -93.29268292682926,
+          "short_accuracy_pct": 0.6097560975609753,
+          "long_accuracy_pct": 0.7798960138648283,
+          "short_visible_accuracy_pct": 0.6097560975609753,
+          "long_visible_accuracy_pct": 1.6464471403812837
+        },
+        "bootstrap_95pct": {
+          "output_tok_s": [
+            -58.38333333333321,
+            62.600000000000136
+          ],
+          "completed_req_s": [
+            -1.7749999999999986,
+            1.6750000000000007
+          ],
+          "short_tpot_p50_ms": [
+            0.7469989359378815,
+            1.804303377866745
+          ],
+          "short_tpot_p95_ms": [
+            -27.045623101293923,
+            -17.061205939389808
+          ],
+          "short_tpot_p99_ms": [
+            -180.7718883827328,
+            -149.41252619027972
+          ],
+          "short_max_gap_p50_ms": [
+            -232.07511194050312,
+            -169.87071014009416
+          ],
+          "short_max_gap_p95_ms": [
+            -450.57388618588357,
+            -321.7790683498588
+          ],
+          "short_max_gap_p99_ms": [
+            -866.7360607162118,
+            -416.0530823096633
+          ],
+          "long_ttft_p50_ms": [
+            3.2570213079452515,
+            14.10115510225296
+          ],
+          "long_ttft_p95_ms": [
+            4.140437208116055,
+            32.58034642785759
+          ],
+          "long_ttft_p99_ms": [
+            -23.076552897691727,
+            43.22757454495878
+          ],
+          "short_over_150ms_pct": [
+            -6.989924433249371,
+            -0.7407407407407334
+          ],
+          "short_over_200ms_pct": [
+            -97.41379310344827,
+            -88.58577159037284
+          ],
+          "short_accuracy_pct": [
+            0.12062726176115746,
+            1.0532837670384225
+          ],
+          "long_accuracy_pct": [
+            -1.0471204188481806,
+            2.852348993288601
+          ],
+          "short_visible_accuracy_pct": [
+            0.12062726176116456,
+            1.0532837670384225
+          ],
+          "long_visible_accuracy_pct": [
+            0.41998744672154875,
+            2.8933092224231416
+          ]
+        },
+        "paired_answers": {
+          "short": {
+            "pairs": 1640,
+            "different_predictions": 42,
+            "lost_correct": 7,
+            "gained_correct": 17
+          },
+          "long": {
+            "pairs": 1154,
+            "different_predictions": 201,
+            "lost_correct": 94,
+            "gained_correct": 103
+          }
+        }
+      }
+    }
+  }
+}

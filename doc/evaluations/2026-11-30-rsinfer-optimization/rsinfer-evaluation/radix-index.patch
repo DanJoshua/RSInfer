@@ -1,0 +1,310 @@
+diff --git a/engine/core/state/alloc/radix.py b/engine/core/state/alloc/radix.py
+index 895bc01..ffa9a1c 100644
+--- a/engine/core/state/alloc/radix.py
++++ b/engine/core/state/alloc/radix.py
+@@ -33,7 +33,6 @@ into the request's row instead).
+ 
+ from __future__ import annotations
+ 
+-import heapq
+ import itertools
+ import math
+ import sys
+@@ -71,9 +70,73 @@ class Node:
+         self.access = 0
+ 
+     def __lt__(self, other: Node) -> bool:
++        if self.access == other.access:
++            # One touch gives the entire path the same timestamp. Prefer its deeper checkpoint.
++            return self.depth > other.depth
+         return self.access < other.access
+ 
+ 
++class _EvictionHeap:
++    """One entry per eligible node, ordered by last access, with removal by node."""
++
++    def __init__(self) -> None:
++        self.nodes: list[Node] = []
++        self.positions: dict[Node, int] = {}
++
++    def add(self, node: Node) -> None:
++        index = len(self.nodes)
++        self.nodes.append(node)
++        self._sift_up(index, node)
++
++    def touch(self, node: Node) -> None:
++        # Access only increases, so a touched node can only move down.
++        index = self.positions.get(node)
++        if index is not None and 2 * index + 1 < len(self.nodes):
++            self._sift_down(index, node)
++
++    def discard(self, node: Node) -> None:
++        index = self.positions.pop(node, None)
++        if index is None:
++            return
++        last = self.nodes.pop()
++        if index == len(self.nodes):
++            return
++        if index and last < self.nodes[(index - 1) // 2]:
++            self._sift_up(index, last)
++        else:
++            self._sift_down(index, last)
++
++    def _sift_up(self, index: int, node: Node) -> None:
++        nodes, positions = self.nodes, self.positions
++        while index:
++            parent_index = (index - 1) // 2
++            parent = nodes[parent_index]
++            if not node < parent:
++                break
++            nodes[index] = parent
++            positions[parent] = index
++            index = parent_index
++        nodes[index] = node
++        positions[node] = index
++
++    def _sift_down(self, index: int, node: Node) -> None:
++        nodes, positions = self.nodes, self.positions
++        child_index, end = 2 * index + 1, len(nodes)
++        while child_index < end:
++            right = child_index + 1
++            if right < end and nodes[right] < nodes[child_index]:
++                child_index = right
++            child = nodes[child_index]
++            if not child < node:
++                break
++            nodes[index] = child
++            positions[child] = index
++            index = child_index
++            child_index = 2 * index + 1
++        nodes[index] = node
++        positions[node] = index
++
++
+ @dataclass
+ class Match:
+     node: Node
+@@ -100,6 +163,8 @@ class RadixTree:
+         self.page_bytes = page * TOKEN_BYTES
+         self.root = Node(b"", [], None, 0)
+         self.root.kv_lock = 1  # never evicted
++        self._page_lru = _EvictionHeap()
++        self._state_lru = _EvictionHeap()
+         self.clock = itertools.count(1)
+         self.version = 0
+         """Bumped on every change a match could see."""
+@@ -176,22 +241,43 @@ class RadixTree:
+     def touch(self, node: Node) -> None:
+         now = next(self.clock)
+         for n in self.path(node):
+-            n.access = now
++            self._touch_node(n, now)
++
++    def _touch_node(self, node: Node, now: int) -> None:
++        node.access = now
++        self._page_lru.touch(node)
++        self._state_lru.touch(node)
+ 
+     # ---------------------------------------------------------------- locks
+ 
+     def lock(self, node: Node) -> None:
+-        for n in self.path(node):
+-            n.kv_lock += 1
+-        node.state_lock += node is not self.root
++        if node is self.root:
++            return
++        # Only the endpoint can be a leaf or acquire a state lock.
++        if node.kv_lock == 0 and not node.children:
++            self._page_lru.discard(node)
++        if node.state_lock == 0 and node.state is not None:
++            self._state_lru.discard(node)
++        node.state_lock += 1
++        current = node
++        while (parent := current.parent) is not None:
++            current.kv_lock += 1
++            current = parent
+ 
+     def unlock(self, node: Node) -> None:
+-        for n in self.path(node):
+-            assert n.kv_lock > 0, "unlocking a node not locked"
+-            n.kv_lock -= 1
+-        if node is not self.root:
+-            assert node.state_lock > 0
+-            node.state_lock -= 1
++        if node is self.root:
++            return
++        assert node.state_lock > 0
++        node.state_lock -= 1
++        current = node
++        while (parent := current.parent) is not None:
++            assert current.kv_lock > 0, "unlocking a node not locked"
++            current.kv_lock -= 1
++            current = parent
++        if node.kv_lock == 0 and not node.children:
++            self._page_lru.add(node)
++        if node.state_lock == 0 and node.state is not None:
++            self._state_lru.add(node)
+ 
+     # ---------------------------------------------------------------- writing
+ 
+@@ -223,12 +309,15 @@ class RadixTree:
+         dups: set[int] = set()
+         now = next(self.clock)
+         for ancestor in self.path(node):
+-            ancestor.access = now
++            self._touch_node(ancestor, now)
+         while rel < rel_len:
+             child = node.children.get(self._child_key(packed, rel))
+             if child is None:
+                 child = Node(bytes(packed[rel * TOKEN_BYTES:]), list(tail_pages[rel // self.page:]), node, len(tokens))
++                child.access = now
++                self._page_lru.discard(node)
+                 node.children[child.key[:self.page_bytes]] = child
++                self._page_lru.add(child)
+                 rel = rel_len
+             else:
+                 shared = self._shared(child.key, packed, rel)
+@@ -240,11 +329,13 @@ class RadixTree:
+                     dups.update((base_at + rel) // self.page + i
+                                 for i, (p, q) in enumerate(zip(child.pages, incoming, strict=True)) if p != q)
+                 rel += shared
+-            child.access = now
++                self._touch_node(child, now)
+             node = child
+         existed = node.state is not None
+         if not existed:
+             node.state = state
++            if node.state_lock == 0:
++                self._state_lru.add(node)
+             self._cap_states(node)
+         self.version += 1
+         self.insert_version += 1
+@@ -263,9 +354,7 @@ class RadixTree:
+                 break
+             if n.state_lock or len(n.children) != 1:
+                 continue
+-            self.freed_states.append(n.state)  # type: ignore[arg-type]
+-            n.state = None
+-            self.version += 1
++            self._drop_state(n, self.freed_states)
+             excess -= 1
+ 
+     # ---------------------------------------------------------------- eviction
+@@ -273,13 +362,25 @@ class RadixTree:
+     def _evictable_leaf(self, n: Node) -> bool:
+         return n is not self.root and not n.children and n.kv_lock == 0
+ 
++    def _drop_state(self, n: Node, states: list[int]) -> None:
++        assert n.state is not None
++        states.append(n.state)
++        n.state = None
++        self._state_lru.discard(n)
++        self.version += 1
++
+     def _drop_leaf(self, n: Node, pages: list[int], states: list[int]) -> None:
+         pages.extend(n.pages)
++        self._page_lru.discard(n)
+         if n.state is not None:
+             states.append(n.state)
+             n.state = None
+-        assert n.parent is not None
+-        del n.parent.children[n.key[:self.page_bytes]]
++            self._state_lru.discard(n)
++        parent = n.parent
++        assert parent is not None
++        del parent.children[n.key[:self.page_bytes]]
++        if self._evictable_leaf(parent):
++            self._page_lru.add(parent)
+         self.version += 1
+ 
+     def evict_pages(self, want: int) -> tuple[list[int], list[int]]:
+@@ -287,14 +388,8 @@ class RadixTree:
+         until ``want`` pages are out or none is left."""
+         pages: list[int] = []
+         states: list[int] = []
+-        heap = [n for n in self._nodes() if self._evictable_leaf(n)]
+-        heapq.heapify(heap)
+-        while heap and len(pages) < want:
+-            n = heapq.heappop(heap)
+-            self._drop_leaf(n, pages, states)
+-            parent = n.parent
+-            if parent is not None and self._evictable_leaf(parent):
+-                heapq.heappush(heap, parent)
++        while self._page_lru.nodes and len(pages) < want:
++            self._drop_leaf(self._page_lru.nodes[0], pages, states)
+         return pages, states
+ 
+     def evict_states(self, want: int) -> tuple[list[int], list[int]]:
+@@ -302,16 +397,12 @@ class RadixTree:
+         keeps its KV (a tombstone)."""
+         pages: list[int] = []
+         states: list[int] = []
+-        heap = [n for n in self._nodes() if n.state is not None and n.state_lock == 0]
+-        heapq.heapify(heap)
+-        while heap and len(states) < want:
+-            n = heapq.heappop(heap)
++        while self._state_lru.nodes and len(states) < want:
++            n = self._state_lru.nodes[0]
+             if self._evictable_leaf(n):
+                 self._drop_leaf(n, pages, states)
+             else:
+-                states.append(n.state)  # type: ignore[arg-type]
+-                n.state = None
+-                self.version += 1
++                self._drop_state(n, states)
+         return pages, states
+ 
+     def _nodes(self) -> list[Node]:
+diff --git a/tests/units/scheduler/test_radix.py b/tests/units/scheduler/test_radix.py
+index 42ef37b..d584553 100644
+--- a/tests/units/scheduler/test_radix.py
++++ b/tests/units/scheduler/test_radix.py
+@@ -212,6 +212,48 @@ def test_a_tree_frees_the_states_past_the_limit_of_a_path_on_its_own() -> None:
+     tree.insert(a[:32], [0, 1], 7)
+     tree.insert(a, [0, 1, 2, 3], 8)
+     assert tree.freed_states == [7] and tree.match(a).prefix == 64
++    assert tree.evict_states(2) == ([2, 3], [8])
++    assert tree.evict_pages(2) == ([0, 1], [])
++
++
++def test_eviction_indexes_follow_a_locked_edge_split_and_parent_promotion(monkeypatch: pytest.MonkeyPatch) -> None:
++    tree = RadixTree(1)
++    original = tree.insert([1, 2], [10, 20], 20).node
++    tree.lock(original)
++    tree.lock(original)
++    parent = tree.insert([1], [10], 10).node
++    branch = tree.insert([1, 3], [10, 30], 30).node
++    tree.touch(branch)
++    tree.lock(branch)
++
++    def fail_scan() -> None:
++        pytest.fail("eviction scanned the radix tree")
++
++    monkeypatch.setattr(tree, "_nodes", fail_scan)
++    # An unlocked state on a KV-locked ancestor can still be evicted.
++    assert tree.evict_states(1) == ([], [10])
++    tree.unlock(branch)
++    assert tree.evict_pages(1) == ([30], [30])
++    tree.unlock(original)
++    assert tree.evict_pages(1) == ([], [])
++    tree.unlock(original)
++    assert tree.evict_pages(2) == ([20, 10], [20])
++    assert tree.evict_states(1) == ([], [])
++    assert parent.state is None and tree.match([1, 2]).kv == 0
++
++
++def test_unlock_preserves_the_older_checkpoint_access_time() -> None:
++    tree = RadixTree(1)
++    older = tree.insert([1], [1], 1).node
++    tree.lock(older)
++    tree.insert([2], [2], 2)
++    assert tree.evict_pages(1) == ([2], [2])
++    assert tree.evict_states(1) == ([], [])
++    newer = tree.insert([3], [3], 3).node
++    tree.touch(newer)
++    tree.unlock(older)
++    assert tree.evict_pages(1) == ([1], [1])
++    assert tree.evict_states(1) == ([3], [3])
+ 
+ 
+ def test_a_request_admitted_from_the_cache_restarts_from_0_on_pages_of_its_own() -> None:

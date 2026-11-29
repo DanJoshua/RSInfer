@@ -1,3 +1,4 @@
+# Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 """Decode graphs: one per bucket of rows, recorded while the worker is paused, and what they were
 recorded over. A graph is SGLang's ``DecodeCudaGraphRunner`` for one batch size: fixed inputs, the
 rows padded to the bucket with the padding row, the whole forward replayed."""
@@ -116,6 +117,7 @@ class GraphPlan:
         self.last_index = torch.arange(size, device=device)
         self.output: torch.Tensor | None = None
         self.graph: Any = None
+        self._last_n = 0
 
     def run(self, batch: PersistentBatch, plan: BatchPlan, input_ids: Tensor, positions: Tensor,
             last_index: Tensor) -> Tensor:
@@ -127,9 +129,10 @@ class GraphPlan:
             backend.prepare(batch, plan, PlanKey("decode", self.size))
         self.inputs[:n].copy_(input_ids)
         self.positions[:n].copy_(positions)
-        if n < self.size:
-            self.inputs[n:].zero_()
-            self.positions[n:].zero_()
+        if n < self._last_n:
+            self.inputs[n:self._last_n].zero_()
+            self.positions[n:self._last_n].zero_()
+        self._last_n = n
         fetch(self.backends, self.inputs, self.positions)
         self.graph.replay()
         assert self.output is not None

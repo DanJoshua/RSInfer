@@ -1,0 +1,122 @@
+diff --git a/engine/policies/prefill_first/unit.py b/engine/policies/prefill_first/unit.py
+index 075c807..274865b 100644
+--- a/engine/policies/prefill_first/unit.py
++++ b/engine/policies/prefill_first/unit.py
+@@ -1,13 +1,16 @@
+-"""``policy.compose@1``: prefill first, no mixed steps.
++"""``policy.compose@1``: prefill first, with optional mixed chunked prefill + decode.
+ 
+ As sglang by default (``get_next_batch_to_run``: "Run prefill first if possible";
+ ``enable_mixed_chunk = False``) and mini-sglang (9a91cfa, ``Scheduler._schedule_next_batch``:
+ the prefill batch, else the decode batch):
+ 
+-- If any prompt is left to compute, the step is a prefill step: first the requests already
++- If any prompt is left to compute, the step runs prefill chunks: first the requests already
+   admitted whose prompt is partly computed (the chunked request goes first in both), then the
+   waiting requests in the order policy's order, while the token budget lasts. The last one
+   takes what is left of the budget, so its prompt is chunked (``PrefillAdder``).
++- When ``policy.mixed_chunk`` is enabled, runnable decoding requests are piggybacked (1 token
++  each) onto the prefill step, ordered before newly admitted waiting requests so active rows
++  reserve KV before new admissions.
+ - Otherwise every decoding request decodes one token.
+ """
+ 
+@@ -20,35 +23,43 @@ from core.contracts.policy import COMPOSE, StepView, Take
+ 
+ 
+ class PrefillFirst:
+-    def __init__(self, min_chunk_tokens: Callable[[], int] = lambda: 0) -> None:
++    def __init__(self, min_chunk_tokens: Callable[[], int] = lambda: 0,
++                 mixed_chunk: Callable[[], bool] = lambda: False) -> None:
+         self.min_chunk_tokens = min_chunk_tokens
++        self.mixed_chunk = mixed_chunk
+ 
+     def compose(self, view: StepView) -> list[Take]:
+-        takes: list[Take] = []
++        prefill_takes: list[Take] = []
++        waiting_takes: list[Take] = []
+         budget, rows = view.token_budget, view.free_rows
+         min_chunk = self.min_chunk_tokens()
+         for c in view.prefilling:
+             if budget <= 0:
+                 break
+             n = min(budget, c.prompt - c.planned)
+-            takes.append(Take(c.request, n))
++            prefill_takes.append(Take(c.request, n))
+             budget -= n
+         for c in view.waiting:
+             if budget <= 0 or rows <= 0:
+                 break
+             need = c.prompt - c.planned
+-            if takes and need > budget and budget < min_chunk:
++            if (prefill_takes or waiting_takes) and need > budget and budget < min_chunk:
+                 break
+             n = min(budget, need)
+-            takes.append(Take(c.request, n))
++            waiting_takes.append(Take(c.request, n))
+             budget -= n
+             rows -= 1
+-        if takes:
+-            return takes
++        if prefill_takes or waiting_takes:
++            if self.mixed_chunk() and view.decoding:
++                decode_takes = [Take(c.request, 1) for c in view.decoding]
++                return [*prefill_takes, *decode_takes, *waiting_takes]
++            return [*prefill_takes, *waiting_takes]
+         return [Take(c.request, 1) for c in view.decoding]
+ 
+ 
+ class Unit:
+     def __init__(self, ctx: Any, config: Any) -> None:
+         ctx.on_config("policy.min_chunk_tokens", lambda value: None)
+-        ctx.provide(COMPOSE, PrefillFirst(lambda: int(config["policy.min_chunk_tokens"])))
++        ctx.on_config("policy.mixed_chunk", lambda value: None)
++        ctx.provide(COMPOSE, PrefillFirst(lambda: int(config["policy.min_chunk_tokens"]),
++                                          lambda: bool(config["policy.mixed_chunk"])))
+diff --git a/engine/policies/prefill_first/unit.toml b/engine/policies/prefill_first/unit.toml
+index 700b5d8..e27ef19 100644
+--- a/engine/policies/prefill_first/unit.toml
++++ b/engine/policies/prefill_first/unit.toml
+@@ -12,3 +12,4 @@ accept_config = true
+ 
+ [config]
+ "policy.min_chunk_tokens" = { type = "int", default = 0, binding = "live", doc = "When a prefill step already has work, do not start chunking another waiting request unless at least this many budget tokens remain (0: chunk any positive remainder)." }
++"policy.mixed_chunk" = { type = "bool", default = false, binding = "live", doc = "Piggyback runnable decoding requests onto prefill steps (mixed chunked prefill + decode)." }
+diff --git a/tests/units/scheduler/test_scheduling.py b/tests/units/scheduler/test_scheduling.py
+index 975f97b..fbdec33 100644
+--- a/tests/units/scheduler/test_scheduling.py
++++ b/tests/units/scheduler/test_scheduling.py
+@@ -90,6 +90,33 @@ def test_prefill_runs_first_without_mixing() -> None:
+         check(b, [first, second])
+ 
+ 
++@pytest.mark.parametrize("overlap", [False, True])
++def test_mixed_chunk_piggybacks_decode_on_prefill(overlap: bool) -> None:
++    with bed(overlap=overlap, delay_s=0.002 if overlap else 0.0, config={"policy.mixed_chunk": True}) as b:
++        first = request(1, [1, 2, 3, 4], 30)
++        b.client.send([first])
++        b.run_until(lambda: len(b.client.outputs[1].tokens) >= 3)
++        second = request(2, list(range(10, 42)), 3)  # 32 tokens > budget 16 -> multiple chunks
++        b.client.send([second])
++        b.run_until(b.finished(1, 2))
++        epoch = added_at(b)[2]
++        plan = next(p for e, p, _ in b.workers[0].fixture.plans_seen if e == epoch)
++        assert plan.phase == "mixed" and len(plan.rows) == 2
++        mixed_steps = [p for _, p, _ in b.workers[0].fixture.plans_seen if p.phase == "mixed"]
++        assert len(mixed_steps) >= 2  # both chunks piggybacked the decoding request
++        check(b, [first, second])
++
++
++def test_mixed_chunk_keeps_decoding_when_waiting_cannot_admit() -> None:
++    """With tight KV capacity, active decoding rows still progress in mixed mode when a waiting
++    request cannot be admitted."""
++    with bed(capacity={"kv.paged": 10, "gdn.slots": 8}, config={"policy.mixed_chunk": True}) as b:
++        reqs = [request(1, list(range(1, 21)), 10), request(2, [1, 2, 3, 4, 5, 6], 6)]
++        b.client.send(reqs)
++        b.run_until(b.finished(1, 2))
++        check(b, reqs)
++
++
+ def run_set(*, overlap: bool) -> tuple[dict[int, list[int]], int, int]:
+     reqs = [request(1, [5, 6, 7], 12), request(2, list(range(10, 40)), 9), stopping(3, [2, 2], 15, at=6),
+             request(4, [1], 1)]

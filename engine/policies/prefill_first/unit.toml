@@ -1,3 +1,4 @@
+# Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 [unit]
 id = "policies.prefill_first"
 kind = "logic"
@@ -12,3 +13,4 @@ accept_config = true
 
 [config]
 "policy.min_chunk_tokens" = { type = "int", default = 0, binding = "live", doc = "When a prefill step already has work, do not start chunking another waiting request unless at least this many budget tokens remain (0: chunk any positive remainder)." }
+"policy.mixed_chunk" = { type = "bool", default = false, binding = "live", doc = "Piggyback runnable decoding requests onto prefill steps (mixed chunked prefill + decode)." }

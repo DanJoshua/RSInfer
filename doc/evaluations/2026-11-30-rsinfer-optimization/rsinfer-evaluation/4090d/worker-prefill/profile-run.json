@@ -1,0 +1,2111 @@
+[
+  {
+    "run": 0,
+    "variant": "after",
+    "waves": [
+      {
+        "seconds": 0.866851307,
+        "requests": [
+          {
+            "uid": 19,
+            "ttft_ms": 181.019105,
+            "text": "w167333 w13840 w183597 w26141 w48041 w237570 w235384 w185794 w173073 w129765 w213831 w195812 w78072 w35071 w166179 w31308",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 20,
+            "ttft_ms": 211.969185,
+            "text": "w98375 w230199 w88361 w52621 w157023 w43501 w182137 w66777 w232787 w199295 w189837 w166727 w143275 w118425 w190587 w2125",
+            "usage": {
+              "prompt_tokens": 640,
+              "completion_tokens": 16,
+              "total_tokens": 656
+            }
+          },
+          {
+            "uid": 21,
+            "ttft_ms": 298.643199,
+            "text": "w65922 w234472 w63951 w218376 w163997 w43655 w74047 w160235 w128784 w144342 w109416 w233954 w22011 w71553 w138158 w231244",
+            "usage": {
+              "prompt_tokens": 3328,
+              "completion_tokens": 16,
+              "total_tokens": 3344
+            }
+          },
+          {
+            "uid": 22,
+            "ttft_ms": 386.032904,
+            "text": "w240280 w185496 w170012 w30194 w106923 w222811 w103079 w40709 w37804 w196334 w70844 w139308 w183418 w21158 w84571 w149317",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 23,
+            "ttft_ms": 472.621774,
+            "text": "w182121 w108899 w20718 w232309 w88948 w245938 w40168 w88042 w6119 w46241 w102548 w168701 w106377 w12679 w161126 w160232",
+            "usage": {
+              "prompt_tokens": 3200,
+              "completion_tokens": 16,
+              "total_tokens": 3216
+            }
+          },
+          {
+            "uid": 24,
+            "ttft_ms": 559.869046,
+            "text": "w115084 w31636 w76273 w187234 w124914 w94786 w81966 w90873 w480 w111767 w104185 w204696 w48680 w64691 w43845 w41430",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 25,
+            "ttft_ms": 646.539437,
+            "text": "w104871 w185309 w220683 w13968 w85688 w55950 w153758 w247735 w75147 w167271 w137733 w114720 w32626 w111019 w199048 w2363",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 26,
+            "ttft_ms": 699.980446,
+            "text": "w205840 w154711 w58309 w191584 w142427 w149345 w157064 w205376 w117110 w92843 w217870 w58947 w12718 w117055 w34546 w161010",
+            "usage": {
+              "prompt_tokens": 2368,
+              "completion_tokens": 16,
+              "total_tokens": 2384
+            }
+          }
+        ],
+        "steps": [
+          {
+            "epoch": 106,
+            "plan_hash": "17f96c2835b5f5d0132713313d19aea7c8d24ed5e265676181002a2d52fc3da8",
+            "tokens": [],
+            "scheduler_ms": 0.832553,
+            "worker_ms": 33.692963,
+            "device_ms": 33.20246505737305
+          },
+          {
+            "epoch": 107,
+            "plan_hash": "2316987e4b131b412441a6e907aaaeeb72faf06d01483c7e30c46db5c44e5622",
+            "tokens": [],
+            "scheduler_ms": 0.536923,
+            "worker_ms": 26.162437,
+            "device_ms": 25.912128448486328
+          },
+          {
+            "epoch": 108,
+            "plan_hash": "4bd2a5391f9c62d99828950f1031dca89fcab74360585dca5f40de92866dac1c",
+            "tokens": [
+              167340
+            ],
+            "scheduler_ms": 0.777035,
+            "worker_ms": 48.251488,
+            "device_ms": 48.013118743896484
+          },
+          {
+            "epoch": 109,
+            "plan_hash": "2e9c9cfbd03134df933c618b975bfcfc26727a20206406689df246c348cc9ae6",
+            "tokens": [
+              98382
+            ],
+            "scheduler_ms": 0.858078,
+            "worker_ms": 28.879436,
+            "device_ms": 28.643232345581055
+          },
+          {
+            "epoch": 110,
+            "plan_hash": "86d94b2b9e90587381577328e07356b60bf6ce3cca9ce01eed94bbd44f9cd446",
+            "tokens": [],
+            "scheduler_ms": 0.497967,
+            "worker_ms": 25.077057,
+            "device_ms": 24.882976531982422
+          },
+          {
+            "epoch": 111,
+            "plan_hash": "70f6111c9c156d620947234c3fcf980131f4a48a16a35b31ba1cbe8e2c339726",
+            "tokens": [],
+            "scheduler_ms": 0.484626,
+            "worker_ms": 25.226725,
+            "device_ms": 25.035776138305664
+          },
+          {
+            "epoch": 112,
+            "plan_hash": "bd7137586b6fb2c0486ead43a0045f71aaea8eff701b78303491c15030beff61",
+            "tokens": [
+              65929
+            ],
+            "scheduler_ms": 0.766894,
+            "worker_ms": 28.759669,
+            "device_ms": 28.54604721069336
+          },
+          {
+            "epoch": 113,
+            "plan_hash": "40aff19eabf09feb425a93a5b762a0f4f78ea38489d2ae6dd53de89a8b6f2d31",
+            "tokens": [],
+            "scheduler_ms": 0.460427,
+            "worker_ms": 25.046824,
+            "device_ms": 24.85923194885254
+          },
+          {
+            "epoch": 114,
+            "plan_hash": "a222bf804db1f000ab231e411a0859cc2ff4f42e323d2aaaeccdc2a761e66616",
+            "tokens": [],
+            "scheduler_ms": 0.486039,
+            "worker_ms": 25.247576,
+            "device_ms": 25.051103591918945
+          },
+          {
+            "epoch": 115,
+            "plan_hash": "035d49999b4ba23a41e7c52a57e53ee5dd30085cdf619134b120d6da7b821b01",
+            "tokens": [
+              240287
+            ],
+            "scheduler_ms": 0.961778,
+            "worker_ms": 28.55751,
+            "device_ms": 28.356992721557617
+          },
+          {
+            "epoch": 116,
+            "plan_hash": "7b895787caaf818f0e24a7020e9706a293b88f5caddf46e0416bb082403f4bd5",
+            "tokens": [],
+            "scheduler_ms": 0.483486,
+            "worker_ms": 25.13996,
+            "device_ms": 24.9453125
+          },
+          {
+            "epoch": 117,
+            "plan_hash": "f35a6b88f5b778b802354b20d6eb3537a87626552f598cbd1fa0ad2ce1858848",
+            "tokens": [],
+            "scheduler_ms": 0.547692,
+            "worker_ms": 25.413071,
+            "device_ms": 25.20899200439453
+          },
+          {
+            "epoch": 118,
+            "plan_hash": "fd811fb49bdd1f4d71f1b23943c3f26235acb4d897d8d3f1ea0b7ace3fbffd07",
+            "tokens": [
+              182128
+            ],
+            "scheduler_ms": 0.90418,
+            "worker_ms": 29.151313,
+            "device_ms": 28.93084716796875
+          },
+          {
+            "epoch": 119,
+            "plan_hash": "12fe649ea3608addc02b5451d7d827b6ab1257e29a40137ecf6285b140140cc3",
+            "tokens": [],
+            "scheduler_ms": 0.456714,
+            "worker_ms": 25.052869,
+            "device_ms": 24.854368209838867
+          },
+          {
+            "epoch": 120,
+            "plan_hash": "d45488126d42cdcb4c455c521df63f124d52a47109eea8b8a0407c064e2fb48e",
+            "tokens": [],
+            "scheduler_ms": 0.478192,
+            "worker_ms": 25.371033,
+            "device_ms": 25.170015335083008
+          },
+          {
+            "epoch": 121,
+            "plan_hash": "4c55e0a985945bb11552044cab3c8cdc8442396054d9732a7c446f733cd3c2bc",
+            "tokens": [
+              115091
+            ],
+            "scheduler_ms": 0.927339,
+            "worker_ms": 28.87608,
+            "device_ms": 28.655519485473633
+          },
+          {
+            "epoch": 122,
+            "plan_hash": "17fe61e29f8c27da3aba02c23cc0848f08cb1251452efd9f00c72eabc295732f",
+            "tokens": [],
+            "scheduler_ms": 0.454493,
+            "worker_ms": 25.622862,
+            "device_ms": 25.420703887939453
+          },
+          {
+            "epoch": 123,
+            "plan_hash": "4b40d4e5d33922db806c83a55476fbe9d18089eda930b0939e704645592d8af1",
+            "tokens": [],
+            "scheduler_ms": 0.439085,
+            "worker_ms": 25.433213,
+            "device_ms": 25.226240158081055
+          },
+          {
+            "epoch": 124,
+            "plan_hash": "0ea392cb07161695174b60639616603a61a3333fdbf59081fc388cc4c622668e",
+            "tokens": [
+              104878
+            ],
+            "scheduler_ms": 0.849256,
+            "worker_ms": 28.852195,
+            "device_ms": 28.628000259399414
+          },
+          {
+            "epoch": 125,
+            "plan_hash": "fdbc4f5860806a88645b7803196b120fdbdbd208d0e7e587f734f3f99e16e090",
+            "tokens": [],
+            "scheduler_ms": 0.442154,
+            "worker_ms": 25.084704,
+            "device_ms": 24.902271270751953
+          },
+          {
+            "epoch": 126,
+            "plan_hash": "cee733a42cf861cebc1e7982262c2cd165caa75473b0ef59e111c18b68562291",
+            "tokens": [
+              205847
+            ],
+            "scheduler_ms": 0.431659,
+            "worker_ms": 24.634497,
+            "device_ms": 24.46892738342285
+          },
+          {
+            "epoch": 127,
+            "plan_hash": "618e58101047b16ec8ea1061154e98b2a36a187248fa60b51244c8fdccaf2f8a",
+            "tokens": [
+              13847,
+              230206,
+              234479,
+              185503,
+              108906,
+              31643,
+              185316,
+              154718
+            ],
+            "scheduler_ms": 0.539281,
+            "worker_ms": 7.645342,
+            "device_ms": 7.495296001434326
+          },
+          {
+            "epoch": 128,
+            "plan_hash": "422dfe84085a0ea955535ac0d0ea88ad5877ac2b924cf8b406b4d826db396bf9",
+            "tokens": [
+              183604,
+              88368,
+              63958,
+              170019,
+              20725,
+              76280,
+              220690,
+              58316
+            ],
+            "scheduler_ms": 0.52462,
+            "worker_ms": 7.581527,
+            "device_ms": 7.449952125549316
+          },
+          {
+            "epoch": 129,
+            "plan_hash": "4c5aa647126d27bf1bff604dcae1a8cb5f549bdf634af2e9f85af11c6bb248c0",
+            "tokens": [
+              26148,
+              52628,
+              218383,
+              30201,
+              232316,
+              187241,
+              13975,
+              191591
+            ],
+            "scheduler_ms": 0.522446,
+            "worker_ms": 7.511005,
+            "device_ms": 7.381216049194336
+          },
+          {
+            "epoch": 130,
+            "plan_hash": "271ccffc8c36f5760479d5a49b2d8058da624ad732161875a8ebf57a4ca41fcc",
+            "tokens": [
+              48048,
+              157030,
+              164004,
+              106930,
+              88955,
+              124921,
+              85695,
+              142434
+            ],
+            "scheduler_ms": 0.507571,
+            "worker_ms": 7.652033,
+            "device_ms": 7.51251220703125
+          },
+          {
+            "epoch": 131,
+            "plan_hash": "ae6ad3930eebd3d42fbcdade817402dc22b97c389c53e40288703abb3e7ce780",
+            "tokens": [
+              237577,
+              43508,
+              43662,
+              222818,
+              245945,
+              94793,
+              55957,
+              149352
+            ],
+            "scheduler_ms": 0.490755,
+            "worker_ms": 7.689228,
+            "device_ms": 7.556960105895996
+          },
+          {
+            "epoch": 132,
+            "plan_hash": "72e35c99104d901692891ecf2471d6d3b8e456397a122b5ea3a0490088258147",
+            "tokens": [
+              235391,
+              182144,
+              74054,
+              103086,
+              40175,
+              81973,
+              153765,
+              157071
+            ],
+            "scheduler_ms": 0.48085,
+            "worker_ms": 7.491115,
+            "device_ms": 7.36246395111084
+          },
+          {
+            "epoch": 133,
+            "plan_hash": "0916d07dc8dbce2dbc01ee6ee877aaa386bdd6b809f3ae85dfc7f05144441c97",
+            "tokens": [
+              185801,
+              66784,
+              160242,
+              40716,
+              88049,
+              90880,
+              247742,
+              205383
+            ],
+            "scheduler_ms": 0.471078,
+            "worker_ms": 7.520672,
+            "device_ms": 7.39356803894043
+          },
+          {
+            "epoch": 134,
+            "plan_hash": "08bf9b8bb7ada31373bca41d99c9acc9c7ee5136d9e13c0b8c72c136ea1fd3a0",
+            "tokens": [
+              173080,
+              232794,
+              128791,
+              37811,
+              6126,
+              487,
+              75154,
+              117117
+            ],
+            "scheduler_ms": 0.606614,
+            "worker_ms": 15.250348,
+            "device_ms": 14.79923152923584
+          },
+          {
+            "epoch": 135,
+            "plan_hash": "7f5ab23c569f3df745b74fbb3d8c894c032a1431a48ac377be6dec27ab04fc11",
+            "tokens": [
+              129772,
+              199302,
+              144349,
+              196341,
+              46248,
+              111774,
+              167278,
+              92850
+            ],
+            "scheduler_ms": 0.519261,
+            "worker_ms": 11.304795,
+            "device_ms": 10.973695755004883
+          },
+          {
+            "epoch": 136,
+            "plan_hash": "a2924923ac2a456b72a3ac583dfa6a403eef29a48651ea318f23eb42dccb3ef1",
+            "tokens": [
+              213838,
+              189844,
+              109423,
+              70851,
+              102555,
+              104192,
+              137740,
+              217877
+            ],
+            "scheduler_ms": 0.492882,
+            "worker_ms": 9.508714,
+            "device_ms": 9.238176345825195
+          },
+          {
+            "epoch": 137,
+            "plan_hash": "69a4711820fbc1b62737a0fb8e4f27a0d5fdadd2ce7e0fe998bc683dbf46d04d",
+            "tokens": [
+              195819,
+              166734,
+              233961,
+              139315,
+              168708,
+              204703,
+              114727,
+              58954
+            ],
+            "scheduler_ms": 0.487345,
+            "worker_ms": 8.741982,
+            "device_ms": 8.526944160461426
+          },
+          {
+            "epoch": 138,
+            "plan_hash": "b7a07020b942d6f1e52d84e26568ae83843d41f9af193101e5485ab67d26f0a8",
+            "tokens": [
+              78079,
+              143282,
+              22018,
+              183425,
+              106384,
+              48687,
+              32633,
+              12725
+            ],
+            "scheduler_ms": 0.486642,
+            "worker_ms": 8.039199,
+            "device_ms": 7.872896194458008
+          },
+          {
+            "epoch": 139,
+            "plan_hash": "b1d0e888954af0677ec5012224dd9d60a7f40b49585d36226315126fa3ae9896",
+            "tokens": [
+              35078,
+              118432,
+              71560,
+              21165,
+              12686,
+              64698,
+              111026,
+              117062
+            ],
+            "scheduler_ms": 0.474921,
+            "worker_ms": 8.142059,
+            "device_ms": 7.982175827026367
+          },
+          {
+            "epoch": 140,
+            "plan_hash": "b5c01922e2e1c1dea4a4cf8b748985fc680ecb28716ff0f710d4cf1e137315cb",
+            "tokens": [
+              166186,
+              190594,
+              138165,
+              84578,
+              161133,
+              43852,
+              199055,
+              34553
+            ],
+            "scheduler_ms": 0.582482,
+            "worker_ms": 8.041079,
+            "device_ms": 7.880256175994873
+          },
+          {
+            "epoch": 141,
+            "plan_hash": "d42d0be2d256f8a55f52ae99992aae2d92915dacd018539f3245351b74b1556c",
+            "tokens": [
+              31315,
+              2132,
+              231251,
+              149324,
+              160239,
+              41437,
+              2370,
+              161017
+            ],
+            "scheduler_ms": 0.524477,
+            "worker_ms": 8.070497,
+            "device_ms": 7.901088237762451
+          }
+        ]
+      },
+      {
+        "seconds": 0.863356376,
+        "requests": [
+          {
+            "uid": 27,
+            "ttft_ms": 162.52684,
+            "text": "w227432 w196614 w226616 w239024 w212031 w11646 w6300 w177270 w136409 w139901 w144605 w192621 w41915 w29455 w21154 w133013",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 28,
+            "ttft_ms": 251.850472,
+            "text": "w153069 w145335 w196273 w187432 w90758 w167805 w79125 w5958 w111221 w158418 w171814 w54020 w93008 w239390 w62086 w134353",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 29,
+            "ttft_ms": 342.428627,
+            "text": "w9751 w234918 w101135 w131070 w75899 w205430 w18792 w45770 w141620 w207769 w115750 w131055 w5932 w177456 w146947 w82233",
+            "usage": {
+              "prompt_tokens": 3264,
+              "completion_tokens": 16,
+              "total_tokens": 3280
+            }
+          },
+          {
+            "uid": 30,
+            "ttft_ms": 431.772593,
+            "text": "w169400 w161219 w203211 w78619 w38586 w157753 w157079 w148720 w131561 w109039 w91491 w247867 w138827 w154502 w214688 w84632",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 31,
+            "ttft_ms": 464.729598,
+            "text": "w232666 w87511 w825 w16897 w137426 w223588 w77524 w63626 w246122 w145167 w220597 w143356 w62273 w3614 w54640 w40645",
+            "usage": {
+              "prompt_tokens": 1024,
+              "completion_tokens": 16,
+              "total_tokens": 1040
+            }
+          },
+          {
+            "uid": 32,
+            "ttft_ms": 554.246202,
+            "text": "w135147 w143403 w237211 w198494 w157613 w209740 w173347 w144117 w92181 w210534 w60295 w180031 w213893 w192611 w23676 w44379",
+            "usage": {
+              "prompt_tokens": 3008,
+              "completion_tokens": 16,
+              "total_tokens": 3024
+            }
+          },
+          {
+            "uid": 33,
+            "ttft_ms": 645.329061,
+            "text": "w190466 w216689 w196165 w238022 w16377 w116579 w6325 w41263 w10737 w46230 w69670 w93506 w127182 w119384 w168948 w126102",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 34,
+            "ttft_ms": 703.695871,
+            "text": "w32634 w201218 w196859 w214574 w123653 w193676 w152588 w216986 w180591 w235537 w195432 w155571 w132903 w211665 w85391 w170669",
+            "usage": {
+              "prompt_tokens": 2368,
+              "completion_tokens": 16,
+              "total_tokens": 2384
+            }
+          }
+        ],
+        "steps": [
+          {
+            "epoch": 142,
+            "plan_hash": "4cbf5457d9f4ac0905123ce5ac1abc6b46677a78cf8211da8ff52ebc2bd0becf",
+            "tokens": [],
+            "scheduler_ms": 0.84636,
+            "worker_ms": 34.320038,
+            "device_ms": 33.722145080566406
+          },
+          {
+            "epoch": 143,
+            "plan_hash": "dfef3e142e50c60a74c46cebe004adc27cbd65b66d3ef6d59f66cb4c78c9e95d",
+            "tokens": [],
+            "scheduler_ms": 0.593805,
+            "worker_ms": 26.318987,
+            "device_ms": 26.058048248291016
+          },
+          {
+            "epoch": 144,
+            "plan_hash": "7fdb00c83fa2b14852a1a5ac12814f4031cc1d690db97832f2b26a4e26e055c3",
+            "tokens": [
+              227439
+            ],
+            "scheduler_ms": 0.813125,
+            "worker_ms": 29.703908,
+            "device_ms": 29.414688110351562
+          },
+          {
+            "epoch": 145,
+            "plan_hash": "dd7b02945981fff256fe09c421ed863f3d5ff47b5b966aeb03e0ad238adfbf1e",
+            "tokens": [],
+            "scheduler_ms": 0.541076,
+            "worker_ms": 25.825508,
+            "device_ms": 25.57823944091797
+          },
+          {
+            "epoch": 146,
+            "plan_hash": "4fc0a76c92faaacf618afae6d9be58888904e346cbefa64d3e104e757c7336ea",
+            "tokens": [],
+            "scheduler_ms": 0.514366,
+            "worker_ms": 25.917858,
+            "device_ms": 25.680896759033203
+          },
+          {
+            "epoch": 147,
+            "plan_hash": "ae157236c188bec4513df2bcdf38c8e56778d227a8d6871adc96abca1f7b5b5a",
+            "tokens": [
+              153076
+            ],
+            "scheduler_ms": 0.878032,
+            "worker_ms": 29.59283,
+            "device_ms": 29.327903747558594
+          },
+          {
+            "epoch": 148,
+            "plan_hash": "e7536d37b9dccab45db7ddfa3b0cd347ffe6a8befbfdc12c3b98fd9ee6c4187b",
+            "tokens": [],
+            "scheduler_ms": 0.502607,
+            "worker_ms": 26.080566,
+            "device_ms": 25.84662437438965
+          },
+          {
+            "epoch": 149,
+            "plan_hash": "ae53878c2a9888048c2a75c9196bbb791544e0fc51d918cb19e950555dbd7ec4",
+            "tokens": [],
+            "scheduler_ms": 0.506278,
+            "worker_ms": 26.075561,
+            "device_ms": 25.860095977783203
+          },
+          {
+            "epoch": 150,
+            "plan_hash": "e38607a9f25f2482275e7e4d43bf8286f84131855a80221d681113b2a7ca6548",
+            "tokens": [
+              9758
+            ],
+            "scheduler_ms": 0.817818,
+            "worker_ms": 30.154853,
+            "device_ms": 29.880735397338867
+          },
+          {
+            "epoch": 151,
+            "plan_hash": "f5f02312e68bb3cab4b91cf39c62df0df1ffc76bda1649c5a53725d80a3ec090",
+            "tokens": [],
+            "scheduler_ms": 0.482561,
+            "worker_ms": 25.718823,
+            "device_ms": 25.4748477935791
+          },
+          {
+            "epoch": 152,
+            "plan_hash": "a11b5a39718a34747eafa9922594f7e221c881926e354b944c3bdf3abfd57096",
+            "tokens": [],
+            "scheduler_ms": 0.52918,
+            "worker_ms": 26.19668,
+            "device_ms": 25.94304084777832
+          },
+          {
+            "epoch": 153,
+            "plan_hash": "9aa80c057b10ec9cd8f1c44df84b297c97c84ab25b1598fa4df2b382c69dce48",
+            "tokens": [
+              169407
+            ],
+            "scheduler_ms": 0.875915,
+            "worker_ms": 30.012544,
+            "device_ms": 29.726112365722656
+          },
+          {
+            "epoch": 154,
+            "plan_hash": "7467f4fca96b8fb86bc769801bab3afa8458da1a3fce53a4b981f34c836cd04f",
+            "tokens": [
+              232673
+            ],
+            "scheduler_ms": 0.870514,
+            "worker_ms": 29.602005,
+            "device_ms": 29.317567825317383
+          },
+          {
+            "epoch": 155,
+            "plan_hash": "4e89fa84f7ebebc726cbf44c57cb12706624d79082618d071ebb3a8edf07c188",
+            "tokens": [],
+            "scheduler_ms": 0.499503,
+            "worker_ms": 25.901336,
+            "device_ms": 25.656383514404297
+          },
+          {
+            "epoch": 156,
+            "plan_hash": "5c9996cd56c72420b84ea876d5db224d9a01f3852892a9b72d3c63c904b18f0f",
+            "tokens": [],
+            "scheduler_ms": 0.532377,
+            "worker_ms": 26.518613,
+            "device_ms": 26.2674560546875
+          },
+          {
+            "epoch": 157,
+            "plan_hash": "71c4dd1592593669be492986100e7d242ae6f14f6766c4950679db3fe73d36c7",
+            "tokens": [
+              135154
+            ],
+            "scheduler_ms": 0.914875,
+            "worker_ms": 29.664664,
+            "device_ms": 29.39936065673828
+          },
+          {
+            "epoch": 158,
+            "plan_hash": "ee2f886904a78822c4706812e4fbac4e16814b9b8b76fddcfd2f0be48f5d0bf8",
+            "tokens": [],
+            "scheduler_ms": 0.481197,
+            "worker_ms": 25.865656,
+            "device_ms": 25.626304626464844
+          },
+          {
+            "epoch": 159,
+            "plan_hash": "cd13ce08d40f7e260e53b6ffd33acccb9a69c4181477b36513a9f0b0338f1a96",
+            "tokens": [],
+            "scheduler_ms": 0.442805,
+            "worker_ms": 26.021434,
+            "device_ms": 25.764095306396484
+          },
+          {
+            "epoch": 160,
+            "plan_hash": "26cdf82a005b95ce5fca45778cfbaadb73700b52a1138f004978b5d67c04c2bb",
+            "tokens": [
+              190473
+            ],
+            "scheduler_ms": 1.270782,
+            "worker_ms": 29.908929,
+            "device_ms": 29.632511138916016
+          },
+          {
+            "epoch": 161,
+            "plan_hash": "e79c2491f848abbda28a8487a9903e39b18add931b86eabd82fdc4d035f20faa",
+            "tokens": [],
+            "scheduler_ms": 0.430922,
+            "worker_ms": 25.760193,
+            "device_ms": 25.528671264648438
+          },
+          {
+            "epoch": 162,
+            "plan_hash": "cb1776e888ef394cf655e9f538300d037758cd7ca15d5a207bc105887a7fffc9",
+            "tokens": [
+              32641
+            ],
+            "scheduler_ms": 0.396775,
+            "worker_ms": 27.958348,
+            "device_ms": 27.720256805419922
+          },
+          {
+            "epoch": 163,
+            "plan_hash": "e933250b3386770967ff7e3ce97bb57cedf42a3f68e10f953af5153cdf4e0220",
+            "tokens": [
+              196621,
+              145342,
+              234925,
+              161226,
+              87518,
+              143410,
+              216696,
+              201225
+            ],
+            "scheduler_ms": 0.532859,
+            "worker_ms": 8.111463,
+            "device_ms": 7.939680099487305
+          },
+          {
+            "epoch": 164,
+            "plan_hash": "9d4bf505974d4f8cae518aec8f8beb30fe17941bb4d05adfee07f920ca3614e3",
+            "tokens": [
+              226623,
+              196280,
+              101142,
+              203218,
+              832,
+              237218,
+              196172,
+              196866
+            ],
+            "scheduler_ms": 0.531241,
+            "worker_ms": 8.138457,
+            "device_ms": 7.956511974334717
+          },
+          {
+            "epoch": 165,
+            "plan_hash": "a7d03238ec1b3b72f7c84c61a7e58e399e33f5bd5b75b384046c1295afdd1a32",
+            "tokens": [
+              239031,
+              187439,
+              131077,
+              78626,
+              16904,
+              198501,
+              238029,
+              214581
+            ],
+            "scheduler_ms": 0.525122,
+            "worker_ms": 8.000753,
+            "device_ms": 7.841728210449219
+          },
+          {
+            "epoch": 166,
+            "plan_hash": "6fb2062e2e0fce718e7b453f757f8cd18f3c5fa9b5906ee9cc2b5a0cf324686d",
+            "tokens": [
+              212038,
+              90765,
+              75906,
+              38593,
+              137433,
+              157620,
+              16384,
+              123660
+            ],
+            "scheduler_ms": 0.49866,
+            "worker_ms": 8.048725,
+            "device_ms": 7.879456043243408
+          },
+          {
+            "epoch": 167,
+            "plan_hash": "d01b938830df41e3069767b00d091d8df6172409ccbd9035b5790328186e31cb",
+            "tokens": [
+              11653,
+              167812,
+              205437,
+              157760,
+              223595,
+              209747,
+              116586,
+              193683
+            ],
+            "scheduler_ms": 0.490831,
+            "worker_ms": 7.993423,
+            "device_ms": 7.8305277824401855
+          },
+          {
+            "epoch": 168,
+            "plan_hash": "eff3b76ab65c447f89558af649ac3b1b99be5ff19707061ddb0807aa32d13123",
+            "tokens": [
+              6307,
+              79132,
+              18799,
+              157086,
+              77531,
+              173354,
+              6332,
+              152595
+            ],
+            "scheduler_ms": 0.500297,
+            "worker_ms": 8.036436,
+            "device_ms": 7.867616176605225
+          },
+          {
+            "epoch": 169,
+            "plan_hash": "a9c19f9db082236c14f38c1e856c64e51d9386b521e6d905a55cd3d9db0e1385",
+            "tokens": [
+              177277,
+              5965,
+              45777,
+              148727,
+              63633,
+              144124,
+              41270,
+              216993
+            ],
+            "scheduler_ms": 0.472548,
+            "worker_ms": 8.086608,
+            "device_ms": 7.918335914611816
+          },
+          {
+            "epoch": 170,
+            "plan_hash": "03a2f7f1ea3745f73a179522a56a617b6980a254102e3394f2463d3e79d5f882",
+            "tokens": [
+              136416,
+              111228,
+              141627,
+              131568,
+              246129,
+              92188,
+              10744,
+              180598
+            ],
+            "scheduler_ms": 0.499597,
+            "worker_ms": 8.020925,
+            "device_ms": 7.859776020050049
+          },
+          {
+            "epoch": 171,
+            "plan_hash": "00f7e042bd224da50ee28a461cc1dc8f10b342fe31e716d0f0a0dba92dd788d5",
+            "tokens": [
+              139908,
+              158425,
+              207776,
+              109046,
+              145174,
+              210541,
+              46237,
+              235544
+            ],
+            "scheduler_ms": 0.487833,
+            "worker_ms": 8.012457,
+            "device_ms": 7.845024108886719
+          },
+          {
+            "epoch": 172,
+            "plan_hash": "a127bcab6d340f04dbaa1c4a0a8567d4256212ccce20444058bfbb5b1a2a3006",
+            "tokens": [
+              144612,
+              171821,
+              115757,
+              91498,
+              220604,
+              60302,
+              69677,
+              195439
+            ],
+            "scheduler_ms": 0.476989,
+            "worker_ms": 9.141398,
+            "device_ms": 8.975232124328613
+          },
+          {
+            "epoch": 173,
+            "plan_hash": "081ba7a19bedea2662931bce3f56b2a4a7c048d2e852f40c8e37e556392f12ad",
+            "tokens": [
+              192628,
+              54027,
+              131062,
+              247874,
+              143363,
+              180038,
+              93513,
+              155578
+            ],
+            "scheduler_ms": 0.576701,
+            "worker_ms": 8.041387,
+            "device_ms": 7.878719806671143
+          },
+          {
+            "epoch": 174,
+            "plan_hash": "32fd37224f8678f43c4fd792aa26a80a3d930a651ac9d45c80cb92dac4975e9a",
+            "tokens": [
+              41922,
+              93015,
+              5939,
+              138834,
+              62280,
+              213900,
+              127189,
+              132910
+            ],
+            "scheduler_ms": 0.526511,
+            "worker_ms": 8.028712,
+            "device_ms": 7.858399868011475
+          },
+          {
+            "epoch": 175,
+            "plan_hash": "a987977c09af15d34c4d7e1ec91196a3869bf8496e5912ae235357c759ae2d62",
+            "tokens": [
+              29462,
+              239397,
+              177463,
+              154509,
+              3621,
+              192618,
+              119391,
+              211672
+            ],
+            "scheduler_ms": 0.513449,
+            "worker_ms": 7.978022,
+            "device_ms": 7.820799827575684
+          },
+          {
+            "epoch": 176,
+            "plan_hash": "0ec2dda24f72d6c80c16a695a033ef7f046c686507a33c970194584ea02d96b7",
+            "tokens": [
+              21161,
+              62093,
+              146954,
+              214695,
+              54647,
+              23683,
+              168955,
+              85398
+            ],
+            "scheduler_ms": 0.508492,
+            "worker_ms": 8.025729,
+            "device_ms": 7.858975887298584
+          },
+          {
+            "epoch": 177,
+            "plan_hash": "296d9b57ef40871ad47ac1024d2bb86b3f6ff6659a04d9ed5e1bedc0d2970546",
+            "tokens": [
+              133020,
+              134360,
+              82240,
+              84639,
+              40652,
+              44386,
+              126109,
+              170676
+            ],
+            "scheduler_ms": 0.49475,
+            "worker_ms": 7.9968,
+            "device_ms": 7.832736015319824
+          }
+        ]
+      },
+      {
+        "seconds": 0.858027506,
+        "requests": [
+          {
+            "uid": 35,
+            "ttft_ms": 192.510919,
+            "text": "w193143 w157478 w35891 w100797 w195221 w2778 w121802 w161336 w198797 w222888 w57664 w175880 w11707 w240497 w166414 w184857",
+            "usage": {
+              "prompt_tokens": 3584,
+              "completion_tokens": 16,
+              "total_tokens": 3600
+            }
+          },
+          {
+            "uid": 36,
+            "ttft_ms": 282.049431,
+            "text": "w142448 w64074 w127539 w13132 w108726 w105160 w106978 w167179 w70384 w76183 w18902 w155987 w63307 w74798 w197949 w210056",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 37,
+            "ttft_ms": 369.074204,
+            "text": "w166108 w145205 w139459 w219073 w21117 w88933 w150120 w229378 w5058 w153787 w29708 w179649 w183676 w82116 w176254 w238845",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 38,
+            "ttft_ms": 460.458447,
+            "text": "w220672 w38128 w54774 w40103 w213449 w14251 w69850 w161889 w136561 w225448 w145037 w134010 w226260 w215817 w247567 w33383",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 39,
+            "ttft_ms": 460.536946,
+            "text": "w130264 w148173 w133738 w149978 w75294 w123423 w3185 w231930 w193626 w61295 w28175 w138494 w237491 w832 w14127 w100767",
+            "usage": {
+              "prompt_tokens": 640,
+              "completion_tokens": 16,
+              "total_tokens": 656
+            }
+          },
+          {
+            "uid": 40,
+            "ttft_ms": 549.852006,
+            "text": "w213004 w117465 w29434 w50278 w218810 w123485 w48280 w116343 w167055 w176052 w89513 w173094 w43687 w115797 w100624 w139825",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 41,
+            "ttft_ms": 639.824884,
+            "text": "w118412 w42831 w75729 w245660 w27085 w155845 w94903 w233482 w198809 w220132 w129882 w59757 w207586 w49333 w168372 w191",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 42,
+            "ttft_ms": 697.066709,
+            "text": "w24054 w158786 w198748 w23907 w67399 w139315 w219712 w118034 w124999 w145650 w199631 w89074 w200501 w148781 w54820 w28877",
+            "usage": {
+              "prompt_tokens": 2432,
+              "completion_tokens": 16,
+              "total_tokens": 2448
+            }
+          }
+        ],
+        "steps": [
+          {
+            "epoch": 178,
+            "plan_hash": "32343ae7e0cb6f718c142432b2c248e7be4a9de3b00dc51681b6d5ae0b6f46b4",
+            "tokens": [],
+            "scheduler_ms": 0.435519,
+            "worker_ms": 33.645332,
+            "device_ms": 33.1220817565918
+          },
+          {
+            "epoch": 179,
+            "plan_hash": "470cfae52c340144340ddfda28b096ea125af4213f479e95d2f867d0799d85ec",
+            "tokens": [],
+            "scheduler_ms": 0.537845,
+            "worker_ms": 26.507727,
+            "device_ms": 26.195968627929688
+          },
+          {
+            "epoch": 180,
+            "plan_hash": "d568487abb60c3443557359e9a41a748184c25f253b218308782ff99d6f6cc5c",
+            "tokens": [],
+            "scheduler_ms": 0.598315,
+            "worker_ms": 26.758557,
+            "device_ms": 26.394399642944336
+          },
+          {
+            "epoch": 181,
+            "plan_hash": "d9cc6172d7962e74489ae3702fb76af3d364ffa1f05729c276d5451e3ad8e878",
+            "tokens": [
+              193150
+            ],
+            "scheduler_ms": 0.882941,
+            "worker_ms": 29.55689,
+            "device_ms": 29.29100799560547
+          },
+          {
+            "epoch": 182,
+            "plan_hash": "dae3d890a462c27ddf3df37c305dfa26051b116320a2e981f4dbed93290e21cc",
+            "tokens": [],
+            "scheduler_ms": 0.522632,
+            "worker_ms": 25.836395,
+            "device_ms": 25.59644889831543
+          },
+          {
+            "epoch": 183,
+            "plan_hash": "ed4108b2bddc29187ce39981d07926d5797cc7871115d8daf3173f1b6bb2fd01",
+            "tokens": [],
+            "scheduler_ms": 0.562288,
+            "worker_ms": 26.036145,
+            "device_ms": 25.79324722290039
+          },
+          {
+            "epoch": 184,
+            "plan_hash": "fb3531c2b0ddc714f1d43abad1439c8b93c07674f049ddcbde98e5273da10d5b",
+            "tokens": [
+              142455
+            ],
+            "scheduler_ms": 0.840869,
+            "worker_ms": 29.452976,
+            "device_ms": 29.19228744506836
+          },
+          {
+            "epoch": 185,
+            "plan_hash": "17f1cf643e3d9261e7f87352bd0d5c1ddab9dfebf74a0c7b43bb1f88e036776f",
+            "tokens": [],
+            "scheduler_ms": 0.495031,
+            "worker_ms": 25.886923,
+            "device_ms": 25.640384674072266
+          },
+          {
+            "epoch": 186,
+            "plan_hash": "5a782a5591ac226027823a3824460db04ace24a28f77ae40dadeadd3a7e2a3d3",
+            "tokens": [],
+            "scheduler_ms": 0.492212,
+            "worker_ms": 26.122342,
+            "device_ms": 25.87936019897461
+          },
+          {
+            "epoch": 187,
+            "plan_hash": "3969c73feb85d8dc341449196ab49ec9ac9b8eaa8510afff2f489ec760f3a972",
+            "tokens": [
+              166115
+            ],
+            "scheduler_ms": 0.794064,
+            "worker_ms": 29.505446,
+            "device_ms": 29.2423038482666
+          },
+          {
+            "epoch": 188,
+            "plan_hash": "d74eb7efa1344eaadd4f675b629afd91bd32614ac245b87bbd297ca0ce1aaf67",
+            "tokens": [],
+            "scheduler_ms": 0.491654,
+            "worker_ms": 25.878759,
+            "device_ms": 25.644512176513672
+          },
+          {
+            "epoch": 189,
+            "plan_hash": "e972c79d4bb377983a8dea33ab746d1cda9283f474d7c27bd5624664e2d20e4b",
+            "tokens": [],
+            "scheduler_ms": 0.460526,
+            "worker_ms": 26.060088,
+            "device_ms": 25.82419204711914
+          },
+          {
+            "epoch": 190,
+            "plan_hash": "f812400a152bf2eae72acf3e3a4bb75bd4f9ade1f2ef114d2f0eddebb8904174",
+            "tokens": [
+              220679,
+              130271
+            ],
+            "scheduler_ms": 1.187482,
+            "worker_ms": 32.02661,
+            "device_ms": 31.770944595336914
+          },
+          {
+            "epoch": 191,
+            "plan_hash": "f4e8fff8af6691bbb6fa0c62f795bbb63272c5aa6dca584e57da13e813b5cdbd",
+            "tokens": [],
+            "scheduler_ms": 0.439328,
+            "worker_ms": 25.739814,
+            "device_ms": 25.49715232849121
+          },
+          {
+            "epoch": 192,
+            "plan_hash": "0f6d9d7c8a091d858f359d2654f469182e7051ec85ebc9afbd5b31738f1fdf3f",
+            "tokens": [],
+            "scheduler_ms": 0.509927,
+            "worker_ms": 26.043886,
+            "device_ms": 25.791168212890625
+          },
+          {
+            "epoch": 193,
+            "plan_hash": "affb2f13f279ac928b432a221ce98482a42e0ee35f5dd9b779edfb5e6583ea7f",
+            "tokens": [
+              213011
+            ],
+            "scheduler_ms": 0.906972,
+            "worker_ms": 29.64959,
+            "device_ms": 29.3918399810791
+          },
+          {
+            "epoch": 194,
+            "plan_hash": "22e3a5b8c48cad68151b1aa0cc5938d9110dcbd2685b73949bd6100c3cc6f429",
+            "tokens": [],
+            "scheduler_ms": 0.462181,
+            "worker_ms": 25.823449,
+            "device_ms": 25.585216522216797
+          },
+          {
+            "epoch": 195,
+            "plan_hash": "d6ddeecc64fa04988ba6ff374f4d0cc196587471a30e49395517a925b9a01c68",
+            "tokens": [],
+            "scheduler_ms": 0.435453,
+            "worker_ms": 26.024087,
+            "device_ms": 25.78927993774414
+          },
+          {
+            "epoch": 196,
+            "plan_hash": "9638fb6e09491c93b5fb6e5aaca471e0dddb4f7a9dca7c807d1823a9c5209cc1",
+            "tokens": [
+              118419
+            ],
+            "scheduler_ms": 0.836443,
+            "worker_ms": 29.547104,
+            "device_ms": 29.279584884643555
+          },
+          {
+            "epoch": 197,
+            "plan_hash": "fdae9cfc6e6c13b2121417aadd03701953320438e5ad8e94daf7a6c2ced87011",
+            "tokens": [],
+            "scheduler_ms": 0.374034,
+            "worker_ms": 25.860417,
+            "device_ms": 25.6210880279541
+          },
+          {
+            "epoch": 198,
+            "plan_hash": "7ba06fc2537f9e0a8ec008b6ecac4eefa3c2bf035be70b0612d90eda3be7d7a8",
+            "tokens": [
+              24061
+            ],
+            "scheduler_ms": 0.361011,
+            "worker_ms": 26.234645,
+            "device_ms": 25.985631942749023
+          },
+          {
+            "epoch": 199,
+            "plan_hash": "bb3fb6ea09704ac0a4c890f7cb310a80b0cf3415a6d09965656646498841f8dd",
+            "tokens": [
+              157485,
+              64081,
+              145212,
+              38135,
+              148180,
+              117472,
+              42838,
+              158793
+            ],
+            "scheduler_ms": 0.511846,
+            "worker_ms": 8.221928,
+            "device_ms": 8.029952049255371
+          },
+          {
+            "epoch": 200,
+            "plan_hash": "00b1c1a9d63f46307ca7cef3f4c6a96497ae6efd04ab7125c6a1fbdeaed176ca",
+            "tokens": [
+              35898,
+              127546,
+              139466,
+              54781,
+              133745,
+              29441,
+              75736,
+              198755
+            ],
+            "scheduler_ms": 0.505541,
+            "worker_ms": 8.029285,
+            "device_ms": 7.864543914794922
+          },
+          {
+            "epoch": 201,
+            "plan_hash": "07c1bf56584df8354095f1cca494fca9bff91ebbb8d5903dab71a703bf0c48a3",
+            "tokens": [
+              100804,
+              13139,
+              219080,
+              40110,
+              149985,
+              50285,
+              245667,
+              23914
+            ],
+            "scheduler_ms": 2.613951,
+            "worker_ms": 8.026981,
+            "device_ms": 7.864863872528076
+          },
+          {
+            "epoch": 202,
+            "plan_hash": "03e443340a51b8c3fc576a5237fd113fb925c334c0fa3cc4cc57449aaeae6353",
+            "tokens": [
+              195228,
+              108733,
+              21124,
+              213456,
+              75301,
+              218817,
+              27092,
+              67406
+            ],
+            "scheduler_ms": 0.498061,
+            "worker_ms": 8.012365,
+            "device_ms": 7.849887847900391
+          },
+          {
+            "epoch": 203,
+            "plan_hash": "e64e7c3bc83a7c0bef3c6c03b4a1966057b20be0dcb0fa65d5d2fedb3489b217",
+            "tokens": [
+              2785,
+              105167,
+              88940,
+              14258,
+              123430,
+              123492,
+              155852,
+              139322
+            ],
+            "scheduler_ms": 0.477859,
+            "worker_ms": 8.026262,
+            "device_ms": 7.850527763366699
+          },
+          {
+            "epoch": 204,
+            "plan_hash": "97fb3f0c52921f7df2f6cac35e56604dd22042e743f3d1ce8e9587f6e8fc86ed",
+            "tokens": [
+              121809,
+              106985,
+              150127,
+              69857,
+              3192,
+              48287,
+              94910,
+              219719
+            ],
+            "scheduler_ms": 0.468059,
+            "worker_ms": 7.995815,
+            "device_ms": 7.8351359367370605
+          },
+          {
+            "epoch": 205,
+            "plan_hash": "e8b6fded00c76d883407b1e30f8892dcd85cb143587c8f9a2c0b15d7a45a83bd",
+            "tokens": [
+              161343,
+              167186,
+              229385,
+              161896,
+              231937,
+              116350,
+              233489,
+              118041
+            ],
+            "scheduler_ms": 0.472606,
+            "worker_ms": 7.999454,
+            "device_ms": 7.833375930786133
+          },
+          {
+            "epoch": 206,
+            "plan_hash": "0a50b19f2b1b5ffba9769cc8f1391630b9bc9f9a4fbebdd00bab92b0f3bcb0f5",
+            "tokens": [
+              198804,
+              70391,
+              5065,
+              136568,
+              193633,
+              167062,
+              198816,
+              125006
+            ],
+            "scheduler_ms": 0.473172,
+            "worker_ms": 7.986834,
+            "device_ms": 7.820191860198975
+          },
+          {
+            "epoch": 207,
+            "plan_hash": "010aded99f255ba42487b120c784eb9db49670d75080bd449e23568d7de15045",
+            "tokens": [
+              222895,
+              76190,
+              153794,
+              225455,
+              61302,
+              176059,
+              220139,
+              145657
+            ],
+            "scheduler_ms": 0.490137,
+            "worker_ms": 8.007471,
+            "device_ms": 7.841216087341309
+          },
+          {
+            "epoch": 208,
+            "plan_hash": "668bdf57081d8b27b087c55a3d8bf158b25c4c4c710fa2a3f80f3cb3e399c747",
+            "tokens": [
+              57671,
+              18909,
+              29715,
+              145044,
+              28182,
+              89520,
+              129889,
+              199638
+            ],
+            "scheduler_ms": 0.465009,
+            "worker_ms": 8.065005,
+            "device_ms": 7.89788818359375
+          },
+          {
+            "epoch": 209,
+            "plan_hash": "0286514c885270c602f05de3fc6b3ed1648f331e8903bb46b3d71b68df9d88c6",
+            "tokens": [
+              175887,
+              155994,
+              179656,
+              134017,
+              138501,
+              173101,
+              59764,
+              89081
+            ],
+            "scheduler_ms": 0.463844,
+            "worker_ms": 8.020128,
+            "device_ms": 7.854944229125977
+          },
+          {
+            "epoch": 210,
+            "plan_hash": "f3ce31dc3af19427c57a174739346526c7c436b6bb09ffcbceae7474a9320149",
+            "tokens": [
+              11714,
+              63314,
+              183683,
+              226267,
+              237498,
+              43694,
+              207593,
+              200508
+            ],
+            "scheduler_ms": 0.460814,
+            "worker_ms": 8.027574,
+            "device_ms": 7.863872051239014
+          },
+          {
+            "epoch": 211,
+            "plan_hash": "a1b20e43931308db067263e7fe01555da1d9c22d1a496a674da4409b271f6d33",
+            "tokens": [
+              240504,
+              74805,
+              82123,
+              215824,
+              839,
+              115804,
+              49340,
+              148788
+            ],
+            "scheduler_ms": 0.4626,
+            "worker_ms": 10.082919,
+            "device_ms": 9.921952247619629
+          },
+          {
+            "epoch": 212,
+            "plan_hash": "41394c93b056bc8d8417bfa0911bddae1781ea33cad668f214d4bd9626365371",
+            "tokens": [
+              166421,
+              197956,
+              176261,
+              247574,
+              14134,
+              100631,
+              168379,
+              54827
+            ],
+            "scheduler_ms": 0.533464,
+            "worker_ms": 8.106693,
+            "device_ms": 7.923776149749756
+          },
+          {
+            "epoch": 213,
+            "plan_hash": "0ae5fcec34d2bde16abed9c6f49ae49f24e8472826971f13f01a14a3fc0f19de",
+            "tokens": [
+              184864,
+              210063,
+              238852,
+              33390,
+              100774,
+              139832,
+              198,
+              28884
+            ],
+            "scheduler_ms": 0.499514,
+            "worker_ms": 7.989224,
+            "device_ms": 7.8245439529418945
+          }
+        ]
+      },
+      {
+        "seconds": 0.851778034,
+        "requests": [
+          {
+            "uid": 43,
+            "ttft_ms": 159.195977,
+            "text": "w71799 w81222 w78229 w232761 w78676 w235309 w12396 w61972 w58135 w222784 w136655 w140062 w91854 w239236 w18982 w227147",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 44,
+            "ttft_ms": 248.264271,
+            "text": "w6872 w67168 w236656 w95378 w145874 w29331 w184705 w132017 w205639 w106042 w111210 w199582 w59319 w194295 w90191 w206102",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 45,
+            "ttft_ms": 338.248054,
+            "text": "w243109 w179405 w137843 w7921 w187245 w53090 w185030 w55127 w116507 w84098 w495 w52257 w130860 w64244 w205492 w9277",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 46,
+            "ttft_ms": 429.909513,
+            "text": "w196612 w172692 w72545 w78031 w33123 w238820 w210045 w187509 w98994 w65702 w99177 w111340 w235020 w127729 w21153 w99805",
+            "usage": {
+              "prompt_tokens": 3008,
+              "completion_tokens": 16,
+              "total_tokens": 3024
+            }
+          },
+          {
+            "uid": 47,
+            "ttft_ms": 462.343937,
+            "text": "w12340 w26973 w175023 w193303 w47441 w170390 w198496 w129028 w164488 w44225 w197554 w152420 w92973 w154248 w213100 w21052",
+            "usage": {
+              "prompt_tokens": 640,
+              "completion_tokens": 16,
+              "total_tokens": 656
+            }
+          },
+          {
+            "uid": 48,
+            "ttft_ms": 557.59538,
+            "text": "w20290 w203628 w199345 w100303 w231459 w226976 w55534 w26333 w238415 w88653 w67542 w41650 w209264 w69481 w160428 w8566",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 49,
+            "ttft_ms": 619.1885,
+            "text": "w123132 w130935 w74751 w172548 w234375 w233928 w77104 w107137 w52853 w156216 w188694 w58377 w229802 w166409 w26583 w45012",
+            "usage": {
+              "prompt_tokens": 2944,
+              "completion_tokens": 16,
+              "total_tokens": 2960
+            }
+          },
+          {
+            "uid": 50,
+            "ttft_ms": 693.586519,
+            "text": "w4226 w11681 w18942 w102046 w159660 w248196 w63895 w60452 w55958 w45377 w52848 w96765 w77527 w109490 w127599 w209478",
+            "usage": {
+              "prompt_tokens": 2432,
+              "completion_tokens": 16,
+              "total_tokens": 2448
+            }
+          }
+        ],
+        "steps": [
+          {
+            "epoch": 214,
+            "plan_hash": "c5dd2215b675c8f6398b57c5a20b63b975bdf876e2f2ecd19df12a9666f7ac41",
+            "tokens": [],
+            "scheduler_ms": 0.998987,
+            "worker_ms": 33.673544,
+            "device_ms": 33.15126419067383
+          },
+          {
+            "epoch": 215,
+            "plan_hash": "f2a35483819924edabe6d85736f7486b7889f7ffef57a86aebe77d4ac5d358de",
+            "tokens": [],
+            "scheduler_ms": 0.569403,
+            "worker_ms": 26.261358,
+            "device_ms": 25.977855682373047
+          },
+          {
+            "epoch": 216,
+            "plan_hash": "c1203e3e2762742fad0b96db3d767d14d3571e0b24518f4cd5c1ebd1d30edf60",
+            "tokens": [
+              71806
+            ],
+            "scheduler_ms": 0.863584,
+            "worker_ms": 29.741222,
+            "device_ms": 29.466720581054688
+          },
+          {
+            "epoch": 217,
+            "plan_hash": "e280d57052f34d1dcefd4085562d56035d6104e24a628a084519f438663f75fd",
+            "tokens": [],
+            "scheduler_ms": 0.566202,
+            "worker_ms": 25.795833,
+            "device_ms": 25.554336547851562
+          },
+          {
+            "epoch": 218,
+            "plan_hash": "d7e8df32f8a978ccc3b64bf85f8e159a9a34f6a32e35011fc1cc732f9bc29682",
+            "tokens": [],
+            "scheduler_ms": 0.52628,
+            "worker_ms": 25.883384,
+            "device_ms": 25.651071548461914
+          },
+          {
+            "epoch": 219,
+            "plan_hash": "733b3e56fed5def11ba1c3ee5aa183f9189e0d959c8d4469eb5848208115a3aa",
+            "tokens": [
+              6879
+            ],
+            "scheduler_ms": 0.839445,
+            "worker_ms": 29.596792,
+            "device_ms": 29.338367462158203
+          },
+          {
+            "epoch": 220,
+            "plan_hash": "00201f9fb5b8975522e83ce0bcb167f4af75f3ce376d36051481cd1b87f94b08",
+            "tokens": [],
+            "scheduler_ms": 0.507966,
+            "worker_ms": 25.932539,
+            "device_ms": 25.71241569519043
+          },
+          {
+            "epoch": 221,
+            "plan_hash": "87e24ba0986c04dea5217d2e81f44c7cd6e29cc675629a1a88d9a69a76a3b911",
+            "tokens": [],
+            "scheduler_ms": 0.483913,
+            "worker_ms": 25.97521,
+            "device_ms": 25.73846435546875
+          },
+          {
+            "epoch": 222,
+            "plan_hash": "9b99ac02d4411da67195c08aaaee6b9ee510d3e67d4cde1f395f355c97785b7f",
+            "tokens": [
+              243116
+            ],
+            "scheduler_ms": 0.811186,
+            "worker_ms": 29.658048,
+            "device_ms": 29.383712768554688
+          },
+          {
+            "epoch": 223,
+            "plan_hash": "995a9fec3e25d41c2fed4d0830a5a61026fd76b5542cd444cda2034ef8108ae3",
+            "tokens": [],
+            "scheduler_ms": 0.52392,
+            "worker_ms": 26.12764,
+            "device_ms": 25.893312454223633
+          },
+          {
+            "epoch": 224,
+            "plan_hash": "04364af4e9bf9a3d55a452e38dc38bd8b7d8854056015558a3f17157633c6e1d",
+            "tokens": [],
+            "scheduler_ms": 0.516897,
+            "worker_ms": 25.993605,
+            "device_ms": 25.769855499267578
+          },
+          {
+            "epoch": 225,
+            "plan_hash": "278abac7cb1a36f4df95264114c206d298373b3446e9056586b41d35f1b7bc62",
+            "tokens": [
+              196619
+            ],
+            "scheduler_ms": 0.893092,
+            "worker_ms": 30.222492,
+            "device_ms": 29.961984634399414
+          },
+          {
+            "epoch": 226,
+            "plan_hash": "c3ffaa2232928dd4f6317cab2718b9117d9ce03556af317cda2dade3e66da088",
+            "tokens": [
+              12347
+            ],
+            "scheduler_ms": 0.895414,
+            "worker_ms": 29.448011,
+            "device_ms": 29.173856735229492
+          },
+          {
+            "epoch": 227,
+            "plan_hash": "3656a5da109040fe180d2ee717d864120ece60ead8b69e268afcf4332e77e942",
+            "tokens": [],
+            "scheduler_ms": 0.666789,
+            "worker_ms": 30.657229,
+            "device_ms": 30.339744567871094
+          },
+          {
+            "epoch": 228,
+            "plan_hash": "5f497886843d873764f9b737b7ad30e417bbd9f2f6ae47232356e9f5d1331983",
+            "tokens": [],
+            "scheduler_ms": 0.541328,
+            "worker_ms": 26.28662,
+            "device_ms": 26.029056549072266
+          },
+          {
+            "epoch": 229,
+            "plan_hash": "b8d868fd8982ddfc58dd2b7bf391a811f472ec6c65aa5d550f1c06501e6f647d",
+            "tokens": [
+              20297
+            ],
+            "scheduler_ms": 0.91536,
+            "worker_ms": 29.936375,
+            "device_ms": 29.656543731689453
+          },
+          {
+            "epoch": 230,
+            "plan_hash": "b2108fe79405e3a884e798702d397c218393ce60daed9ae1120f6b03055f882a",
+            "tokens": [],
+            "scheduler_ms": 0.578734,
+            "worker_ms": 26.737,
+            "device_ms": 26.25596809387207
+          },
+          {
+            "epoch": 231,
+            "plan_hash": "4d7a49757dee4f2a09a664acc1e256fd2a2627a6da6a7fbd9c2375194fd81d1a",
+            "tokens": [
+              123139
+            ],
+            "scheduler_ms": 0.929292,
+            "worker_ms": 29.845974,
+            "device_ms": 29.566848754882812
+          },
+          {
+            "epoch": 232,
+            "plan_hash": "f82ba488b9ed1fa5cc15e5e1a18bc010fb987f378832f7b45344109bb7f90f49",
+            "tokens": [],
+            "scheduler_ms": 0.417232,
+            "worker_ms": 25.754742,
+            "device_ms": 25.5150089263916
+          },
+          {
+            "epoch": 233,
+            "plan_hash": "05201a4c887c1838925be4896e2010549bc6395276b514f77cb21b4d4801424d",
+            "tokens": [],
+            "scheduler_ms": 0.402889,
+            "worker_ms": 25.9304,
+            "device_ms": 25.699583053588867
+          },
+          {
+            "epoch": 234,
+            "plan_hash": "95fc613210ee31536504a04e3bfc5aebbc0886d2c1e34f9c6befe718e780c299",
+            "tokens": [
+              4233
+            ],
+            "scheduler_ms": 0.37009,
+            "worker_ms": 16.802682,
+            "device_ms": 16.587520599365234
+          },
+          {
+            "epoch": 235,
+            "plan_hash": "6c43c6c622d16ef08179d233eb3e26a79b6571f55c412bf67a0f7da8e497d935",
+            "tokens": [
+              81229,
+              67175,
+              179412,
+              172699,
+              26980,
+              203635,
+              130942,
+              11688
+            ],
+            "scheduler_ms": 0.568087,
+            "worker_ms": 8.312454,
+            "device_ms": 8.116095542907715
+          },
+          {
+            "epoch": 236,
+            "plan_hash": "442c05e4e373d49b4094ba2d9a0356c584201ccee54342c86dd7cf920d718d8c",
+            "tokens": [
+              78236,
+              236663,
+              137850,
+              72552,
+              175030,
+              199352,
+              74758,
+              18949
+            ],
+            "scheduler_ms": 0.534893,
+            "worker_ms": 8.036523,
+            "device_ms": 7.872128009796143
+          },
+          {
+            "epoch": 237,
+            "plan_hash": "b88ae25ffe84d340e0cbe9536932c3beec8cedb9ad211f2f19049f7441383958",
+            "tokens": [
+              232768,
+              95385,
+              7928,
+              78038,
+              193310,
+              100310,
+              172555,
+              102053
+            ],
+            "scheduler_ms": 0.514108,
+            "worker_ms": 8.032805,
+            "device_ms": 7.8733439445495605
+          },
+          {
+            "epoch": 238,
+            "plan_hash": "8c0692813b1245f2b57624203c8744f431eedc166cfef6c6060c9c36bac1847b",
+            "tokens": [
+              78683,
+              145881,
+              187252,
+              33130,
+              47448,
+              231466,
+              234382,
+              159667
+            ],
+            "scheduler_ms": 0.503731,
+            "worker_ms": 7.990633,
+            "device_ms": 7.823616027832031
+          },
+          {
+            "epoch": 239,
+            "plan_hash": "1d3091143f13b2c49dae8d6284ff9917ab80ee3c7d2eb9f66ec2189653de4e0f",
+            "tokens": [
+              235316,
+              29338,
+              53097,
+              238827,
+              170397,
+              226983,
+              233935,
+              248203
+            ],
+            "scheduler_ms": 0.489389,
+            "worker_ms": 8.112393,
+            "device_ms": 7.8725762367248535
+          },
+          {
+            "epoch": 240,
+            "plan_hash": "7e00769b5c12b8031a6db5134145ee081d287535083cd94f419ba119476ea844",
+            "tokens": [
+              12403,
+              184712,
+              185037,
+              210052,
+              198503,
+              55541,
+              77111,
+              63902
+            ],
+            "scheduler_ms": 0.511883,
+            "worker_ms": 7.997581,
+            "device_ms": 7.8361921310424805
+          },
+          {
+            "epoch": 241,
+            "plan_hash": "eb9beef2d2f8e8a5b2068424e8f7f6faa307e525a557c5e0e41ee21d677092d5",
+            "tokens": [
+              61979,
+              132024,
+              55134,
+              187516,
+              129035,
+              26340,
+              107144,
+              60459
+            ],
+            "scheduler_ms": 0.570501,
+            "worker_ms": 8.030888,
+            "device_ms": 7.858208179473877
+          },
+          {
+            "epoch": 242,
+            "plan_hash": "f676cc5d2531f58c806c9d6bd3f411ec825d2633b435f5e7f88da73d483b6fc4",
+            "tokens": [
+              58142,
+              205646,
+              116514,
+              99001,
+              164495,
+              238422,
+              52860,
+              55965
+            ],
+            "scheduler_ms": 0.520826,
+            "worker_ms": 7.978778,
+            "device_ms": 7.818528175354004
+          },
+          {
+            "epoch": 243,
+            "plan_hash": "e620def604c66e4d81ffe3e31b66f1c9d1ef52b5558e5172aa9ec56416463d2e",
+            "tokens": [
+              222791,
+              106049,
+              84105,
+              65709,
+              44232,
+              88660,
+              156223,
+              45384
+            ],
+            "scheduler_ms": 0.521686,
+            "worker_ms": 8.052757,
+            "device_ms": 7.8820481300354
+          },
+          {
+            "epoch": 244,
+            "plan_hash": "a1c08cbb1c8551b9ab0829cfca93ccfee51b1d293cf67e7d33429f08119173d3",
+            "tokens": [
+              136662,
+              111217,
+              502,
+              99184,
+              197561,
+              67549,
+              188701,
+              52855
+            ],
+            "scheduler_ms": 0.509757,
+            "worker_ms": 7.998596,
+            "device_ms": 7.835775852203369
+          },
+          {
+            "epoch": 245,
+            "plan_hash": "0a33972a9cb1667abb263017ac5c21a3a5e9419b18709c1a5546a1799307338e",
+            "tokens": [
+              140069,
+              199589,
+              52264,
+              111347,
+              152427,
+              41657,
+              58384,
+              96772
+            ],
+            "scheduler_ms": 0.479183,
+            "worker_ms": 8.028585,
+            "device_ms": 7.863552093505859
+          },
+          {
+            "epoch": 246,
+            "plan_hash": "457b281b6b092b90984440e84577d1ec341d1d4207513d72f6f12fb3b9ca590d",
+            "tokens": [
+              91861,
+              59326,
+              130867,
+              235027,
+              92980,
+              209271,
+              229809,
+              77534
+            ],
+            "scheduler_ms": 0.475174,
+            "worker_ms": 8.083496,
+            "device_ms": 7.81657600402832
+          },
+          {
+            "epoch": 247,
+            "plan_hash": "850b9099d038006e6673de8fbb7710076f7b0d5f6334b1f18ced611b1e7c1017",
+            "tokens": [
+              239243,
+              194302,
+              64251,
+              127736,
+              154255,
+              69488,
+              166416,
+              109497
+            ],
+            "scheduler_ms": 0.564287,
+            "worker_ms": 8.036919,
+            "device_ms": 7.867807865142822
+          },
+          {
+            "epoch": 248,
+            "plan_hash": "25728efb9ae586503afd26230ec4a84c42a3dad7ccdd702587fdf6f95e018770",
+            "tokens": [
+              18989,
+              90198,
+              205499,
+              21160,
+              213107,
+              160435,
+              26590,
+              127606
+            ],
+            "scheduler_ms": 0.536474,
+            "worker_ms": 8.02857,
+            "device_ms": 7.861983776092529
+          },
+          {
+            "epoch": 249,
+            "plan_hash": "0ee9f37d9d0a8aa13de07df1d56285f97d058de14a29300e7ba4458cfddd144d",
+            "tokens": [
+              227154,
+              206109,
+              9284,
+              99812,
+              21059,
+              8573,
+              45019,
+              209485
+            ],
+            "scheduler_ms": 0.514601,
+            "worker_ms": 7.98855,
+            "device_ms": 7.82150411605835
+          }
+        ]
+      }
+    ]
+  }
+]

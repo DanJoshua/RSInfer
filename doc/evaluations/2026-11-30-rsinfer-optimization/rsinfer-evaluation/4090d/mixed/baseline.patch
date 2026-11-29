@@ -1,0 +1,131 @@
+diff --git a/engine/core/sched/loop.py b/engine/core/sched/loop.py
+index 4c665b6..d9d360b 100644
+--- a/engine/core/sched/loop.py
++++ b/engine/core/sched/loop.py
+@@ -1122,12 +1122,13 @@ class Scheduler:
+         """What can run, and each domain's view of it."""
+         kinds: dict[int, tuple[Kind, Request, int]] = {}
+         views = [_View() for _ in self.domains]
++        single_domain = len(views) == 1
+         queued = [0] * len(self.domains)
+         for request in self.table.entries():
+             if request.row is not None:
+                 dom = self._domain(request.row)
+                 views[dom].free_rows -= 1
+-                if not request.finished():
++                if not single_domain and not request.finished():
+                     rem = len(request.prompt_tokens) - (request.computed + tokens.get(request.input.request, 0))
+                     if rem > 0:
+                         queued[dom] += rem
+@@ -1142,6 +1143,9 @@ class Scheduler:
+             if request.row is not None:
+                 view = views[self._domain(request.row)]
+                 planned = request.computed + tokens.get(rid, 0)
++            elif single_domain:
++                view = views[0]
++                planned = self.ledgers[0].match(rid, request.prompt_tokens) if view.free_rows > 0 else 0
+             else:
+                 domain, planned = self._route(request, views, room, queued)
+                 view = views[domain]
+@@ -1174,7 +1178,7 @@ class Scheduler:
+         extent = self._extent(len(prompt), request.input.max_tokens)
+         balance = self.balance_prefill()
+         open_ = [d for d, view in enumerate(views) if view.free_rows > 0 and
+-                 (len(views) == 1 or self.ledgers[d].fits(extent))]
++                 self.ledgers[d].fits(extent)]
+         if not open_:
+             domain = (max(range(len(room)), key=lambda d: (-queued[d], room[d], -d))
+                       if balance else max(range(len(room)), key=lambda d: (room[d], -d)))
+@@ -1445,7 +1449,12 @@ class Scheduler:
+                 step.next_tokens.append(-1)
+             else:
+                 step.from_previous.append(0)
+-                step.tokens.extend(request.prompt_tokens[planned:planned + n])
++                chunk = request.prompt_tokens[planned:planned + n]
++                if isinstance(chunk, memoryview) and chunk.format == "q" and chunk.c_contiguous:
++                    # Copy the packed i64 column without boxing each prompt token.
++                    step.tokens.frombytes(chunk.cast("B"))
++                else:
++                    step.tokens.extend(chunk)
+                 step.prefills += 1
+                 step.prefill_rows.add(row)
+                 # the draft model's extend takes the token after the chunk (BatchPlan.next_tokens)
+diff --git a/engine/core/state/alloc/pool.py b/engine/core/state/alloc/pool.py
+index f533887..97d800a 100644
+--- a/engine/core/state/alloc/pool.py
++++ b/engine/core/state/alloc/pool.py
+@@ -56,11 +56,27 @@ class Free:
+         yield from range(self.fresh)
+         yield from self.returned
+ 
+-    def pop(self) -> int:
+-        if self.returned:
+-            return self.returned.pop()
+-        self.fresh -= 1
+-        return self.fresh
++    def take(self, count: int) -> list[int] | None:
++        """Take items in stack order, or leave the pool untouched if it is short."""
++        if count <= 0:
++            return []
++        if count > len(self):
++            return None
++        if count == 1:
++            if self.returned:
++                return [self.returned.pop()]
++            self.fresh -= 1
++            return [self.fresh]
++        reused = min(count, len(self.returned))
++        items: list[int] = []
++        if reused:
++            items = self.returned[-reused:]
++            del self.returned[-reused:]
++            items.reverse()
++        previous_fresh = self.fresh
++        self.fresh -= count - reused
++        items.extend(range(previous_fresh - 1, self.fresh - 1, -1))
++        return items
+ 
+     def extend(self, items: Iterable[int]) -> None:
+         self.returned.extend(items)
+@@ -110,16 +126,11 @@ class Pool:
+     def reusable(self, block_hashes: Sequence[int], limit: int) -> int:
+         return 0  # prefix caching is off, just as in mini-sglang's NaivePrefixCache
+ 
+-    def _allocate(self, n: int) -> list[int] | None:
+-        if n > len(self.free):
+-            return None
+-        return [self.free.pop() for _ in range(n)]
+-
+     def admit(self, request: int, block_hashes: Sequence[int], length: int, new_tokens: int,
+               step: int) -> Admitted | None:
+         if request in self.holdings or length:
+             raise ValueError("request already admitted or prefix caching was requested")
+-        items = self._allocate(self.count(new_tokens))
++        items = self.free.take(self.count(new_tokens))
+         if items is None:
+             return None
+         self.holdings[request] = Holding(items)
+@@ -131,7 +142,7 @@ class Pool:
+         return max(0, self.count(holding.position + new_tokens) - len(holding.items))
+ 
+     def take(self, request: int, n: int) -> list[int] | None:
+-        items = self._allocate(n)
++        items = self.free.take(n)
+         if items is not None:
+             holding = self.holdings[request]
+             holding.items.extend(items)
+diff --git a/engine/core/state/alloc/radix.py b/engine/core/state/alloc/radix.py
+index 895bc01..0c3f69a 100644
+--- a/engine/core/state/alloc/radix.py
++++ b/engine/core/state/alloc/radix.py
+@@ -480,9 +480,7 @@ class RadixLedger:
+                 pages, states = self.tree.evict_states(n - len(free))
+             self.free[KV].extend(pages)
+             self.free[self.slot_kind].extend(states)
+-        if len(free) < n:
+-            return None
+-        return [free.pop() for _ in range(n)]
++        return free.take(n)
+ 
+     def _flush_capped(self) -> None:
+         if self.tree.freed_states:

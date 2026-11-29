@@ -1,0 +1,318 @@
+[
+  {
+    "run": 0,
+    "variant": "base",
+    "ready_s": 21.979420144110918,
+    "prewarm_ms": 0.0,
+    "rows": [
+      {
+        "input_tokens": 4,
+        "uid": 1627708849026760704,
+        "start_ns": 8010693217585505,
+        "end_ns": 8010696073804711,
+        "ttft_ms": 2687.691851,
+        "output": "w92687 w94514",
+        "batch_ms": 127.0482
+      },
+      {
+        "input_tokens": 128,
+        "uid": 1627708849026760705,
+        "start_ns": 8010696073993496,
+        "end_ns": 8010696467692182,
+        "ttft_ms": 384.343452,
+        "output": "w181113 w117776",
+        "batch_ms": 1.109931
+      },
+      {
+        "input_tokens": 128,
+        "uid": 1627708849026760706,
+        "start_ns": 8010696467863921,
+        "end_ns": 8010696498299677,
+        "ttft_ms": 20.803225,
+        "output": "w204277 w172055",
+        "batch_ms": 0.809479
+      },
+      {
+        "input_tokens": 2048,
+        "uid": 1627708849026760707,
+        "start_ns": 8010696498551423,
+        "end_ns": 8010696584711266,
+        "ttft_ms": 77.377453,
+        "output": "w198975 w79178",
+        "batch_ms": 5.904389
+      },
+      {
+        "input_tokens": 2048,
+        "uid": 1627708849026760708,
+        "start_ns": 8010696584941636,
+        "end_ns": 8010696662539144,
+        "ttft_ms": 68.993534,
+        "output": "w168223 w141255",
+        "batch_ms": 0.464189
+      }
+    ],
+    "gpu": [
+      {
+        "free_mib": 24082,
+        "used_mib": 1,
+        "temp_c": 30,
+        "util_pct": 0
+      },
+      {
+        "free_mib": 15804,
+        "used_mib": 8280,
+        "temp_c": 31,
+        "util_pct": 0
+      },
+      {
+        "free_mib": 14804,
+        "used_mib": 9280,
+        "temp_c": 35,
+        "util_pct": 0
+      },
+      {
+        "free_mib": 24082,
+        "used_mib": 1,
+        "temp_c": 32,
+        "util_pct": 0
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "variant": "prewarm",
+    "ready_s": 23.42828128580004,
+    "prewarm_ms": 564.609786,
+    "rows": [
+      {
+        "input_tokens": 4,
+        "uid": 3000603103767560192,
+        "start_ns": 8010721934718492,
+        "end_ns": 8010723326873766,
+        "ttft_ms": 1368.738974,
+        "output": "w92687 w94514",
+        "batch_ms": 125.6422
+      },
+      {
+        "input_tokens": 128,
+        "uid": 3000603103767560193,
+        "start_ns": 8010723327043664,
+        "end_ns": 8010723378233355,
+        "ttft_ms": 41.603555,
+        "output": "w181113 w117776",
+        "batch_ms": 0.831745
+      },
+      {
+        "input_tokens": 128,
+        "uid": 3000603103767560194,
+        "start_ns": 8010723378372702,
+        "end_ns": 8010723407682014,
+        "ttft_ms": 20.360828,
+        "output": "w204277 w172055",
+        "batch_ms": 0.65919
+      },
+      {
+        "input_tokens": 2048,
+        "uid": 3000603103767560195,
+        "start_ns": 8010723407915644,
+        "end_ns": 8010723488059529,
+        "ttft_ms": 71.295941,
+        "output": "w198975 w79178",
+        "batch_ms": 0.46066
+      },
+      {
+        "input_tokens": 2048,
+        "uid": 3000603103767560196,
+        "start_ns": 8010723488283103,
+        "end_ns": 8010723566171955,
+        "ttft_ms": 68.342682,
+        "output": "w168223 w141255",
+        "batch_ms": 0.408181
+      }
+    ],
+    "gpu": [
+      {
+        "free_mib": 24082,
+        "used_mib": 1,
+        "temp_c": 32,
+        "util_pct": 0
+      },
+      {
+        "free_mib": 15804,
+        "used_mib": 8280,
+        "temp_c": 31,
+        "util_pct": 0
+      },
+      {
+        "free_mib": 14804,
+        "used_mib": 9280,
+        "temp_c": 36,
+        "util_pct": 14
+      },
+      {
+        "free_mib": 24082,
+        "used_mib": 1,
+        "temp_c": 32,
+        "util_pct": 0
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "variant": "prewarm",
+    "ready_s": 21.928084179759026,
+    "prewarm_ms": 540.177288,
+    "rows": [
+      {
+        "input_tokens": 4,
+        "uid": 4285757133770719232,
+        "start_ns": 8010747278276430,
+        "end_ns": 8010748953585269,
+        "ttft_ms": 1645.915971,
+        "output": "w92687 w94514",
+        "batch_ms": 138.92745
+      },
+      {
+        "input_tokens": 128,
+        "uid": 4285757133770719233,
+        "start_ns": 8010748953754665,
+        "end_ns": 8010749010026881,
+        "ttft_ms": 46.746489,
+        "output": "w181113 w117776",
+        "batch_ms": 0.987865
+      },
+      {
+        "input_tokens": 128,
+        "uid": 4285757133770719234,
+        "start_ns": 8010749010168288,
+        "end_ns": 8010749041543014,
+        "ttft_ms": 21.484261,
+        "output": "w204277 w172055",
+        "batch_ms": 0.765266
+      },
+      {
+        "input_tokens": 2048,
+        "uid": 4285757133770719235,
+        "start_ns": 8010749041775545,
+        "end_ns": 8010749122577093,
+        "ttft_ms": 72.440531,
+        "output": "w198975 w79178",
+        "batch_ms": 0.555056
+      },
+      {
+        "input_tokens": 2048,
+        "uid": 4285757133770719236,
+        "start_ns": 8010749122819728,
+        "end_ns": 8010749200151985,
+        "ttft_ms": 68.899262,
+        "output": "w168223 w141255",
+        "batch_ms": 0.530772
+      }
+    ],
+    "gpu": [
+      {
+        "free_mib": 24082,
+        "used_mib": 1,
+        "temp_c": 32,
+        "util_pct": 0
+      },
+      {
+        "free_mib": 15804,
+        "used_mib": 8280,
+        "temp_c": 32,
+        "util_pct": 0
+      },
+      {
+        "free_mib": 14804,
+        "used_mib": 9280,
+        "temp_c": 34,
+        "util_pct": 51
+      },
+      {
+        "free_mib": 24082,
+        "used_mib": 1,
+        "temp_c": 32,
+        "util_pct": 0
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "variant": "base",
+    "ready_s": 22.2273340402171,
+    "prewarm_ms": 0.0,
+    "rows": [
+      {
+        "input_tokens": 4,
+        "uid": 3046776531935297536,
+        "start_ns": 8010773276635101,
+        "end_ns": 8010775216772696,
+        "ttft_ms": 1915.384976,
+        "output": "w92687 w94514",
+        "batch_ms": 124.777148
+      },
+      {
+        "input_tokens": 128,
+        "uid": 3046776531935297537,
+        "start_ns": 8010775216940117,
+        "end_ns": 8010775270871232,
+        "ttft_ms": 45.116392,
+        "output": "w181113 w117776",
+        "batch_ms": 0.808697
+      },
+      {
+        "input_tokens": 128,
+        "uid": 3046776531935297538,
+        "start_ns": 8010775271025258,
+        "end_ns": 8010775300915248,
+        "ttft_ms": 20.888224,
+        "output": "w204277 w172055",
+        "batch_ms": 0.674998
+      },
+      {
+        "input_tokens": 2048,
+        "uid": 3046776531935297539,
+        "start_ns": 8010775301145900,
+        "end_ns": 8010775388481622,
+        "ttft_ms": 78.238108,
+        "output": "w198975 w79178",
+        "batch_ms": 5.099989
+      },
+      {
+        "input_tokens": 2048,
+        "uid": 3046776531935297540,
+        "start_ns": 8010775388735208,
+        "end_ns": 8010775467019778,
+        "ttft_ms": 68.904189,
+        "output": "w168223 w141255",
+        "batch_ms": 0.55767
+      }
+    ],
+    "gpu": [
+      {
+        "free_mib": 24082,
+        "used_mib": 1,
+        "temp_c": 32,
+        "util_pct": 0
+      },
+      {
+        "free_mib": 15804,
+        "used_mib": 8280,
+        "temp_c": 32,
+        "util_pct": 0
+      },
+      {
+        "free_mib": 14804,
+        "used_mib": 9280,
+        "temp_c": 40,
+        "util_pct": 30
+      },
+      {
+        "free_mib": 24082,
+        "used_mib": 1,
+        "temp_c": 32,
+        "util_pct": 0
+      }
+    ]
+  }
+]

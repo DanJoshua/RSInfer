@@ -1,3 +1,4 @@
+# Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 """``core.state.alloc``: joint admission, deferred release, and putting a step back (``Resync``)."""
 
 from __future__ import annotations
@@ -8,11 +9,24 @@ import time
 import pytest
 
 from core.contracts.state import StateDecl
-from core.state.alloc.pool import Holding, Pool
+from core.state.alloc.pool import Free, Holding, Pool
 from core.state.alloc.unit import JointLedger
 
 PAGES = StateDecl("kv.paged", 0, {}, "request", tokens_per_item=16)
 SLOTS = StateDecl("gdn.slots", 1, {}, "slot")
+
+
+def test_bulk_allocation_preserves_stack_order_and_refuses_atomically() -> None:
+    free = Free(4)
+    assert free.take(4) == [3, 2, 1, 0]
+    free = Free(4)
+    assert free.take(2) == [3, 2]
+    free.extend([3, 2])
+    assert free.take(5) is None
+    assert free.take(0) == []
+    assert free.take(3) == [2, 3, 1]
+    assert free.take(1) == [0]
+    assert free.take(1) is None
 
 
 def test_joint_admission_gives_back_what_one_kind_took_when_another_refuses() -> None:
@@ -127,7 +141,7 @@ def test_a_pool_hands_out_the_items_a_listed_stack_would() -> None:
         if roll < 0.5:
             n = rng.randint(0, 5)
             want = [listed.pop() for _ in range(n)] if n <= len(listed) else None
-            assert pool._allocate(n) == want
+            assert pool.free.take(n) == want
             out += want or []
         elif roll < 0.95 and out:
             back = [out.pop(rng.randrange(len(out))) for _ in range(rng.randint(1, len(out)))]

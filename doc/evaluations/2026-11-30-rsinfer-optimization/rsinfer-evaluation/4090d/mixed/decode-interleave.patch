@@ -1,0 +1,25 @@
+--- a/engine/policies/prefill_first/unit.py
++++ b/engine/policies/prefill_first/unit.py
+@@ -22,8 +22,12 @@
+ class PrefillFirst:
+     def __init__(self, min_chunk_tokens: Callable[[], int] = lambda: 0) -> None:
+         self.min_chunk_tokens = min_chunk_tokens
++        self.prefill_streak = 0
+ 
+     def compose(self, view: StepView) -> list[Take]:
++        if view.decoding and self.prefill_streak >= 1:
++            self.prefill_streak = 0
++            return [Take(c.request, 1) for c in view.decoding]
+         takes: list[Take] = []
+         budget, rows = view.token_budget, view.free_rows
+         min_chunk = self.min_chunk_tokens()
+@@ -44,7 +48,9 @@
+             budget -= n
+             rows -= 1
+         if takes:
++            self.prefill_streak = int(bool(view.decoding))
+             return takes
++        self.prefill_streak = 0
+         return [Take(c.request, 1) for c in view.decoding]
+ 
+ 

@@ -1,0 +1,60 @@
+core.state.alloc: prefix cache on, 4096 gdn.slots for at most 819 requests at once (5 per request, as SGLang's)
+{
+  "settings": {
+    "kv_pages": 250000,
+    "gdn_slots": 4096,
+    "concurrency": 8,
+    "token_budget": 1024,
+    "context_cap": 8192,
+    "decode_cap": 8
+  },
+  "requests": 238,
+  "input_tokens": 710592,
+  "prefix_hit_requests": 28,
+  "cached_tokens": 127680,
+  "page_eviction_requests": 0,
+  "state_eviction_requests": 0,
+  "output_sha256": "e563f903f53006d23ff8ee92cd0cd6bc7866eba645346ac40dfb28d9b51cad2b",
+  "timings": {
+    "_plan_step": {
+      "n": 846,
+      "sum_ms": 137.322942,
+      "mean_us": 162.32026241134753,
+      "p50_us": 145.455,
+      "p95_us": 308.117,
+      "p99_us": 431.819
+    },
+    "admit": {
+      "n": 238,
+      "sum_ms": 7.222664,
+      "mean_us": 30.347327731092438,
+      "p50_us": 24.384,
+      "p95_us": 62.022,
+      "p99_us": 88.632
+    },
+    "reserve": {
+      "n": 2447,
+      "sum_ms": 11.026924,
+      "mean_us": 4.506303228442991,
+      "p50_us": 3.365,
+      "p95_us": 8.332,
+      "p99_us": 15.581
+    },
+    "commit": {
+      "n": 781,
+      "sum_ms": 15.768696,
+      "mean_us": 20.19039180537772,
+      "p50_us": 19.549,
+      "p95_us": 32.781,
+      "p99_us": 48.651
+    },
+    "wave_wall": {
+      "n": 32,
+      "sum_ms": 1161.668949,
+      "mean_us": 36302.15465625,
+      "p50_us": 35576.596,
+      "p95_us": 61085.707,
+      "p99_us": 66970.811
+    }
+  }
+}

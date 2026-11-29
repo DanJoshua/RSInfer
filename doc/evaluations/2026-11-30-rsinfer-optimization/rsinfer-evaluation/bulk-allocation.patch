@@ -1,0 +1,118 @@
+--- a/engine/core/state/alloc/radix.py
++++ b/engine/core/state/alloc/radix.py
+@@ -480,9 +480,7 @@
+                 pages, states = self.tree.evict_states(n - len(free))
+             self.free[KV].extend(pages)
+             self.free[self.slot_kind].extend(states)
+-        if len(free) < n:
+-            return None
+-        return [free.pop() for _ in range(n)]
++        return free.take(n)
+ 
+     def _flush_capped(self) -> None:
+         if self.tree.freed_states:
+diff --git a/engine/core/state/alloc/pool.py b/engine/core/state/alloc/pool.py
+index f533887..97d800a 100644
+--- a/engine/core/state/alloc/pool.py
++++ b/engine/core/state/alloc/pool.py
+@@ -56,11 +56,27 @@ class Free:
+         yield from range(self.fresh)
+         yield from self.returned
+ 
+-    def pop(self) -> int:
+-        if self.returned:
+-            return self.returned.pop()
+-        self.fresh -= 1
+-        return self.fresh
++    def take(self, count: int) -> list[int] | None:
++        """Take items in stack order, or leave the pool untouched if it is short."""
++        if count <= 0:
++            return []
++        if count > len(self):
++            return None
++        if count == 1:
++            if self.returned:
++                return [self.returned.pop()]
++            self.fresh -= 1
++            return [self.fresh]
++        reused = min(count, len(self.returned))
++        items: list[int] = []
++        if reused:
++            items = self.returned[-reused:]
++            del self.returned[-reused:]
++            items.reverse()
++        previous_fresh = self.fresh
++        self.fresh -= count - reused
++        items.extend(range(previous_fresh - 1, self.fresh - 1, -1))
++        return items
+ 
+     def extend(self, items: Iterable[int]) -> None:
+         self.returned.extend(items)
+@@ -110,16 +126,11 @@ class Pool:
+     def reusable(self, block_hashes: Sequence[int], limit: int) -> int:
+         return 0  # prefix caching is off, just as in mini-sglang's NaivePrefixCache
+ 
+-    def _allocate(self, n: int) -> list[int] | None:
+-        if n > len(self.free):
+-            return None
+-        return [self.free.pop() for _ in range(n)]
+-
+     def admit(self, request: int, block_hashes: Sequence[int], length: int, new_tokens: int,
+               step: int) -> Admitted | None:
+         if request in self.holdings or length:
+             raise ValueError("request already admitted or prefix caching was requested")
+-        items = self._allocate(self.count(new_tokens))
++        items = self.free.take(self.count(new_tokens))
+         if items is None:
+             return None
+         self.holdings[request] = Holding(items)
+@@ -131,7 +142,7 @@ class Pool:
+         return max(0, self.count(holding.position + new_tokens) - len(holding.items))
+ 
+     def take(self, request: int, n: int) -> list[int] | None:
+-        items = self._allocate(n)
++        items = self.free.take(n)
+         if items is not None:
+             holding = self.holdings[request]
+             holding.items.extend(items)
+diff --git a/tests/units/scheduler/test_ledger.py b/tests/units/scheduler/test_ledger.py
+index fd7f536..0b19518 100644
+--- a/tests/units/scheduler/test_ledger.py
++++ b/tests/units/scheduler/test_ledger.py
+@@ -8,13 +8,26 @@ import time
+ import pytest
+ 
+ from core.contracts.state import StateDecl
+-from core.state.alloc.pool import Holding, Pool
++from core.state.alloc.pool import Free, Holding, Pool
+ from core.state.alloc.unit import JointLedger
+ 
+ PAGES = StateDecl("kv.paged", 0, {}, "request", tokens_per_item=16)
+ SLOTS = StateDecl("gdn.slots", 1, {}, "slot")
+ 
+ 
++def test_bulk_allocation_preserves_stack_order_and_refuses_atomically() -> None:
++    free = Free(4)
++    assert free.take(4) == [3, 2, 1, 0]
++    free = Free(4)
++    assert free.take(2) == [3, 2]
++    free.extend([3, 2])
++    assert free.take(5) is None
++    assert free.take(0) == []
++    assert free.take(3) == [2, 3, 1]
++    assert free.take(1) == [0]
++    assert free.take(1) is None
++
++
+ def test_joint_admission_gives_back_what_one_kind_took_when_another_refuses() -> None:
+     ledger = JointLedger([PAGES, SLOTS])
+     ledger.set_capacity({"kv.paged": 4, "gdn.slots": 0})
+@@ -127,7 +140,7 @@ def test_a_pool_hands_out_the_items_a_listed_stack_would() -> None:
+         if roll < 0.5:
+             n = rng.randint(0, 5)
+             want = [listed.pop() for _ in range(n)] if n <= len(listed) else None
+-            assert pool._allocate(n) == want
++            assert pool.free.take(n) == want
+             out += want or []
+         elif roll < 0.95 and out:
+             back = [out.pop(rng.randrange(len(out))) for _ in range(rng.randint(1, len(out)))]

@@ -1,0 +1,133 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /root/autodl-tmp/rsinfer-ab/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /root/autodl-tmp/rsinfer-ab/after-dirb
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 28 items
+
+tests/gpu/test_real_kernels.py::test_triton_gdn_verify_kernels_stay_within_their_definitions[dtype0-ssm_dtype0] PASSED [  3%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_verify_kernels_stay_within_their_definitions[dtype1-ssm_dtype1] PASSED [  7%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_decode_kernels_stay_within_their_definitions[dtype0-ssm_dtype0] PASSED [ 10%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_decode_kernels_stay_within_their_definitions[dtype1-ssm_dtype1] PASSED [ 14%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_decode_kernels_stay_within_their_definitions[dtype2-ssm_dtype2] PASSED [ 17%]
+tests/gpu/test_real_kernels.py::test_triton_attention_glue_stays_within_its_definitions[dtype0-True] PASSED [ 21%]
+tests/gpu/test_real_kernels.py::test_triton_attention_glue_stays_within_its_definitions[dtype1-True] PASSED [ 25%]
+tests/gpu/test_real_kernels.py::test_triton_attention_glue_stays_within_its_definitions[dtype2-False] PASSED [ 28%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_prefill_kernels_stay_within_their_definitions[dtype0] PASSED [ 32%]
+tests/gpu/test_real_kernels.py::test_triton_gdn_prefill_kernels_stay_within_their_definitions[dtype1] PASSED [ 35%]
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions PASSED [ 39%]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype0] PASSED [ 42%]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype1] PASSED [ 46%]
+tests/gpu/test_real_kernels.py::test_flashinfer_silu_and_mul_stays_within_its_definition[dtype0] PASSED [ 50%]
+tests/gpu/test_real_kernels.py::test_flashinfer_silu_and_mul_stays_within_its_definition[dtype1] PASSED [ 53%]
+tests/gpu/test_real_kernels.py::test_cuda_kv_store_stays_within_its_definition[dtype0] PASSED [ 57%]
+tests/gpu/test_real_kernels.py::test_cuda_kv_store_stays_within_its_definition[dtype1] PASSED [ 60%]
+tests/gpu/test_real_kernels.py::test_cuda_kv_store_stays_within_its_definition[dtype2] PASSED [ 64%]
+tests/gpu/test_real_kernels.py::test_triton_kv_indices_stays_within_its_definition PASSED [ 67%]
+tests/gpu/test_real_kernels.py::test_auto_runs_the_real_kernels_and_a_replayed_step_is_the_eager_step PASSED [ 71%]
+tests/gpu/test_real_kernels.py::test_a_padded_bucket_gives_the_real_rows_what_they_get_alone PASSED [ 75%]
+tests/gpu/test_real_kernels.py::test_what_the_graphs_keep_is_counted_alike_cold_and_after_a_reload PASSED [ 78%]
+tests/gpu/test_real_kernels.py::test_graphs_that_are_refused_or_only_checked_leave_nothing_in_the_backends PASSED [ 82%]
+tests/gpu/test_real_kernels.py::test_a_cache_of_another_16_bit_dtype_than_the_model_is_not_flashinfers PASSED [ 85%]
+tests/gpu/test_real_kernels.py::test_the_kernel_units_reload_under_running_requests PASSED [ 89%]
+tests/gpu/test_real_kernels.py::test_the_backends_start_when_named_as_sglang_names_them PASSED [ 92%]
+tests/gpu/test_real_kernels.py::test_flashinfer_named_for_an_fp32_model_fails_the_start[attn.backend] PASSED [ 96%]
+tests/gpu/test_real_kernels.py::test_flashinfer_named_for_an_fp32_model_fails_the_start[attn.decode_backend] PASSED [100%]
+
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+tests/gpu/test_real_kernels.py:482
+  /root/autodl-tmp/rsinfer-ab/after-dirb/tests/gpu/test_real_kernels.py:482: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1800)
+
+tests/gpu/test_real_kernels.py:515
+  /root/autodl-tmp/rsinfer-ab/after-dirb/tests/gpu/test_real_kernels.py:515: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1800)
+
+tests/gpu/test_real_kernels.py:618
+  /root/autodl-tmp/rsinfer-ab/after-dirb/tests/gpu/test_real_kernels.py:618: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1800)
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3459: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2386: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    epi_layout: utils.LayoutEnum,
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:102: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/gpu/test_real_kernels.py::test_flashinfer_paged_attention_stays_within_its_definitions
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype0]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype0]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype1]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype1]
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/norm/kernels/rmsnorm.py:267: DeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+    smem = cutlass.utils.SmemAllocator()
+
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype0]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype0]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype1]
+tests/gpu/test_real_kernels.py::test_flashinfer_rmsnorm_stays_within_its_definition[dtype1]
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/norm/kernels/fused_add_rmsnorm.py:251: DeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+    smem = cutlass.utils.SmemAllocator()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 28 passed, 29 warnings in 68.32s (0:01:08) ==================

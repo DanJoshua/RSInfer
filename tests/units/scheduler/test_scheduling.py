@@ -1,3 +1,4 @@
+# Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 """``core.sched`` with its policies, request table and ledger, against fixture workers on two ranks.
 
 Every test checks the tokens against what the fixture's model computes directly: a plan that
@@ -88,6 +89,33 @@ def test_prefill_runs_first_without_mixing() -> None:
         plan = next(p for e, p, _ in b.workers[0].fixture.plans_seen if e == epoch)
         assert plan.phase == "prefill" and len(plan.rows) == 1  # the decoding request sat out that step
         check(b, [first, second])
+
+
+@pytest.mark.parametrize("overlap", [False, True])
+def test_mixed_chunk_piggybacks_decode_on_prefill(overlap: bool) -> None:
+    with bed(overlap=overlap, delay_s=0.002 if overlap else 0.0, config={"policy.mixed_chunk": True}) as b:
+        first = request(1, [1, 2, 3, 4], 30)
+        b.client.send([first])
+        b.run_until(lambda: len(b.client.outputs[1].tokens) >= 3)
+        second = request(2, list(range(10, 42)), 3)  # 32 tokens > budget 16 -> multiple chunks
+        b.client.send([second])
+        b.run_until(b.finished(1, 2))
+        epoch = added_at(b)[2]
+        plan = next(p for e, p, _ in b.workers[0].fixture.plans_seen if e == epoch)
+        assert plan.phase == "mixed" and len(plan.rows) == 2
+        mixed_steps = [p for _, p, _ in b.workers[0].fixture.plans_seen if p.phase == "mixed"]
+        assert len(mixed_steps) >= 2  # both chunks piggybacked the decoding request
+        check(b, [first, second])
+
+
+def test_mixed_chunk_keeps_decoding_when_waiting_cannot_admit() -> None:
+    """With tight KV capacity, active decoding rows still progress in mixed mode when a waiting
+    request cannot be admitted."""
+    with bed(capacity={"kv.paged": 10, "gdn.slots": 8}, config={"policy.mixed_chunk": True}) as b:
+        reqs = [request(1, list(range(1, 21)), 10), request(2, [1, 2, 3, 4, 5, 6], 6)]
+        b.client.send(reqs)
+        b.run_until(b.finished(1, 2))
+        check(b, reqs)
 
 
 def run_set(*, overlap: bool) -> tuple[dict[int, list[int]], int, int]:

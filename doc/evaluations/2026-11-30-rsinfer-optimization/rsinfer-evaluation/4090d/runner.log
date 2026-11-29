@@ -1,0 +1,4 @@
+0 base {'serial_4096': (8, 1.45), 'concurrent_4096': (48, 6.76), 'weka': (32, 4.09)}
+1 after {'serial_4096': (8, 1.43), 'concurrent_4096': (48, 6.8), 'weka': (32, 3.51)}
+2 after {'serial_4096': (8, 1.32), 'concurrent_4096': (48, 6.25), 'weka': (32, 3.35)}
+3 base {'serial_4096': (8, 1.44), 'concurrent_4096': (48, 6.85), 'weka': (32, 3.55)}

@@ -1,3 +1,4 @@
+# Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 # Copyright 2023-2026 SGLang Team
 # SPDX-License-Identifier: Apache-2.0
 """``layers.gdn``: the linear-attention (GDN) shell with its backend (``layers.gdn@1``). Adapted
@@ -121,6 +122,8 @@ class GDNAttnBackend:
         self.graph_buffers: dict[str, torch.Tensor] = {}
         self.tracked: set[int] = set()
         """Buckets whose last replay kept states: their mask is cleared before the next one."""
+        self._stage_slots: torch.Tensor | None = None
+        self._stage_cursor = 0
 
     @property
     def binding(self) -> GraphBinding:
@@ -161,10 +164,26 @@ class GDNAttnBackend:
                                            f"{size}.mamba_cache_indices": m.mamba_cache_indices,
                                            f"{size}.track_mask": mask, f"{size}.track_dst": dst})
                 self.generation += 1
-            m.mamba_cache_indices[n:].fill_(PAD_SLOT)
-            if n:
-                rows = on_device(torch.tensor(list(plan.rows.values()), dtype=torch.int64) + 1, device)
-                m.mamba_cache_indices[:n].copy_(mapping[rows])
+            if device.type == "cuda":
+                if (self._stage_slots is None or self._stage_slots.dtype != mapping.dtype
+                        or self._stage_slots.shape[1] < size):
+                    cap = max(size, 64)
+                    self._stage_slots = torch.empty((8, cap), dtype=mapping.dtype, pin_memory=True)
+                slot_idx = self._stage_cursor
+                self._stage_cursor = (slot_idx + 1) & 7
+                pin_slots = self._stage_slots[slot_idx, :size]
+                ids = batch.ids(KIND)
+                vals = [0 if int(r) < 0 else (int(ids[int(r)][-1]) + 1 if ids.get(int(r)) else 0)
+                        for r in plan.rows.values()]
+                if n < size:
+                    vals.extend([PAD_SLOT] * (size - n))
+                pin_slots.copy_(torch.as_tensor(vals, dtype=mapping.dtype))
+                m.mamba_cache_indices.copy_(pin_slots, non_blocking=True)
+            else:
+                m.mamba_cache_indices[n:].fill_(PAD_SLOT)
+                if n:
+                    rows = on_device(torch.tensor(list(plan.rows.values()), dtype=torch.int64) + 1, device)
+                    m.mamba_cache_indices[:n].copy_(mapping[rows])
             lanes = self._decode_track(batch, plan, size)
             if lanes is not None or size in self.tracked:  # the last replay of this bucket kept states
                 mask, dst = lanes or ([False] * size, [0] * size)
@@ -298,6 +317,8 @@ class GDNAttnBackend:
         self.verify_metadata.clear()
         self.graph_buffers.clear()
         self.tracked.clear()
+        self._stage_slots = None
+        self._stage_cursor = 0
         self.forward_metadata = None
         self.generation += 1
 

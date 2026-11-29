@@ -1,0 +1,154 @@
+diff --git a/engine/core/plan/graph.py b/engine/core/plan/graph.py
+index e26618f..a17e0fc 100644
+--- a/engine/core/plan/graph.py
++++ b/engine/core/plan/graph.py
+@@ -116,6 +116,7 @@ class GraphPlan:
+         self.last_index = torch.arange(size, device=device)
+         self.output: torch.Tensor | None = None
+         self.graph: Any = None
++        self._last_n = 0
+ 
+     def run(self, batch: PersistentBatch, plan: BatchPlan, input_ids: Tensor, positions: Tensor,
+             last_index: Tensor) -> Tensor:
+@@ -127,9 +128,10 @@ class GraphPlan:
+             backend.prepare(batch, plan, PlanKey("decode", self.size))
+         self.inputs[:n].copy_(input_ids)
+         self.positions[:n].copy_(positions)
+-        if n < self.size:
+-            self.inputs[n:].zero_()
+-            self.positions[n:].zero_()
++        if n < self._last_n:
++            self.inputs[n:self._last_n].zero_()
++            self.positions[n:self._last_n].zero_()
++        self._last_n = n
+         fetch(self.backends, self.inputs, self.positions)
+         self.graph.replay()
+         assert self.output is not None
+diff --git a/engine/layers/attn/paged.py b/engine/layers/attn/paged.py
+index 374b427..cadb03d 100644
+--- a/engine/layers/attn/paged.py
++++ b/engine/layers/attn/paged.py
+@@ -20,6 +20,7 @@ runs, and every later replay is planned in ``prepare``.
+ 
+ from __future__ import annotations
+ 
++from array import array
+ from dataclasses import dataclass
+ from types import MappingProxyType
+ from typing import Any
+@@ -88,12 +89,18 @@ class PagedAttnBackend:
+         self.verify_metadata: dict[int, Metadata] = {}
+         self.operators_version = -1
+         """The kernel resolution the operators were made by (``Kernels.version``)."""
++        self._stage_i64: torch.Tensor | None = None
++        self._stage_indptr: torch.Tensor | None = None
++        self._stage_cursor = 0
+ 
+     def release_graphs(self) -> None:
+         self.graph_metadata.clear()
+         self.verify_metadata.clear()
+         self.graph_buffers.clear()
+         self.kv_indices_buffer = None
++        self._stage_i64 = None
++        self._stage_indptr = None
++        self._stage_cursor = 0
+         self.operators = {key: op for key, op in self.operators.items() if key[0] != GRAPH}
+         self.forward_metadata = None
+         self.generation += 1
+@@ -116,12 +123,38 @@ class PagedAttnBackend:
+             assert m.req_pool_indices is not None and m.seq_lens is not None
+             # init_forward_metadata_replay_cuda_graph: a padded lane is the padding row, index 0,
+             # with one token, so it reads and writes the padding slot only.
+-            pad = key.bucket - len(rows)
++            size = key.bucket
++            pad = size - len(rows)
+             lengths = [int(p) + 1 for p in plan.positions.values()] + [1] * pad
+-            m.req_pool_indices.copy_(on_device(torch.tensor(rows + [0] * pad, dtype=torch.int64), device))
+-            m.kv_indptr_cpu = indptr_of(lengths)
+-            m.kv_indptr.copy_(on_device(m.kv_indptr_cpu, device))
+-            m.seq_lens.copy_(on_device(torch.tensor(lengths, dtype=torch.int64), device))
++            if device.type == "cuda":
++                if self._stage_i64 is None or self._stage_i64.shape[2] < size:
++                    cap = max(size, 64)
++                    self._stage_i64 = torch.empty((8, 2, cap), dtype=torch.int64, pin_memory=True)
++                    self._stage_indptr = torch.empty((8, cap + 1), dtype=torch.int32, pin_memory=True)
++                assert self._stage_indptr is not None
++                slot = self._stage_cursor
++                self._stage_cursor = (slot + 1) & 7
++                pin_req = self._stage_i64[slot, 0, :size]
++                pin_seq = self._stage_i64[slot, 1, :size]
++                pin_indptr = self._stage_indptr[slot, :size + 1]
++                req_vals = rows + [0] * pad if pad else rows
++                indptr_vals = array("i", [0])
++                acc = 0
++                for length in lengths:
++                    acc += length
++                    indptr_vals.append(acc)
++                pin_req.copy_(torch.frombuffer(array("q", req_vals), dtype=torch.int64))
++                pin_seq.copy_(torch.frombuffer(array("q", lengths), dtype=torch.int64))
++                pin_indptr.copy_(torch.frombuffer(indptr_vals, dtype=torch.int32))
++                m.req_pool_indices.copy_(pin_req, non_blocking=True)
++                m.seq_lens.copy_(pin_seq, non_blocking=True)
++                m.kv_indptr_cpu = pin_indptr
++                m.kv_indptr.copy_(pin_indptr, non_blocking=True)
++            else:
++                m.req_pool_indices.copy_(on_device(torch.tensor(rows + [0] * pad, dtype=torch.int64), device))
++                m.kv_indptr_cpu = indptr_of(lengths)
++                m.kv_indptr.copy_(on_device(m.kv_indptr_cpu, device))
++                m.seq_lens.copy_(on_device(torch.tensor(lengths, dtype=torch.int64), device))
+             # The slot lists and each lane's slot to store at, one kernel (SGLang's
+             # create_flashinfer_kv_indices_triton, with the last slot of each row added).
+             self.kernels(m.table, KV_INDICES)(req_to_token, m.req_pool_indices, m.seq_lens, m.kv_indptr, m.kv_indices,
+diff --git a/engine/layers/gdn/unit.py b/engine/layers/gdn/unit.py
+index c709ad7..9e0fbad 100644
+--- a/engine/layers/gdn/unit.py
++++ b/engine/layers/gdn/unit.py
+@@ -121,6 +121,8 @@ class GDNAttnBackend:
+         self.graph_buffers: dict[str, torch.Tensor] = {}
+         self.tracked: set[int] = set()
+         """Buckets whose last replay kept states: their mask is cleared before the next one."""
++        self._stage_slots: torch.Tensor | None = None
++        self._stage_cursor = 0
+ 
+     @property
+     def binding(self) -> GraphBinding:
+@@ -161,10 +163,26 @@ class GDNAttnBackend:
+                                            f"{size}.mamba_cache_indices": m.mamba_cache_indices,
+                                            f"{size}.track_mask": mask, f"{size}.track_dst": dst})
+                 self.generation += 1
+-            m.mamba_cache_indices[n:].fill_(PAD_SLOT)
+-            if n:
+-                rows = on_device(torch.tensor(list(plan.rows.values()), dtype=torch.int64) + 1, device)
+-                m.mamba_cache_indices[:n].copy_(mapping[rows])
++            if device.type == "cuda":
++                if (self._stage_slots is None or self._stage_slots.dtype != mapping.dtype
++                        or self._stage_slots.shape[1] < size):
++                    cap = max(size, 64)
++                    self._stage_slots = torch.empty((8, cap), dtype=mapping.dtype, pin_memory=True)
++                slot_idx = self._stage_cursor
++                self._stage_cursor = (slot_idx + 1) & 7
++                pin_slots = self._stage_slots[slot_idx, :size]
++                ids = batch.ids(KIND)
++                vals = [0 if int(r) < 0 else (int(ids[int(r)][-1]) + 1 if ids.get(int(r)) else 0)
++                        for r in plan.rows.values()]
++                if n < size:
++                    vals.extend([PAD_SLOT] * (size - n))
++                pin_slots.copy_(torch.as_tensor(vals, dtype=mapping.dtype))
++                m.mamba_cache_indices.copy_(pin_slots, non_blocking=True)
++            else:
++                m.mamba_cache_indices[n:].fill_(PAD_SLOT)
++                if n:
++                    rows = on_device(torch.tensor(list(plan.rows.values()), dtype=torch.int64) + 1, device)
++                    m.mamba_cache_indices[:n].copy_(mapping[rows])
+             lanes = self._decode_track(batch, plan, size)
+             if lanes is not None or size in self.tracked:  # the last replay of this bucket kept states
+                 mask, dst = lanes or ([False] * size, [0] * size)
+@@ -298,6 +316,8 @@ class GDNAttnBackend:
+         self.verify_metadata.clear()
+         self.graph_buffers.clear()
+         self.tracked.clear()
++        self._stage_slots = None
++        self._stage_cursor = 0
+         self.forward_metadata = None
+         self.generation += 1
+ 

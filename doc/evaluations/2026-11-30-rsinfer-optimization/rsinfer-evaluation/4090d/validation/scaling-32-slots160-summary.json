@@ -1,0 +1,281 @@
+{
+  "metric_scope": "client-observed SSE; output/s includes submission, prefill and drain",
+  "bootstrap_resamples": 2000,
+  "seed": 20261129,
+  "bootstrap_unit": "wave seed with both matched AB/BA rounds retained together",
+  "points": {
+    "32": {
+      "B0": {
+        "per_round": [
+          {
+            "gap_p50_ms": 11.384801007807255,
+            "gap_p95_ms": 15.540742315351963,
+            "request_max_gap_p95_ms": 133.28718161210418,
+            "ttft_p50_ms": 217.84445689991117,
+            "ttft_p95_ms": 254.76869130507112,
+            "output_tok_s": 2338.5406609562338,
+            "common_decode_tok_s": 2769.6297447016786
+          },
+          {
+            "gap_p50_ms": 11.384574230760336,
+            "gap_p95_ms": 14.889637008309364,
+            "request_max_gap_p95_ms": 122.13255683891475,
+            "ttft_p50_ms": 200.58705937117338,
+            "ttft_p95_ms": 266.24991041608155,
+            "output_tok_s": 2350.6469791775457,
+            "common_decode_tok_s": 2783.0759340801847
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 11.384617537260056,
+          "gap_p95_ms": 15.177565021440367,
+          "request_max_gap_p95_ms": 122.62123194523156,
+          "ttft_p50_ms": 201.47887151688337,
+          "ttft_p95_ms": 266.06033300049603,
+          "output_tok_s": 2344.578192312988,
+          "common_decode_tok_s": 2776.3365590386798
+        },
+        "quality": {
+          "decode": {
+            "correct": 256,
+            "requests": 256
+          }
+        },
+        "cross_round": {
+          "paired": 128,
+          "different_text_hash": 16,
+          "lost_correct": 0,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 1367.8055349737406,
+        "wave_peak_streams": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "max_launch_spread_ms": 44.520420022308826
+      },
+      "B0+DirB": {
+        "per_round": [
+          {
+            "gap_p50_ms": 11.323533020913601,
+            "gap_p95_ms": 14.455345692113042,
+            "request_max_gap_p95_ms": 82.65711134299636,
+            "ttft_p50_ms": 189.40440192818642,
+            "ttft_p95_ms": 260.5083774309605,
+            "output_tok_s": 2407.2107088094517,
+            "common_decode_tok_s": 2819.509034659119
+          },
+          {
+            "gap_p50_ms": 11.062800884246826,
+            "gap_p95_ms": 14.322934206575155,
+            "request_max_gap_p95_ms": 105.4692814592272,
+            "ttft_p50_ms": 207.9732404090464,
+            "ttft_p95_ms": 284.8646204918623,
+            "output_tok_s": 2399.3919286673017,
+            "common_decode_tok_s": 2865.4574250522605
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 11.206407099962234,
+          "gap_p95_ms": 14.393317559733987,
+          "request_max_gap_p95_ms": 105.44501966796815,
+          "ttft_p50_ms": 206.72866608947515,
+          "ttft_p95_ms": 274.4731006678194,
+          "output_tok_s": 2403.294959431448,
+          "common_decode_tok_s": 2842.297542341552
+        },
+        "quality": {
+          "decode": {
+            "correct": 254,
+            "requests": 256
+          }
+        },
+        "cross_round": {
+          "paired": 128,
+          "different_text_hash": 23,
+          "lost_correct": 1,
+          "gained_correct": 1
+        },
+        "min_common_streaming_ms": 1345.1504027470946,
+        "wave_peak_streams": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "max_launch_spread_ms": 31.018131412565708,
+        "paired_from_B0": [
+          {
+            "paired": 128,
+            "different_text_hash": 16,
+            "lost_correct": 1,
+            "gained_correct": 0
+          },
+          {
+            "paired": 128,
+            "different_text_hash": 21,
+            "lost_correct": 1,
+            "gained_correct": 0
+          }
+        ],
+        "minus_B0": {
+          "gap_p50_ms": -0.17821043729782104,
+          "gap_p95_ms": -0.7842474617063804,
+          "request_max_gap_p95_ms": -17.176212277263403,
+          "ttft_p50_ms": 5.249794572591782,
+          "ttft_p95_ms": 8.412767667323351,
+          "output_tok_s": 58.71676711846021,
+          "common_decode_tok_s": 65.96098330287214
+        },
+        "paired_percentile_95pct": {
+          "gap_p50_ms": [
+            -0.5319220945239067,
+            0.16174186021089554
+          ],
+          "gap_p95_ms": [
+            -1.025317562744048,
+            -0.5169752985239029
+          ],
+          "request_max_gap_p95_ms": [
+            -62.94663064181805,
+            19.40803648903966
+          ],
+          "ttft_p50_ms": [
+            -39.98082596808672,
+            23.468466941267252
+          ],
+          "ttft_p95_ms": [
+            -68.30879859626293,
+            43.55522803962231
+          ],
+          "output_tok_s": [
+            -42.441461793248436,
+            153.89166222486392
+          ],
+          "common_decode_tok_s": [
+            -9.068155791771915,
+            135.36379290131208
+          ]
+        }
+      },
+      "C4": {
+        "per_round": [
+          {
+            "gap_p50_ms": 6.377373356372118,
+            "gap_p95_ms": 10.68758056499064,
+            "request_max_gap_p95_ms": 24.563966924324628,
+            "ttft_p50_ms": 262.10436737164855,
+            "ttft_p95_ms": 292.4253662582487,
+            "output_tok_s": 3682.258188371837,
+            "common_decode_tok_s": 4978.104265021143
+          },
+          {
+            "gap_p50_ms": 6.358917336910963,
+            "gap_p95_ms": 9.96834272518754,
+            "request_max_gap_p95_ms": 62.13912614621175,
+            "ttft_p50_ms": 243.06917330250144,
+            "ttft_p95_ms": 296.2946695275605,
+            "output_tok_s": 3731.4539646227554,
+            "common_decode_tok_s": 5005.245438949484
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 6.36960007250309,
+          "gap_p95_ms": 10.467729065567253,
+          "request_max_gap_p95_ms": 36.29602841101587,
+          "ttft_p50_ms": 258.07708548381925,
+          "ttft_p95_ms": 294.6586348116398,
+          "output_tok_s": 3706.6928502787036,
+          "common_decode_tok_s": 4991.687392884773
+        },
+        "quality": {
+          "decode": {
+            "correct": 254,
+            "requests": 256
+          }
+        },
+        "cross_round": {
+          "paired": 128,
+          "different_text_hash": 63,
+          "lost_correct": 0,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 789.123154245317,
+        "wave_peak_streams": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "max_launch_spread_ms": 38.06135058403015,
+        "paired_from_B0": [
+          {
+            "paired": 128,
+            "different_text_hash": 76,
+            "lost_correct": 1,
+            "gained_correct": 0
+          },
+          {
+            "paired": 128,
+            "different_text_hash": 78,
+            "lost_correct": 1,
+            "gained_correct": 0
+          }
+        ],
+        "minus_B0": {
+          "gap_p50_ms": -5.015017464756966,
+          "gap_p95_ms": -4.709835955873114,
+          "request_max_gap_p95_ms": -86.32520353421569,
+          "ttft_p50_ms": 56.59821396693587,
+          "ttft_p95_ms": 28.598301811143756,
+          "output_tok_s": 1362.1146579657157,
+          "common_decode_tok_s": 2215.350833846093
+        },
+        "paired_percentile_95pct": {
+          "gap_p50_ms": [
+            -5.366275552660227,
+            -4.665934480726719
+          ],
+          "gap_p95_ms": [
+            -5.434598866850132,
+            -4.105076193809509
+          ],
+          "request_max_gap_p95_ms": [
+            -97.34766185283661,
+            -0.41941204108297825
+          ],
+          "ttft_p50_ms": [
+            31.156371347606182,
+            63.8435366563499
+          ],
+          "ttft_p95_ms": [
+            -19.54561099410057,
+            41.79506842046976
+          ],
+          "output_tok_s": [
+            1325.0885180599103,
+            1394.3687607494394
+          ],
+          "common_decode_tok_s": [
+            2116.789895593464,
+            2308.114066647734
+          ]
+        }
+      }
+    }
+  }
+}

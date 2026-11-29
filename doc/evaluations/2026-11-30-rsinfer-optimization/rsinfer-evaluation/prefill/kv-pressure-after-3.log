@@ -1,0 +1,85 @@
+core.state.alloc: prefix cache on, 64 gdn.slots for at most 12 requests at once (5 per request, as SGLang's)
+{
+  "settings": {
+    "kv_pages": 6500,
+    "gdn_slots": 64,
+    "concurrency": 8,
+    "token_budget": 1024,
+    "context_cap": 8192,
+    "decode_cap": 8
+  },
+  "requests": 238,
+  "input_tokens": 710592,
+  "prefix_hit_requests": 23,
+  "cached_tokens": 58816,
+  "page_eviction_requests": 203,
+  "state_eviction_requests": 1,
+  "output_sha256": "e563f903f53006d23ff8ee92cd0cd6bc7866eba645346ac40dfb28d9b51cad2b",
+  "plan_token_sha256": "1fd478de591015b2a2ffc52543aa9f3cf542fa086249dde3c2347134506efc71",
+  "timings": {
+    "_plan_step": {
+      "n": 980,
+      "sum_ms": 126.704067,
+      "mean_us": 129.2898642857143,
+      "p50_us": 104.288,
+      "p95_us": 272.769,
+      "p99_us": 424.232
+    },
+    "admit": {
+      "n": 310,
+      "sum_ms": 15.23437,
+      "mean_us": 49.14312903225807,
+      "p50_us": 49.797,
+      "p95_us": 99.497,
+      "p99_us": 136.644
+    },
+    "reserve": {
+      "n": 2513,
+      "sum_ms": 10.939355,
+      "mean_us": 4.353105849582173,
+      "p50_us": 3.407,
+      "p95_us": 7.491,
+      "p99_us": 11.292
+    },
+    "_carry_out": {
+      "n": 1009,
+      "sum_ms": 41.459573,
+      "mean_us": 41.08976511397423,
+      "p50_us": 25.022,
+      "p95_us": 115.168,
+      "p99_us": 187.363
+    },
+    "commit": {
+      "n": 847,
+      "sum_ms": 17.425401,
+      "mean_us": 20.573082644628098,
+      "p50_us": 20.001,
+      "p95_us": 33.541,
+      "p99_us": 55.599
+    },
+    "wave_wall": {
+      "n": 32,
+      "sum_ms": 1133.987505,
+      "mean_us": 35437.10953125,
+      "p50_us": 32555.191,
+      "p95_us": 56134.992,
+      "p99_us": 65320.167
+    },
+    "evict_pages": {
+      "n": 275,
+      "sum_ms": 5.698054,
+      "mean_us": 20.720196363636365,
+      "p50_us": 20.247,
+      "p95_us": 38.109,
+      "p99_us": 54.71
+    },
+    "evict_states": {
+      "n": 2,
+      "sum_ms": 0.038087,
+      "mean_us": 19.0435,
+      "p50_us": 12.441,
+      "p95_us": 25.646,
+      "p99_us": 25.646
+    }
+  }
+}

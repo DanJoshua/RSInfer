@@ -1,3 +1,4 @@
+# Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 # Copyright 2023-2026 SGLang Team
 # SPDX-License-Identifier: Apache-2.0
 """Hybrid KV + slot prefix caching. For GDN, SGLang's radix cache with the mamba
@@ -480,9 +481,7 @@ class RadixLedger:
                 pages, states = self.tree.evict_states(n - len(free))
             self.free[KV].extend(pages)
             self.free[self.slot_kind].extend(states)
-        if len(free) < n:
-            return None
-        return [free.pop() for _ in range(n)]
+        return free.take(n)
 
     def _flush_capped(self) -> None:
         if self.tree.freed_states:

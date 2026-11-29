@@ -1,0 +1,88 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /root/autodl-tmp/rsinfer-ab/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /root/autodl-tmp/rsinfer-ab/after-dirb
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time PASSED [100%]
+
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3459: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2386: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    epi_layout: utils.LayoutEnum,
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:102: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/norm/kernels/rmsnorm.py:267: DeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+    smem = cutlass.utils.SmemAllocator()
+
+tests/gpu/test_qwen38_overlap.py::test_overlapped_steps_sample_the_tokens_of_steps_one_at_a_time
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/flashinfer/norm/kernels/fused_add_rmsnorm.py:251: DeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+    smem = cutlass.utils.SmemAllocator()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 1 passed, 20 warnings in 41.92s ========================

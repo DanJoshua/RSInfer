@@ -1,0 +1,1081 @@
+{
+  "metric_scope": "client-observed SSE; output/s includes submission, prefill and drain",
+  "bootstrap_resamples": 2000,
+  "seed": 20261129,
+  "bootstrap_unit": "wave seed with both matched AB/BA rounds retained together",
+  "points": {
+    "4": {
+      "B0": {
+        "per_round": [
+          {
+            "gap_p50_ms": 8.299728389829397,
+            "gap_p95_ms": 9.57245179452002,
+            "request_max_gap_p95_ms": 51.26532958820462,
+            "ttft_p50_ms": 83.53303326293826,
+            "ttft_p95_ms": 128.41568258590996,
+            "output_tok_s": 436.1638209821425,
+            "common_decode_tok_s": 479.7529971777451
+          },
+          {
+            "gap_p50_ms": 8.70021153241396,
+            "gap_p95_ms": 10.839630477130413,
+            "request_max_gap_p95_ms": 58.18571080453694,
+            "ttft_p50_ms": 80.66534390673041,
+            "ttft_p95_ms": 97.70285757258534,
+            "output_tok_s": 416.9071493313786,
+            "common_decode_tok_s": 447.02053490351847
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 8.39993404224515,
+          "gap_p95_ms": 10.262295696884394,
+          "request_max_gap_p95_ms": 58.113379729911685,
+          "ttft_p50_ms": 81.06166450306773,
+          "ttft_p95_ms": 128.79529134370387,
+          "output_tok_s": 426.3181413389718,
+          "common_decode_tok_s": 462.80873157512025
+        },
+        "quality": {
+          "decode": {
+            "correct": 29,
+            "requests": 32
+          }
+        },
+        "cross_round": {
+          "paired": 16,
+          "different_text_hash": 6,
+          "lost_correct": 1,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 1005.0888042896986,
+        "wave_peak_streams": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_launch_spread_ms": 6.197366863489151
+      },
+      "B0+DirB": {
+        "per_round": [
+          {
+            "gap_p50_ms": 8.850389625877142,
+            "gap_p95_ms": 10.975303873419762,
+            "request_max_gap_p95_ms": 24.212684482336044,
+            "ttft_p50_ms": 93.64107949659228,
+            "ttft_p95_ms": 143.17588205449283,
+            "output_tok_s": 406.7401771479381,
+            "common_decode_tok_s": 441.067915075198
+          },
+          {
+            "gap_p50_ms": 8.683459833264351,
+            "gap_p95_ms": 10.520313214510677,
+            "request_max_gap_p95_ms": 72.41484057158232,
+            "ttft_p50_ms": 92.46194874867797,
+            "ttft_p95_ms": 119.0217467956245,
+            "output_tok_s": 413.8890761715166,
+            "common_decode_tok_s": 450.6594566483257
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 8.753018453717232,
+          "gap_p95_ms": 10.770092066377401,
+          "request_max_gap_p95_ms": 72.35480644740164,
+          "ttft_p50_ms": 92.85520855337381,
+          "ttft_p95_ms": 144.12442720495164,
+          "output_tok_s": 410.2834878981961,
+          "common_decode_tok_s": 445.8121018952569
+        },
+        "quality": {
+          "decode": {
+            "correct": 28,
+            "requests": 32
+          }
+        },
+        "cross_round": {
+          "paired": 16,
+          "different_text_hash": 5,
+          "lost_correct": 0,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 1071.8741966411471,
+        "wave_peak_streams": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_launch_spread_ms": 7.5671616941690445,
+        "paired_from_B0": [
+          {
+            "paired": 16,
+            "different_text_hash": 10,
+            "lost_correct": 1,
+            "gained_correct": 0
+          },
+          {
+            "paired": 16,
+            "different_text_hash": 6,
+            "lost_correct": 0,
+            "gained_correct": 0
+          }
+        ],
+        "minus_B0": {
+          "gap_p50_ms": 0.35308441147208214,
+          "gap_p95_ms": 0.5077963694930077,
+          "request_max_gap_p95_ms": 14.241426717489958,
+          "ttft_p50_ms": 11.793544050306082,
+          "ttft_p95_ms": 15.329135861247778,
+          "output_tok_s": -16.03465344077574,
+          "common_decode_tok_s": -16.99662967986336
+        },
+        "paired_percentile_95pct": {
+          "gap_p50_ms": [
+            0.13486668467521667,
+            0.6387294270098209
+          ],
+          "gap_p95_ms": [
+            0.3219941630959511,
+            0.6423983722925186
+          ],
+          "request_max_gap_p95_ms": [
+            -45.303503051400185,
+            42.76151070371273
+          ],
+          "ttft_p50_ms": [
+            1.7777732573449612,
+            22.985453251749277
+          ],
+          "ttft_p95_ms": [
+            -37.03377852216363,
+            41.95609022863212
+          ],
+          "output_tok_s": [
+            -39.22785884362662,
+            7.430108721444753
+          ],
+          "common_decode_tok_s": [
+            -30.608623242008036,
+            -3.3483130181595584
+          ]
+        }
+      },
+      "C4": {
+        "per_round": [
+          {
+            "gap_p50_ms": 4.997806157916784,
+            "gap_p95_ms": 6.352059356868267,
+            "request_max_gap_p95_ms": 9.9136542994529,
+            "ttft_p50_ms": 86.68176177889109,
+            "ttft_p95_ms": 138.3023029193282,
+            "output_tok_s": 679.9841312714661,
+            "common_decode_tok_s": 780.3458477284914
+          },
+          {
+            "gap_p50_ms": 5.098290741443634,
+            "gap_p95_ms": 6.324511254206299,
+            "request_max_gap_p95_ms": 10.305739240720868,
+            "ttft_p50_ms": 91.68375749140978,
+            "ttft_p95_ms": 105.01359612680972,
+            "output_tok_s": 683.0373312928912,
+            "common_decode_tok_s": 780.0236476337033
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 5.0606015138328075,
+          "gap_p95_ms": 6.3410579692572355,
+          "request_max_gap_p95_ms": 10.43849983252585,
+          "ttft_p50_ms": 87.76905061677098,
+          "ttft_p95_ms": 135.82758023403585,
+          "output_tok_s": 681.5073116623755,
+          "common_decode_tok_s": 780.1845946979869
+        },
+        "quality": {
+          "decode": {
+            "correct": 28,
+            "requests": 32
+          }
+        },
+        "cross_round": {
+          "paired": 16,
+          "different_text_hash": 2,
+          "lost_correct": 0,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 644.049265421927,
+        "wave_peak_streams": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_launch_spread_ms": 5.800176411867142,
+        "paired_from_B0": [
+          {
+            "paired": 16,
+            "different_text_hash": 7,
+            "lost_correct": 1,
+            "gained_correct": 0
+          },
+          {
+            "paired": 16,
+            "different_text_hash": 3,
+            "lost_correct": 0,
+            "gained_correct": 0
+          }
+        ],
+        "minus_B0": {
+          "gap_p50_ms": -3.339332528412342,
+          "gap_p95_ms": -3.921237727627158,
+          "request_max_gap_p95_ms": -47.674879897385836,
+          "ttft_p50_ms": 6.707386113703251,
+          "ttft_p95_ms": 7.032288890331984,
+          "output_tok_s": 255.1891703234037,
+          "common_decode_tok_s": 317.37586312286663
+        },
+        "paired_percentile_95pct": {
+          "gap_p50_ms": [
+            -3.4158332273364067,
+            -3.238570876419544
+          ],
+          "gap_p95_ms": [
+            -4.035582300275564,
+            -3.795720636844635
+          ],
+          "request_max_gap_p95_ms": [
+            -48.23473310098052,
+            -20.00733059830961
+          ],
+          "ttft_p50_ms": [
+            1.4020237140357494,
+            23.73459655791521
+          ],
+          "ttft_p95_ms": [
+            -37.438841070979834,
+            11.758530931547284
+          ],
+          "output_tok_s": [
+            235.22021515625346,
+            273.96871114901677
+          ],
+          "common_decode_tok_s": [
+            310.3525637460131,
+            324.24814670138585
+          ]
+        }
+      }
+    },
+    "8": {
+      "B0": {
+        "per_round": [
+          {
+            "gap_p50_ms": 8.918003179132938,
+            "gap_p95_ms": 11.112815281376243,
+            "request_max_gap_p95_ms": 66.89029829576612,
+            "ttft_p50_ms": 100.12147761881351,
+            "ttft_p95_ms": 114.49361531995237,
+            "output_tok_s": 799.3041490700082,
+            "common_decode_tok_s": 877.9763044361366
+          },
+          {
+            "gap_p50_ms": 9.48756467550993,
+            "gap_p95_ms": 11.65331955999136,
+            "request_max_gap_p95_ms": 60.61033299192786,
+            "ttft_p50_ms": 105.0655571743846,
+            "ttft_p95_ms": 153.8865076377988,
+            "output_tok_s": 759.3476381079303,
+            "common_decode_tok_s": 836.9831107724342
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 9.205414913594723,
+          "gap_p95_ms": 11.363218910992146,
+          "request_max_gap_p95_ms": 66.61013313569129,
+          "ttft_p50_ms": 103.85875822976232,
+          "ttft_p95_ms": 153.4383229445666,
+          "output_tok_s": 778.8137449546828,
+          "common_decode_tok_s": 856.9897712501515
+        },
+        "quality": {
+          "decode": {
+            "correct": 64,
+            "requests": 64
+          }
+        },
+        "cross_round": {
+          "paired": 32,
+          "different_text_hash": 16,
+          "lost_correct": 0,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 1128.5235108807683,
+        "wave_peak_streams": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "max_launch_spread_ms": 13.379009440541267
+      },
+      "B0+DirB": {
+        "per_round": [
+          {
+            "gap_p50_ms": 8.552218787372112,
+            "gap_p95_ms": 10.773312719538808,
+            "request_max_gap_p95_ms": 57.7635291032493,
+            "ttft_p50_ms": 139.8758227005601,
+            "ttft_p95_ms": 165.12439344078302,
+            "output_tok_s": 813.726106955562,
+            "common_decode_tok_s": 914.2933691134103
+          },
+          {
+            "gap_p50_ms": 9.201417211443186,
+            "gap_p95_ms": 11.353270057588816,
+            "request_max_gap_p95_ms": 59.072822984308004,
+            "ttft_p50_ms": 109.87698752433062,
+            "ttft_p95_ms": 185.15405030921102,
+            "output_tok_s": 769.7842966973407,
+            "common_decode_tok_s": 859.6501920739705
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 8.915584068745375,
+          "gap_p95_ms": 11.11478400416672,
+          "request_max_gap_p95_ms": 59.09575065597892,
+          "ttft_p50_ms": 113.79768792539835,
+          "ttft_p95_ms": 180.65006271936,
+          "output_tok_s": 791.1455175817772,
+          "common_decode_tok_s": 886.1301876416111
+        },
+        "quality": {
+          "decode": {
+            "correct": 64,
+            "requests": 64
+          }
+        },
+        "cross_round": {
+          "paired": 32,
+          "different_text_hash": 14,
+          "lost_correct": 0,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 1075.5256740376353,
+        "wave_peak_streams": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "max_launch_spread_ms": 12.783760204911232,
+        "paired_from_B0": [
+          {
+            "paired": 32,
+            "different_text_hash": 11,
+            "lost_correct": 0,
+            "gained_correct": 0
+          },
+          {
+            "paired": 32,
+            "different_text_hash": 12,
+            "lost_correct": 0,
+            "gained_correct": 0
+          }
+        ],
+        "minus_B0": {
+          "gap_p50_ms": -0.28983084484934807,
+          "gap_p95_ms": -0.24843490682542502,
+          "request_max_gap_p95_ms": -7.514382479712367,
+          "ttft_p50_ms": 9.938929695636034,
+          "ttft_p95_ms": 27.211739774793386,
+          "output_tok_s": 12.331772627094438,
+          "common_decode_tok_s": 29.140416391459553
+        },
+        "paired_percentile_95pct": {
+          "gap_p50_ms": [
+            -0.6234771572053432,
+            -0.07651234045624733
+          ],
+          "gap_p95_ms": [
+            -0.4213983193039894,
+            -0.11532753705978394
+          ],
+          "request_max_gap_p95_ms": [
+            -9.640834480524063,
+            5.9717625845223665
+          ],
+          "ttft_p50_ms": [
+            0.13443920761346817,
+            43.92568441107869
+          ],
+          "ttft_p95_ms": [
+            14.961762307211785,
+            47.598209232091904
+          ],
+          "output_tok_s": [
+            -10.728810770030691,
+            36.939824837022
+          ],
+          "common_decode_tok_s": [
+            12.630248185829487,
+            49.171179813361164
+          ]
+        }
+      },
+      "C4": {
+        "per_round": [
+          {
+            "gap_p50_ms": 5.392567720264196,
+            "gap_p95_ms": 6.5293151419609785,
+            "request_max_gap_p95_ms": 51.219683000817895,
+            "ttft_p50_ms": 112.35039262101054,
+            "ttft_p95_ms": 173.10377769172192,
+            "output_tok_s": 1238.8044614155417,
+            "common_decode_tok_s": 1498.361034004975
+          },
+          {
+            "gap_p50_ms": 5.3611015900969505,
+            "gap_p95_ms": 6.7203122191131115,
+            "request_max_gap_p95_ms": 46.685701282694936,
+            "ttft_p50_ms": 101.27520142123103,
+            "ttft_p95_ms": 155.02052712254226,
+            "output_tok_s": 1273.4376090804465,
+            "common_decode_tok_s": 1495.148554409827
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 5.37697970867157,
+          "gap_p95_ms": 6.605868553742766,
+          "request_max_gap_p95_ms": 51.056965719908476,
+          "ttft_p50_ms": 106.0119541361928,
+          "ttft_p95_ms": 168.55259705334902,
+          "output_tok_s": 1255.8823132451932,
+          "common_decode_tok_s": 1496.7524709079667
+        },
+        "quality": {
+          "decode": {
+            "correct": 64,
+            "requests": 64
+          }
+        },
+        "cross_round": {
+          "paired": 32,
+          "different_text_hash": 18,
+          "lost_correct": 0,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 665.5767727643251,
+        "wave_peak_streams": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "max_launch_spread_ms": 12.413247488439083,
+        "paired_from_B0": [
+          {
+            "paired": 32,
+            "different_text_hash": 17,
+            "lost_correct": 0,
+            "gained_correct": 0
+          },
+          {
+            "paired": 32,
+            "different_text_hash": 17,
+            "lost_correct": 0,
+            "gained_correct": 0
+          }
+        ],
+        "minus_B0": {
+          "gap_p50_ms": -3.828435204923153,
+          "gap_p95_ms": -4.757350357249379,
+          "request_max_gap_p95_ms": -15.55316741578281,
+          "ttft_p50_ms": 2.153195906430483,
+          "ttft_p95_ms": 15.11427410878241,
+          "output_tok_s": 477.0685682905105,
+          "common_decode_tok_s": 639.7626996578151
+        },
+        "paired_percentile_95pct": {
+          "gap_p50_ms": [
+            -4.06589126214385,
+            -3.6455187946558
+          ],
+          "gap_p95_ms": [
+            -4.908094182610512,
+            -4.649259150028227
+          ],
+          "request_max_gap_p95_ms": [
+            -52.95738442800939,
+            -9.34296059422195
+          ],
+          "ttft_p50_ms": [
+            -6.158764474093914,
+            11.904263403266668
+          ],
+          "ttft_p95_ms": [
+            -33.01938264630735,
+            59.00241062045097
+          ],
+          "output_tok_s": [
+            446.6728843288472,
+            502.9943674080821
+          ],
+          "common_decode_tok_s": [
+            630.964056758061,
+            649.8321651669479
+          ]
+        }
+      }
+    },
+    "16": {
+      "B0": {
+        "per_round": [
+          {
+            "gap_p50_ms": 9.88175580278039,
+            "gap_p95_ms": 12.494390876963733,
+            "request_max_gap_p95_ms": 57.30581344105303,
+            "ttft_p50_ms": 162.13771188631654,
+            "ttft_p95_ms": 174.92053299210966,
+            "output_tok_s": 1407.3593048738962,
+            "common_decode_tok_s": 1599.8575465074732
+          },
+          {
+            "gap_p50_ms": 9.954749140888453,
+            "gap_p95_ms": 12.217475473880768,
+            "request_max_gap_p95_ms": 54.65324237011373,
+            "ttft_p50_ms": 136.68988971039653,
+            "ttft_p95_ms": 179.05681063421068,
+            "output_tok_s": 1411.3062451009039,
+            "common_decode_tok_s": 1594.8989120357462
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 9.917561896145344,
+          "gap_p95_ms": 12.361242668703198,
+          "request_max_gap_p95_ms": 56.334098102524855,
+          "ttft_p50_ms": 158.0645376816392,
+          "ttft_p95_ms": 175.52147745154798,
+          "output_tok_s": 1409.3300115632053,
+          "common_decode_tok_s": 1597.3743810822182
+        },
+        "quality": {
+          "decode": {
+            "correct": 127,
+            "requests": 128
+          }
+        },
+        "cross_round": {
+          "paired": 64,
+          "different_text_hash": 24,
+          "lost_correct": 1,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 1213.4717172011733,
+        "wave_peak_streams": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "max_launch_spread_ms": 26.53711289167404
+      },
+      "B0+DirB": {
+        "per_round": [
+          {
+            "gap_p50_ms": 9.73021099343896,
+            "gap_p95_ms": 11.88256680034101,
+            "request_max_gap_p95_ms": 55.95675753429532,
+            "ttft_p50_ms": 124.69684146344662,
+            "ttft_p95_ms": 172.5213989149779,
+            "output_tok_s": 1449.78849754546,
+            "common_decode_tok_s": 1632.5167716935762
+          },
+          {
+            "gap_p50_ms": 9.663245175033808,
+            "gap_p95_ms": 11.81674487888813,
+            "request_max_gap_p95_ms": 57.468059146776795,
+            "ttft_p50_ms": 151.0081384330988,
+            "ttft_p95_ms": 161.93217020481825,
+            "output_tok_s": 1453.2699061450153,
+            "common_decode_tok_s": 1647.356319686771
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 9.694054257124662,
+          "gap_p95_ms": 11.857461417093873,
+          "request_max_gap_p95_ms": 57.44459228590131,
+          "ttft_p50_ms": 143.37231311947107,
+          "ttft_p95_ms": 171.72800726257265,
+          "output_tok_s": 1451.5271143560878,
+          "common_decode_tok_s": 1639.9029754607002
+        },
+        "quality": {
+          "decode": {
+            "correct": 126,
+            "requests": 128
+          }
+        },
+        "cross_round": {
+          "paired": 64,
+          "different_text_hash": 24,
+          "lost_correct": 0,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 1188.13656270504,
+        "wave_peak_streams": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "max_launch_spread_ms": 19.025382585823536,
+        "paired_from_B0": [
+          {
+            "paired": 64,
+            "different_text_hash": 35,
+            "lost_correct": 1,
+            "gained_correct": 0
+          },
+          {
+            "paired": 64,
+            "different_text_hash": 23,
+            "lost_correct": 0,
+            "gained_correct": 0
+          }
+        ],
+        "minus_B0": {
+          "gap_p50_ms": -0.22350763902068138,
+          "gap_p95_ms": -0.5037812516093254,
+          "request_max_gap_p95_ms": 1.1104941833764528,
+          "ttft_p50_ms": -14.692224562168121,
+          "ttft_p95_ms": -3.793470188975334,
+          "output_tok_s": 42.19710279288256,
+          "common_decode_tok_s": 42.52859437848201
+        },
+        "paired_percentile_95pct": {
+          "gap_p50_ms": [
+            -0.3945734351873398,
+            -0.07377425208687782
+          ],
+          "gap_p95_ms": [
+            -0.8333916775882244,
+            -0.3265365958213806
+          ],
+          "request_max_gap_p95_ms": [
+            -6.68520606122911,
+            46.01447656750679
+          ],
+          "ttft_p50_ms": [
+            -37.66331681981683,
+            22.74530753493309
+          ],
+          "ttft_p95_ms": [
+            -21.776831708848476,
+            5.41554749943316
+          ],
+          "output_tok_s": [
+            19.523332105294685,
+            77.5271597156252
+          ],
+          "common_decode_tok_s": [
+            11.679168247270127,
+            73.36679075138409
+          ]
+        }
+      },
+      "C4": {
+        "per_round": [
+          {
+            "gap_p50_ms": 5.6677996180951595,
+            "gap_p95_ms": 7.305738935247062,
+            "request_max_gap_p95_ms": 44.24474551342428,
+            "ttft_p50_ms": 175.43944204226136,
+            "ttft_p95_ms": 215.6973842531442,
+            "output_tok_s": 2214.3531314928464,
+            "common_decode_tok_s": 2791.2655157196036
+          },
+          {
+            "gap_p50_ms": 5.681051407009363,
+            "gap_p95_ms": 7.36443717032671,
+            "request_max_gap_p95_ms": 17.604113230481744,
+            "ttft_p50_ms": 143.986820243299,
+            "ttft_p95_ms": 170.0344211421907,
+            "output_tok_s": 2289.834057324078,
+            "common_decode_tok_s": 2789.4533573948816
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 5.673257168382406,
+          "gap_p95_ms": 7.341979071497917,
+          "request_max_gap_p95_ms": 43.669045716524124,
+          "ttft_p50_ms": 163.90047408640385,
+          "ttft_p95_ms": 205.83400060422719,
+          "output_tok_s": 2251.4611417676742,
+          "common_decode_tok_s": 2790.3567629895024
+        },
+        "quality": {
+          "decode": {
+            "correct": 127,
+            "requests": 128
+          }
+        },
+        "cross_round": {
+          "paired": 64,
+          "different_text_hash": 17,
+          "lost_correct": 0,
+          "gained_correct": 1
+        },
+        "min_common_streaming_ms": 709.744893014431,
+        "wave_peak_streams": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "max_launch_spread_ms": 33.263216726481915,
+        "paired_from_B0": [
+          {
+            "paired": 64,
+            "different_text_hash": 37,
+            "lost_correct": 1,
+            "gained_correct": 0
+          },
+          {
+            "paired": 64,
+            "different_text_hash": 37,
+            "lost_correct": 0,
+            "gained_correct": 1
+          }
+        ],
+        "minus_B0": {
+          "gap_p50_ms": -4.2443047277629375,
+          "gap_p95_ms": -5.019263597205281,
+          "request_max_gap_p95_ms": -12.665052386000731,
+          "ttft_p50_ms": 5.835936404764652,
+          "ttft_p95_ms": 30.312523152679205,
+          "output_tok_s": 842.131130204469,
+          "common_decode_tok_s": 1192.9823819072842
+        },
+        "paired_percentile_95pct": {
+          "gap_p50_ms": [
+            -4.34053922072053,
+            -4.0948111563920975
+          ],
+          "gap_p95_ms": [
+            -5.4068181198090315,
+            -4.825396463274956
+          ],
+          "request_max_gap_p95_ms": [
+            -37.20365958288312,
+            16.916624084115035
+          ],
+          "ttft_p50_ms": [
+            -29.026334173977375,
+            36.62648797035217
+          ],
+          "ttft_p95_ms": [
+            1.8329834565520287,
+            44.728624634444714
+          ],
+          "output_tok_s": [
+            777.140178550615,
+            909.0554664157019
+          ],
+          "common_decode_tok_s": [
+            1171.7837230569514,
+            1212.0566716802857
+          ]
+        }
+      }
+    },
+    "32": {
+      "B0": {
+        "per_round": [
+          {
+            "gap_p50_ms": 11.110624298453331,
+            "gap_p95_ms": 14.333934057503939,
+            "request_max_gap_p95_ms": 78.7730245385319,
+            "ttft_p50_ms": 220.42679181322455,
+            "ttft_p95_ms": 1823.265067627653,
+            "output_tok_s": 1361.7323015952143
+          },
+          {
+            "gap_p50_ms": 10.503812227398157,
+            "gap_p95_ms": 12.716388795524836,
+            "request_max_gap_p95_ms": 61.80087546817958,
+            "ttft_p50_ms": 206.2076721340418,
+            "ttft_p95_ms": 1686.7252935655413,
+            "output_tok_s": 1439.5088897538851
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 10.680562816560268,
+          "gap_p95_ms": 13.66141494363546,
+          "request_max_gap_p95_ms": 77.66006328165531,
+          "ttft_p50_ms": 207.21169793978333,
+          "ttft_p95_ms": 1770.399799803272,
+          "output_tok_s": 1399.5408604335635
+        },
+        "quality": {
+          "decode": {
+            "correct": 256,
+            "requests": 256
+          }
+        },
+        "cross_round": {
+          "paired": 128,
+          "different_text_hash": 56,
+          "lost_correct": 0,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 0.0,
+        "wave_peak_streams": [
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "max_launch_spread_ms": 33.637868240475655
+      },
+      "B0+DirB": {
+        "per_round": [
+          {
+            "gap_p50_ms": 10.543501004576683,
+            "gap_p95_ms": 13.487885473296046,
+            "request_max_gap_p95_ms": 129.5701297931373,
+            "ttft_p50_ms": 207.75283593684435,
+            "ttft_p95_ms": 1743.5435966588554,
+            "output_tok_s": 1428.453156036575
+          },
+          {
+            "gap_p50_ms": 10.212222579866648,
+            "gap_p95_ms": 13.204579474404454,
+            "request_max_gap_p95_ms": 105.47194462269545,
+            "ttft_p50_ms": 220.98817070946097,
+            "ttft_p95_ms": 1701.271860580891,
+            "output_tok_s": 1459.1391742778212
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 10.374009143561125,
+          "gap_p95_ms": 13.380845822393894,
+          "request_max_gap_p95_ms": 105.51813174970448,
+          "ttft_p50_ms": 208.74151540920138,
+          "ttft_p95_ms": 1724.0720354020596,
+          "output_tok_s": 1443.6331172598864
+        },
+        "quality": {
+          "decode": {
+            "correct": 255,
+            "requests": 256
+          }
+        },
+        "cross_round": {
+          "paired": 128,
+          "different_text_hash": 48,
+          "lost_correct": 0,
+          "gained_correct": 1
+        },
+        "min_common_streaming_ms": 0.0,
+        "wave_peak_streams": [
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "max_launch_spread_ms": 38.87773770838976,
+        "paired_from_B0": [
+          {
+            "paired": 128,
+            "different_text_hash": 56,
+            "lost_correct": 1,
+            "gained_correct": 0
+          },
+          {
+            "paired": 128,
+            "different_text_hash": 50,
+            "lost_correct": 0,
+            "gained_correct": 0
+          }
+        ],
+        "minus_B0": {
+          "gap_p50_ms": -0.3065536729991436,
+          "gap_p95_ms": -0.28056912124156597,
+          "request_max_gap_p95_ms": 27.85806846804917,
+          "ttft_p50_ms": 1.5298174694180489,
+          "ttft_p95_ms": -46.327764401212335,
+          "output_tok_s": 44.09225682632291
+        },
+        "paired_percentile_95pct": {
+          "gap_p50_ms": [
+            -0.44598476961255074,
+            -0.19202101975679398
+          ],
+          "gap_p95_ms": [
+            -0.46398625709116637,
+            -0.038923276588310074
+          ],
+          "request_max_gap_p95_ms": [
+            -7.315033581107855,
+            60.389450285583735
+          ],
+          "ttft_p50_ms": [
+            -21.35905297473073,
+            21.4464720338583
+          ],
+          "ttft_p95_ms": [
+            -121.35322019457817,
+            -1.0566918645054102
+          ],
+          "output_tok_s": [
+            30.875191852662056,
+            55.39114850717988
+          ]
+        }
+      },
+      "C4": {
+        "per_round": [
+          {
+            "gap_p50_ms": 5.876981187611818,
+            "gap_p95_ms": 8.99689900688827,
+            "request_max_gap_p95_ms": 56.75948397256434,
+            "ttft_p50_ms": 199.78905096650124,
+            "ttft_p95_ms": 1062.3032864183185,
+            "output_tok_s": 2358.33554335126
+          },
+          {
+            "gap_p50_ms": 5.884530954062939,
+            "gap_p95_ms": 8.404967375099659,
+            "request_max_gap_p95_ms": 44.10613966174424,
+            "ttft_p50_ms": 204.44606663659215,
+            "ttft_p95_ms": 1061.8004731368273,
+            "output_tok_s": 2363.6363337428215
+          }
+        ],
+        "pooled": {
+          "gap_p50_ms": 5.881462246179581,
+          "gap_p95_ms": 8.657237747684121,
+          "request_max_gap_p95_ms": 56.097890017554164,
+          "ttft_p50_ms": 203.866065479815,
+          "ttft_p95_ms": 1065.9186304546893,
+          "output_tok_s": 2360.9829632668498
+        },
+        "quality": {
+          "decode": {
+            "correct": 254,
+            "requests": 256
+          }
+        },
+        "cross_round": {
+          "paired": 128,
+          "different_text_hash": 53,
+          "lost_correct": 0,
+          "gained_correct": 0
+        },
+        "min_common_streaming_ms": 0.0,
+        "wave_peak_streams": [
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "max_launch_spread_ms": 35.29468830674887,
+        "paired_from_B0": [
+          {
+            "paired": 128,
+            "different_text_hash": 69,
+            "lost_correct": 1,
+            "gained_correct": 0
+          },
+          {
+            "paired": 128,
+            "different_text_hash": 71,
+            "lost_correct": 1,
+            "gained_correct": 0
+          }
+        ],
+        "minus_B0": {
+          "gap_p50_ms": -4.799100570380688,
+          "gap_p95_ms": -5.004177195951339,
+          "request_max_gap_p95_ms": -21.562173264101148,
+          "ttft_p50_ms": -3.3456324599683285,
+          "ttft_p95_ms": -704.4811693485826,
+          "output_tok_s": 961.4421028332863
+        },
+        "paired_percentile_95pct": {
+          "gap_p50_ms": [
+            -4.945020191371441,
+            -4.696324467658997
+          ],
+          "gap_p95_ms": [
+            -5.335829500108948,
+            -4.524829657748347
+          ],
+          "request_max_gap_p95_ms": [
+            -52.78431437909603,
+            -10.07328275591135
+          ],
+          "ttft_p50_ms": [
+            -39.31314358487725,
+            16.311475075781345
+          ],
+          "ttft_p95_ms": [
+            -808.2126583904028,
+            -650.0941899139434
+          ],
+          "output_tok_s": [
+            931.984969938301,
+            988.6058084421584
+          ]
+        }
+      }
+    }
+  }
+}

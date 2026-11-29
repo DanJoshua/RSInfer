@@ -1,0 +1,94 @@
+core.state.alloc: prefix cache on, 64 gdn.slots for at most 12 requests at once (5 per request, as SGLang's)
+{
+  "settings": {
+    "kv_pages": 6500,
+    "gdn_slots": 64,
+    "concurrency": 8,
+    "token_budget": 1024,
+    "context_cap": 8192,
+    "decode_cap": 8
+  },
+  "requests": 238,
+  "input_tokens": 710592,
+  "prefix_hit_requests": 23,
+  "cached_tokens": 58816,
+  "page_eviction_requests": 203,
+  "state_eviction_requests": 1,
+  "output_sha256": "e563f903f53006d23ff8ee92cd0cd6bc7866eba645346ac40dfb28d9b51cad2b",
+  "plan_token_sha256": "1fd478de591015b2a2ffc52543aa9f3cf542fa086249dde3c2347134506efc71",
+  "plan_record_sha256": "6eb782a3b048be098556891bc607f997beb2192a60bd1ae38578b76df9718287",
+  "timings": {
+    "_view": {
+      "n": 982,
+      "sum_ms": 15.324797,
+      "mean_us": 15.605699592668024,
+      "p50_us": 13.915,
+      "p95_us": 30.257,
+      "p99_us": 53.37
+    },
+    "_plan_step": {
+      "n": 982,
+      "sum_ms": 132.666911,
+      "mean_us": 135.09868737270875,
+      "p50_us": 112.677,
+      "p95_us": 280.872,
+      "p99_us": 383.172
+    },
+    "admit": {
+      "n": 310,
+      "sum_ms": 17.809984,
+      "mean_us": 57.45156129032258,
+      "p50_us": 58.686,
+      "p95_us": 138.647,
+      "p99_us": 168.565
+    },
+    "reserve": {
+      "n": 2513,
+      "sum_ms": 8.985733,
+      "mean_us": 3.5756995622761636,
+      "p50_us": 2.501,
+      "p95_us": 6.548,
+      "p99_us": 10.135
+    },
+    "_carry_out": {
+      "n": 1009,
+      "sum_ms": 65.290057,
+      "mean_us": 64.70768780971258,
+      "p50_us": 50.486,
+      "p95_us": 169.315,
+      "p99_us": 245.878
+    },
+    "commit": {
+      "n": 847,
+      "sum_ms": 15.058179,
+      "mean_us": 17.778251475796928,
+      "p50_us": 17.063,
+      "p95_us": 29.441,
+      "p99_us": 45.431
+    },
+    "wave_wall": {
+      "n": 32,
+      "sum_ms": 1005.209543,
+      "mean_us": 31412.79821875,
+      "p50_us": 28466.722,
+      "p95_us": 54598.188,
+      "p99_us": 57649.442
+    },
+    "evict_pages": {
+      "n": 275,
+      "sum_ms": 4.426603,
+      "mean_us": 16.096738181818182,
+      "p50_us": 15.645,
+      "p95_us": 32.102,
+      "p99_us": 41.995
+    },
+    "evict_states": {
+      "n": 2,
+      "sum_ms": 0.026068,
+      "mean_us": 13.034,
+      "p50_us": 10.269,
+      "p95_us": 15.799,
+      "p99_us": 15.799
+    }
+  }
+}

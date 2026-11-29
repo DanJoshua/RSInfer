@@ -1,0 +1,36 @@
+--- a/engine/core/sched/loop.py
++++ b/engine/core/sched/loop.py
+@@ -1122,12 +1122,13 @@
+         """What can run, and each domain's view of it."""
+         kinds: dict[int, tuple[Kind, Request, int]] = {}
+         views = [_View() for _ in self.domains]
++        single_domain = len(views) == 1
+         queued = [0] * len(self.domains)
+         for request in self.table.entries():
+             if request.row is not None:
+                 dom = self._domain(request.row)
+                 views[dom].free_rows -= 1
+-                if not request.finished():
++                if not single_domain and not request.finished():
+                     rem = len(request.prompt_tokens) - (request.computed + tokens.get(request.input.request, 0))
+                     if rem > 0:
+                         queued[dom] += rem
+@@ -1142,6 +1143,9 @@
+             if request.row is not None:
+                 view = views[self._domain(request.row)]
+                 planned = request.computed + tokens.get(rid, 0)
++            elif single_domain:
++                view = views[0]
++                planned = self.ledgers[0].match(rid, request.prompt_tokens) if view.free_rows > 0 else 0
+             else:
+                 domain, planned = self._route(request, views, room, queued)
+                 view = views[domain]
+@@ -1174,7 +1178,7 @@
+         extent = self._extent(len(prompt), request.input.max_tokens)
+         balance = self.balance_prefill()
+         open_ = [d for d, view in enumerate(views) if view.free_rows > 0 and
+-                 (len(views) == 1 or self.ledgers[d].fits(extent))]
++                 self.ledgers[d].fits(extent)]
+         if not open_:
+             domain = (max(range(len(room)), key=lambda d: (-queued[d], room[d], -d))
+                       if balance else max(range(len(room)), key=lambda d: (room[d], -d)))
