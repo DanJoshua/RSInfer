@@ -1,0 +1,131 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_single_domain_prefill_interval_preserves_decode_steps_under_backlog[1-False] _
+
+overlap = False, interval = 1
+
+    @pytest.mark.parametrize("overlap", [False, True])
+    @pytest.mark.parametrize("interval", [1, 4])
+    def test_single_domain_prefill_interval_preserves_decode_steps_under_backlog(
+        overlap: bool, interval: int,
+    ) -> None:
+        """Continuous prefill work must not bypass the configured cadence after every chunk."""
+        with bed(ranks=1, token_budget=8, overlap=overlap,
+                 delay_s=0.001 if overlap else 0.0,
+                 config={"policy.mixed_chunk": True, "sched.prefill_interval": interval}) as b:
+            first = request(1, [1, 2, 3, 4], 96)
+            b.client.send([first])
+            b.run_until(lambda: len(b.client.outputs[1].tokens) >= 3)
+            second = request(2, list(range(100, 164)), 2)
+            b.client.send([second])
+            b.run_until(b.finished(1, 2))
+            admitted = added_at(b)[2]
+            plans = [(epoch, plan) for epoch, plan, _ in b.workers[0].fixture.plans_seen]
+            chunks = [epoch for epoch, plan in plans if epoch >= admitted and plan.phase == "mixed"]
+            assert len(chunks) == 8
+            for start, end in zip(chunks, chunks[1:]):
+>               assert sum(start < epoch < end and plan.phase == "decode" for epoch, plan in plans) >= interval
+E               assert 0 >= 1
+E                +  where 0 = sum(<generator object test_single_domain_prefill_interval_preserves_decode_steps_under_backlog.<locals>.<genexpr> at 0x7f621a164220>)
+
+tests/units/scheduler/test_scheduling.py:577: AssertionError
+_ test_single_domain_prefill_interval_preserves_decode_steps_under_backlog[1-True] _
+
+overlap = True, interval = 1
+
+    @pytest.mark.parametrize("overlap", [False, True])
+    @pytest.mark.parametrize("interval", [1, 4])
+    def test_single_domain_prefill_interval_preserves_decode_steps_under_backlog(
+        overlap: bool, interval: int,
+    ) -> None:
+        """Continuous prefill work must not bypass the configured cadence after every chunk."""
+        with bed(ranks=1, token_budget=8, overlap=overlap,
+                 delay_s=0.001 if overlap else 0.0,
+                 config={"policy.mixed_chunk": True, "sched.prefill_interval": interval}) as b:
+            first = request(1, [1, 2, 3, 4], 96)
+            b.client.send([first])
+            b.run_until(lambda: len(b.client.outputs[1].tokens) >= 3)
+            second = request(2, list(range(100, 164)), 2)
+            b.client.send([second])
+            b.run_until(b.finished(1, 2))
+            admitted = added_at(b)[2]
+            plans = [(epoch, plan) for epoch, plan, _ in b.workers[0].fixture.plans_seen]
+            chunks = [epoch for epoch, plan in plans if epoch >= admitted and plan.phase == "mixed"]
+            assert len(chunks) == 8
+            for start, end in zip(chunks, chunks[1:]):
+>               assert sum(start < epoch < end and plan.phase == "decode" for epoch, plan in plans) >= interval
+E               assert 0 >= 1
+E                +  where 0 = sum(<generator object test_single_domain_prefill_interval_preserves_decode_steps_under_backlog.<locals>.<genexpr> at 0x7f621a5b18a0>)
+
+tests/units/scheduler/test_scheduling.py:577: AssertionError
+_ test_single_domain_prefill_interval_preserves_decode_steps_under_backlog[4-False] _
+
+overlap = False, interval = 4
+
+    @pytest.mark.parametrize("overlap", [False, True])
+    @pytest.mark.parametrize("interval", [1, 4])
+    def test_single_domain_prefill_interval_preserves_decode_steps_under_backlog(
+        overlap: bool, interval: int,
+    ) -> None:
+        """Continuous prefill work must not bypass the configured cadence after every chunk."""
+        with bed(ranks=1, token_budget=8, overlap=overlap,
+                 delay_s=0.001 if overlap else 0.0,
+                 config={"policy.mixed_chunk": True, "sched.prefill_interval": interval}) as b:
+            first = request(1, [1, 2, 3, 4], 96)
+            b.client.send([first])
+            b.run_until(lambda: len(b.client.outputs[1].tokens) >= 3)
+            second = request(2, list(range(100, 164)), 2)
+            b.client.send([second])
+            b.run_until(b.finished(1, 2))
+            admitted = added_at(b)[2]
+            plans = [(epoch, plan) for epoch, plan, _ in b.workers[0].fixture.plans_seen]
+            chunks = [epoch for epoch, plan in plans if epoch >= admitted and plan.phase == "mixed"]
+            assert len(chunks) == 8
+            for start, end in zip(chunks, chunks[1:]):
+>               assert sum(start < epoch < end and plan.phase == "decode" for epoch, plan in plans) >= interval
+E               assert 0 >= 4
+E                +  where 0 = sum(<generator object test_single_domain_prefill_interval_preserves_decode_steps_under_backlog.<locals>.<genexpr> at 0x7f621a5b18a0>)
+
+tests/units/scheduler/test_scheduling.py:577: AssertionError
+_ test_single_domain_prefill_interval_preserves_decode_steps_under_backlog[4-True] _
+
+overlap = True, interval = 4
+
+    @pytest.mark.parametrize("overlap", [False, True])
+    @pytest.mark.parametrize("interval", [1, 4])
+    def test_single_domain_prefill_interval_preserves_decode_steps_under_backlog(
+        overlap: bool, interval: int,
+    ) -> None:
+        """Continuous prefill work must not bypass the configured cadence after every chunk."""
+        with bed(ranks=1, token_budget=8, overlap=overlap,
+                 delay_s=0.001 if overlap else 0.0,
+                 config={"policy.mixed_chunk": True, "sched.prefill_interval": interval}) as b:
+            first = request(1, [1, 2, 3, 4], 96)
+            b.client.send([first])
+            b.run_until(lambda: len(b.client.outputs[1].tokens) >= 3)
+            second = request(2, list(range(100, 164)), 2)
+            b.client.send([second])
+            b.run_until(b.finished(1, 2))
+            admitted = added_at(b)[2]
+            plans = [(epoch, plan) for epoch, plan, _ in b.workers[0].fixture.plans_seen]
+            chunks = [epoch for epoch, plan in plans if epoch >= admitted and plan.phase == "mixed"]
+            assert len(chunks) == 8
+            for start, end in zip(chunks, chunks[1:]):
+>               assert sum(start < epoch < end and plan.phase == "decode" for epoch, plan in plans) >= interval
+E               assert 0 >= 4
+E                +  where 0 = sum(<generator object test_single_domain_prefill_interval_preserves_decode_steps_under_backlog.<locals>.<genexpr> at 0x7f6219f4f790>)
+
+tests/units/scheduler/test_scheduling.py:577: AssertionError
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /root/autodl-tmp/rsinfer-ab/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/units/scheduler/test_scheduling.py::test_single_domain_prefill_interval_preserves_decode_steps_under_backlog[1-False]
+FAILED tests/units/scheduler/test_scheduling.py::test_single_domain_prefill_interval_preserves_decode_steps_under_backlog[1-True]
+FAILED tests/units/scheduler/test_scheduling.py::test_single_domain_prefill_interval_preserves_decode_steps_under_backlog[4-False]
+FAILED tests/units/scheduler/test_scheduling.py::test_single_domain_prefill_interval_preserves_decode_steps_under_backlog[4-True]
+4 failed, 38 deselected, 1 warning in 1.22s

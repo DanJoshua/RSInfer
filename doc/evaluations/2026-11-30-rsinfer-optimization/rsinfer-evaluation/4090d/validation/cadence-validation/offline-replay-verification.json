@@ -1,0 +1,243 @@
+{
+  "numpy_version": "2.5.1",
+  "resamples": 2000,
+  "comparison_abs_tolerance": 1e-09,
+  "groups": {
+    "confirm16": {
+      "raw_sha256": "3792c75878cd77cef282f86c59bd454d44abc0e9599580c940097061449d0090",
+      "trace_sha256": "99497b8a3d2c004583ca9f4a0471ab3dbacd76d31245fd38517d81ea177a7ef0",
+      "runs": 6,
+      "requests": 8670,
+      "errors": 0,
+      "round_order": [
+        [
+          0,
+          "C4"
+        ],
+        [
+          0,
+          "O1"
+        ],
+        [
+          0,
+          "D1"
+        ],
+        [
+          1,
+          "D1"
+        ],
+        [
+          1,
+          "O1"
+        ],
+        [
+          1,
+          "C4"
+        ]
+      ],
+      "identical_O1_D1_flags_except_source": [
+        true,
+        true
+      ],
+      "source_hashes": {
+        "after-cadence": "44fa8d791680439696b67308ddc25ee5e5c5a7b6fc0741d58a62ffa564c1a8df",
+        "after-dirb": "9d04fd40995c665207d5dbcd430bf3616a34446114e31c87a8967f1757666354",
+        "after-mixed": "0a16d4332a36422288a75c4237be2c240c359041db6a5e0375df1cfedbc19662"
+      },
+      "replay_matches_recorded_summary": true
+    },
+    "confirm12": {
+      "raw_sha256": "08d1df77095a27e71b976b57f832b6a41a79d91924541d0609aa4fec7715f7f0",
+      "trace_sha256": "dc4441e9ab071e2d2ccea6538f58b37a624d6f766d9ee90bd856de18d9037eb4",
+      "runs": 10,
+      "requests": 10940,
+      "errors": 0,
+      "round_order": [
+        [
+          0,
+          "B1"
+        ],
+        [
+          0,
+          "A"
+        ],
+        [
+          0,
+          "B"
+        ],
+        [
+          0,
+          "C4"
+        ],
+        [
+          0,
+          "D1"
+        ],
+        [
+          1,
+          "D1"
+        ],
+        [
+          1,
+          "C4"
+        ],
+        [
+          1,
+          "B"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          1,
+          "B1"
+        ]
+      ],
+      "identical_O1_D1_flags_except_source": [],
+      "source_hashes": {
+        "after-cadence": "44fa8d791680439696b67308ddc25ee5e5c5a7b6fc0741d58a62ffa564c1a8df",
+        "after-dirb": "9d04fd40995c665207d5dbcd430bf3616a34446114e31c87a8967f1757666354",
+        "after-mixed": "0a16d4332a36422288a75c4237be2c240c359041db6a5e0375df1cfedbc19662"
+      },
+      "replay_matches_recorded_summary": true
+    },
+    "resources160": {
+      "raw_sha256": "9730e6693108da63568652917d9953255551fd65b9edd4f2f420895e91d24feb",
+      "trace_sha256": "99497b8a3d2c004583ca9f4a0471ab3dbacd76d31245fd38517d81ea177a7ef0",
+      "runs": 6,
+      "requests": 8670,
+      "errors": 0,
+      "round_order": [
+        [
+          0,
+          "C4"
+        ],
+        [
+          0,
+          "O1"
+        ],
+        [
+          0,
+          "D1"
+        ],
+        [
+          1,
+          "D1"
+        ],
+        [
+          1,
+          "O1"
+        ],
+        [
+          1,
+          "C4"
+        ]
+      ],
+      "identical_O1_D1_flags_except_source": [
+        true,
+        true
+      ],
+      "source_hashes": {
+        "after-cadence": "44fa8d791680439696b67308ddc25ee5e5c5a7b6fc0741d58a62ffa564c1a8df",
+        "after-dirb": "9d04fd40995c665207d5dbcd430bf3616a34446114e31c87a8967f1757666354",
+        "after-mixed": "0a16d4332a36422288a75c4237be2c240c359041db6a5e0375df1cfedbc19662"
+      },
+      "replay_matches_recorded_summary": true
+    },
+    "scout-capacity16": {
+      "raw_sha256": "4e7cf1ec0fc32341d307e90e22969218064442f751d65e83ca1355ec1be29f41",
+      "trace_sha256": "73e567c2b80afa5accf1ee79e32739c66500bb2108a372fc96bd73744704a5d4",
+      "runs": 2,
+      "requests": 1460,
+      "errors": 0,
+      "round_order": [
+        [
+          0,
+          "B1"
+        ],
+        [
+          0,
+          "C4"
+        ]
+      ],
+      "identical_O1_D1_flags_except_source": [],
+      "source_hashes": {
+        "after-mixed": "0a16d4332a36422288a75c4237be2c240c359041db6a5e0375df1cfedbc19662",
+        "after-dirb": "9d04fd40995c665207d5dbcd430bf3616a34446114e31c87a8967f1757666354"
+      },
+      "replay_matches_recorded_summary": null
+    },
+    "scout-capacity24": {
+      "raw_sha256": "28d80461c86439503825b6631bc92dbb1341d46716bfa33d76b22398fefcd65e",
+      "trace_sha256": "941c6cbb97eb88f3540a7b0f95e75c0b15621d9799f9d2ea3d814704b9b08bef",
+      "runs": 2,
+      "requests": 2150,
+      "errors": 0,
+      "round_order": [
+        [
+          0,
+          "B1"
+        ],
+        [
+          0,
+          "C4"
+        ]
+      ],
+      "identical_O1_D1_flags_except_source": [],
+      "source_hashes": {
+        "after-mixed": "0a16d4332a36422288a75c4237be2c240c359041db6a5e0375df1cfedbc19662",
+        "after-dirb": "9d04fd40995c665207d5dbcd430bf3616a34446114e31c87a8967f1757666354"
+      },
+      "replay_matches_recorded_summary": null
+    },
+    "scout-cadence14": {
+      "raw_sha256": "31a89ec050521e02acf18b9e018fa2afa9cc7c887f16b89aa4542fe700f7294b",
+      "trace_sha256": "73e567c2b80afa5accf1ee79e32739c66500bb2108a372fc96bd73744704a5d4",
+      "runs": 3,
+      "requests": 2190,
+      "errors": 0,
+      "round_order": [
+        [
+          0,
+          "C4"
+        ],
+        [
+          0,
+          "D1"
+        ],
+        [
+          0,
+          "D4"
+        ]
+      ],
+      "identical_O1_D1_flags_except_source": [],
+      "source_hashes": {
+        "after-cadence": "3a27650d99295c4aceca4f995fc89438b3b1227e0ad39965d4ede09f0a7fcf3b",
+        "after-dirb": "9d04fd40995c665207d5dbcd430bf3616a34446114e31c87a8967f1757666354",
+        "after-mixed": "0a16d4332a36422288a75c4237be2c240c359041db6a5e0375df1cfedbc19662"
+      },
+      "replay_matches_recorded_summary": null
+    },
+    "scout-cadence2": {
+      "raw_sha256": "336d0d94289a721adff3eaa60a2ad7f4a44155bd9ab771fe025618c3f92d80df",
+      "trace_sha256": "73e567c2b80afa5accf1ee79e32739c66500bb2108a372fc96bd73744704a5d4",
+      "runs": 1,
+      "requests": 730,
+      "errors": 0,
+      "round_order": [
+        [
+          0,
+          "D2"
+        ]
+      ],
+      "identical_O1_D1_flags_except_source": [],
+      "source_hashes": {
+        "after-cadence": "44fa8d791680439696b67308ddc25ee5e5c5a7b6fc0741d58a62ffa564c1a8df",
+        "after-dirb": "9d04fd40995c665207d5dbcd430bf3616a34446114e31c87a8967f1757666354",
+        "after-mixed": "0a16d4332a36422288a75c4237be2c240c359041db6a5e0375df1cfedbc19662"
+      },
+      "replay_matches_recorded_summary": null
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "capacity-16": {
+    "trace_sha256": "73e567c2b80afa5accf1ee79e32739c66500bb2108a372fc96bd73744704a5d4",
+    "window_s": [
+      10,
+      40
+    ],
+    "block_s": 10,
+    "paired_block_resamples": 1,
+    "seed": 1947,
+    "per_run": [
+      {
+        "round": 0,
+        "variant": "D2",
+        "diagnostics": {
+          "all_requests": 730,
+          "errors": 0,
+          "steady_offered_req_s": 16.9,
+          "steady_offered_output_tok_s": 1102.4,
+          "in_flight_peak": 43,
+          "window_with_in_flight_pct": 100.0,
+          "http_non_200": 0,
+          "timeouts": 0,
+          "health_status": 200,
+          "arrival_lag_p95_ms": 9.412167947042157,
+          "arrival_lag_max_ms": 13.935008510760127,
+          "outstanding_mean": 29.924137590359898,
+          "outstanding_at_window_boundaries": [
+            16,
+            31,
+            37,
+            40
+          ],
+          "drain_after_submission_window_s": 0.515014142729342,
+          "input_token_bounds": {
+            "short": [
+              60,
+              194
+            ],
+            "long": [
+              2515,
+              5089
+            ]
+          },
+          "steady_long_over_4096": 68,
+          "graph": {
+            "buckets": [
+              1,
+              2,
+              4,
+              8,
+              12,
+              16,
+              24,
+              32
+            ],
+            "idle_experts": false,
+            "kept_bytes": 127926272,
+            "mode": "required",
+            "reason": "",
+            "seconds": {
+              "1": 0.086,
+              "12": 0.039,
+              "16": 0.04,
+              "2": 0.04,
+              "24": 0.043,
+              "32": 0.064,
+              "4": 0.044,
+              "8": 0.041
+            }
+          },
+          "role_tracebacks": {
+            "frontend": 0,
+            "sched": 0,
+            "worker": 0
+          }
+        },
+        "counts": {
+          "short_no_visible_choice": 102,
+          "long_no_visible_choice": 53,
+          "short_over_150ms": 19,
+          "short_over_200ms": 19,
+          "short_correct_of": [
+            194,
+            312
+          ],
+          "long_correct_of": [
+            154,
+            195
+          ],
+          "short_visible_correct_of": [
+            176,
+            312
+          ],
+          "long_visible_correct_of": [
+            142,
+            195
+          ]
+        },
+        "output_tok_s": 1050.7666666666667,
+        "completed_req_s": 16.1,
+        "short_tpot_p50_ms": 9.358346462249756,
+        "short_tpot_p95_ms": 73.71776634827256,
+        "short_tpot_p99_ms": 80.42857328429821,
+        "short_max_gap_p50_ms": 82.12943095713854,
+        "short_max_gap_p95_ms": 207.0829989388585,
+        "short_max_gap_p99_ms": 207.8870631661266,
+        "long_ttft_p50_ms": 561.9677305221558,
+        "long_ttft_p95_ms": 1055.3028481081124,
+        "long_ttft_p99_ms": 1369.4755018129945,
+        "short_over_150ms_pct": 6.089743589743589,
+        "short_over_200ms_pct": 6.089743589743589,
+        "short_accuracy_pct": 62.17948717948718,
+        "long_accuracy_pct": 78.97435897435898,
+        "short_visible_accuracy_pct": 56.41025641025641,
+        "long_visible_accuracy_pct": 72.82051282051282
+      }
+    ],
+    "pooled": {
+      "D2": {
+        "output_tok_s": 1050.7666666666667,
+        "completed_req_s": 16.1,
+        "short_tpot_p50_ms": 9.358346462249756,
+        "short_tpot_p95_ms": 73.71776634827256,
+        "short_tpot_p99_ms": 80.42857328429821,
+        "short_max_gap_p50_ms": 82.12943095713854,
+        "short_max_gap_p95_ms": 207.0829989388585,
+        "short_max_gap_p99_ms": 207.8870631661266,
+        "long_ttft_p50_ms": 561.9677305221558,
+        "long_ttft_p95_ms": 1055.3028481081124,
+        "long_ttft_p99_ms": 1369.4755018129945,
+        "short_over_150ms_pct": 6.089743589743589,
+        "short_over_200ms_pct": 6.089743589743589,
+        "short_accuracy_pct": 62.17948717948718,
+        "long_accuracy_pct": 78.97435897435898,
+        "short_visible_accuracy_pct": 56.41025641025641,
+        "long_visible_accuracy_pct": 72.82051282051282,
+        "counts": {
+          "short_no_visible_choice": 102,
+          "long_no_visible_choice": 53,
+          "short_over_150ms": 19,
+          "short_over_200ms": 19,
+          "short_correct_of": [
+            194,
+            312
+          ],
+          "long_correct_of": [
+            154,
+            195
+          ],
+          "short_visible_correct_of": [
+            176,
+            312
+          ],
+          "long_visible_correct_of": [
+            142,
+            195
+          ]
+        }
+      }
+    },
+    "comparisons": {},
+    "interval_scope": "Pointwise descriptive 95% block-bootstrap intervals; no familywise significance claim."
+  }
+}

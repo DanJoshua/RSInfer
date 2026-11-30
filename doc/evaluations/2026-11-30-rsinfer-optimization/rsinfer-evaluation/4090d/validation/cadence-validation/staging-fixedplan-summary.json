@@ -1,0 +1,11 @@
+{
+  "baseline_repeatable": true,
+  "staging_identical": true,
+  "records": 32,
+  "input_sha256": {
+    "baseline-a.json": "1a288b1e32bb3ad29877a52217cca4602eb47272297530b8bdda21df459fff05",
+    "baseline-b.json": "1a288b1e32bb3ad29877a52217cca4602eb47272297530b8bdda21df459fff05",
+    "staged.json": "17b7086cbf895902bdce1cba2ea50f77dea266a7c65857a129fe906f58a6c71c"
+  },
+  "first_differences": []
+}

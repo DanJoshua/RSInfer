@@ -1,0 +1,14 @@
+/root/autodl-tmp/rsinfer-ab/cadence-test-baseline/engine/kernels/ds1017_triton.py
+  /root/autodl-tmp/rsinfer-ab/cadence-test-baseline/engine/kernels/ds1017_triton.py:73:90 - error: No parameter named "num_warps" (reportCallIssue)
+  /root/autodl-tmp/rsinfer-ab/cadence-test-baseline/engine/kernels/ds1017_triton.py:121:14 - error: "static_range" is not iterable
+    "__next__" method not defined on type "NoReturn" (reportGeneralTypeIssues)
+  /root/autodl-tmp/rsinfer-ab/cadence-test-baseline/engine/kernels/ds1017_triton.py:258:13 - error: No parameter named "num_warps" (reportCallIssue)
+  /root/autodl-tmp/rsinfer-ab/cadence-test-baseline/engine/kernels/ds1017_triton.py:423:9 - error: No parameter named "num_warps" (reportCallIssue)
+  /root/autodl-tmp/rsinfer-ab/cadence-test-baseline/engine/kernels/ds1017_triton.py:613:9 - error: No parameter named "num_warps" (reportCallIssue)
+  /root/autodl-tmp/rsinfer-ab/cadence-test-baseline/engine/kernels/ds1017_triton.py:666:9 - error: No parameter named "num_warps" (reportCallIssue)
+/root/autodl-tmp/rsinfer-ab/cadence-test-baseline/engine/kernels/page_assignment.py
+  /root/autodl-tmp/rsinfer-ab/cadence-test-baseline/engine/kernels/page_assignment.py:25:53 - error: Argument of type "int" cannot be assigned to parameter "PAGE" of type "constexpr" in function "_assign"
+    "int" is not assignable to "constexpr" (reportArgumentType)
+  /root/autodl-tmp/rsinfer-ab/cadence-test-baseline/engine/kernels/page_assignment.py:25:70 - error: Argument of type "Literal[512]" cannot be assigned to parameter "BLOCK" of type "constexpr" in function "_assign"
+    "Literal[512]" is not assignable to "constexpr" (reportArgumentType)
+8 errors, 0 warnings, 0 informations

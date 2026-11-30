@@ -1,0 +1,48 @@
+diff --git a/engine/core/sched/loop.py b/engine/core/sched/loop.py
+index 79907c4..531a36a 100644
+--- a/engine/core/sched/loop.py
++++ b/engine/core/sched/loop.py
+@@ -1282,10 +1282,7 @@ class Scheduler:
+             all_have_prefill = min_prefill_toks > 0
+             all_saturated = min_prefill_toks >= max(1, (budget * 3) // 4)
+             all_point = max(12, interval // 4)
+-            if self._decode_streak == 0:
+-                if not all_have_prefill:
+-                    hold_prefill = True
+-            elif self._decode_streak < interval:
++            if self._decode_streak < interval:
+                 if not (
+                     (all_have_prefill and self._decode_streak >= all_point)
+                     or (all_saturated and self._decode_streak >= max(8, all_point // 2))
+diff --git a/tests/units/scheduler/test_scheduling.py b/tests/units/scheduler/test_scheduling.py
+index ed2ac6e..be8c5c7 100644
+--- a/tests/units/scheduler/test_scheduling.py
++++ b/tests/units/scheduler/test_scheduling.py
+@@ -580,3 +580,27 @@ def test_multi_domain_prefill_interval_coordinates_chunked_prefills_while_decodi
+         }
+         assert len(joint_epochs) >= 2  # initial (r1, r2) plus coordinated (r3 remaining chunk, r4)
+         check(b, [r1, r2, r3, r4])
++
++
++@pytest.mark.parametrize("overlap", [False, True])
++@pytest.mark.parametrize("interval", [1, 4])
++def test_single_domain_prefill_interval_preserves_decode_steps_under_backlog(
++    overlap: bool, interval: int,
++) -> None:
++    """Continuous prefill work must not bypass the configured cadence after every chunk."""
++    with bed(ranks=1, token_budget=8, overlap=overlap,
++             delay_s=0.001 if overlap else 0.0,
++             config={"policy.mixed_chunk": True, "sched.prefill_interval": interval}) as b:
++        first = request(1, [1, 2, 3, 4], 96)
++        b.client.send([first])
++        b.run_until(lambda: len(b.client.outputs[1].tokens) >= 3)
++        second = request(2, list(range(100, 164)), 2)
++        b.client.send([second])
++        b.run_until(b.finished(1, 2))
++        admitted = added_at(b)[2]
++        plans = [(epoch, plan) for epoch, plan, _ in b.workers[0].fixture.plans_seen]
++        chunks = [epoch for epoch, plan in plans if epoch >= admitted and plan.phase == "mixed"]
++        assert len(chunks) == 8
++        for start, end in zip(chunks, chunks[1:]):
++            assert sum(start < epoch < end and plan.phase == "decode" for epoch, plan in plans) >= interval
++        check(b, [first, second])

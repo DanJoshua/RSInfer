@@ -1,0 +1,14 @@
+{
+  "base_commit": "c7a1947ec1505d41db4ead4bdea0eaaf5e03757a",
+  "source_hashes": {
+    "after-mixed": "0a16d4332a36422288a75c4237be2c240c359041db6a5e0375df1cfedbc19662",
+    "after-dirb": "9d04fd40995c665207d5dbcd430bf3616a34446114e31c87a8967f1757666354",
+    "after-cadence": "44fa8d791680439696b67308ddc25ee5e5c5a7b6fc0741d58a62ffa564c1a8df"
+  },
+  "patch_hashes": {
+    "mixed/baseline.patch": "26fea30b894f24ac23c64dfcf758c8081e9d37349127cc0353b825a38527f504",
+    "mixed/mixed-chunk.patch": "106b1cb1bc60364f1c4a294eeb5ff886706c423f943529abccaa4b389aedad7d",
+    "mixed/decode-host-staging.patch": "af6f54c2366d8c4481bc2a1fb5f1feabd01c96e20adf902a3f2c426802982259",
+    "validation/cadence-fix.patch": "98bc7a8a2eb4327b4cb263063643a98ff578011ddcd1dff8936d944970881c7c"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "raw_bytes": 14295015,
+  "raw_sha256": "3792c75878cd77cef282f86c59bd454d44abc0e9599580c940097061449d0090",
+  "trace_sha256": "99497b8a3d2c004583ca9f4a0471ab3dbacd76d31245fd38517d81ea177a7ef0",
+  "runs": 6,
+  "requests": 8670,
+  "identical_flags_except_source": [
+    true,
+    true
+  ],
+  "round_order": [
+    [
+      0,
+      "C4"
+    ],
+    [
+      0,
+      "O1"
+    ],
+    [
+      0,
+      "D1"
+    ],
+    [
+      1,
+      "D1"
+    ],
+    [
+      1,
+      "O1"
+    ],
+    [
+      1,
+      "C4"
+    ]
+  ],
+  "source_hashes": {
+    "after-cadence": "44fa8d791680439696b67308ddc25ee5e5c5a7b6fc0741d58a62ffa564c1a8df",
+    "after-dirb": "9d04fd40995c665207d5dbcd430bf3616a34446114e31c87a8967f1757666354",
+    "after-mixed": "0a16d4332a36422288a75c4237be2c240c359041db6a5e0375df1cfedbc19662"
+  }
+}

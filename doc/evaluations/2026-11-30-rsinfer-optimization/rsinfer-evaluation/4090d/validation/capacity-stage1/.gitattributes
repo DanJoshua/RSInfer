@@ -1,0 +1,2 @@
+# Preserve raw test logs byte for byte, including pytest whitespace.
+*.log -whitespace

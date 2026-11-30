@@ -1,0 +1,8 @@
+{'rate': 16.0, 'round': 0, 'arm': 'B1', 'run_dir': '/root/autodl-tmp/rsinfer-ab/validation/capacity-scout-20261130/capacity-16-r0-B1-5pad_hhi/run', 'requests': 730, 'nofile': [65536, 1048576]}
+{'rate': 16.0, 'round': 0, 'arm': 'B1', 'done': True, 'failures': 0, 'health_status': 200}
+{'rate': 16.0, 'round': 0, 'arm': 'C4', 'run_dir': '/root/autodl-tmp/rsinfer-ab/validation/capacity-scout-20261130/capacity-16-r0-C4-wibzigcj/run', 'requests': 730, 'nofile': [65536, 1048576]}
+{'rate': 16.0, 'round': 0, 'arm': 'C4', 'done': True, 'failures': 0, 'health_status': 200}
+{'rate': 24.0, 'round': 0, 'arm': 'B1', 'run_dir': '/root/autodl-tmp/rsinfer-ab/validation/capacity-scout-20261130/capacity-24-r0-B1-y5qnvy_7/run', 'requests': 1075, 'nofile': [65536, 1048576]}
+{'rate': 24.0, 'round': 0, 'arm': 'B1', 'done': True, 'failures': 0, 'health_status': 200}
+{'rate': 24.0, 'round': 0, 'arm': 'C4', 'run_dir': '/root/autodl-tmp/rsinfer-ab/validation/capacity-scout-20261130/capacity-24-r0-C4-1z9u2k39/run', 'requests': 1075, 'nofile': [65536, 1048576]}
+{'rate': 24.0, 'round': 0, 'arm': 'C4', 'done': True, 'failures': 0, 'health_status': 200}

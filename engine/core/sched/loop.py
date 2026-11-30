@@ -1282,10 +1282,7 @@ class Scheduler:
             all_have_prefill = min_prefill_toks > 0
             all_saturated = min_prefill_toks >= max(1, (budget * 3) // 4)
             all_point = max(12, interval // 4)
-            if self._decode_streak == 0:
-                if not all_have_prefill:
-                    hold_prefill = True
-            elif self._decode_streak < interval:
+            if self._decode_streak < interval:
                 if not (
                     (all_have_prefill and self._decode_streak >= all_point)
                     or (all_saturated and self._decode_streak >= max(8, all_point // 2))

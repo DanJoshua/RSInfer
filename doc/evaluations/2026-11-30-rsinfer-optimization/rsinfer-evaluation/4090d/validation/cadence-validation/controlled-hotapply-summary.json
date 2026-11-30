@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "replies_identical": true,
+    "worker_unchanged": true,
+    "graph_unchanged": true
+  },
+  "probe_mode": "sequential requests, fixed batch shape, radix cache disabled",
+  "checker_sha256": "160e9e5196361075df973a5c1b8c6696ceb0750e9cec0a4fce6fedebf8028e96",
+  "raw_sha256": "e66a04982f1330aa686a8401e4f61cdbd6e00b0754933f5d6ae83ec39a9fa1c8",
+  "worker_pids_before": [
+    28013
+  ],
+  "worker_pids_after": [
+    28013
+  ],
+  "statuses": {
+    "apply": "committed",
+    "rollback": "committed"
+  },
+  "request_counts": {
+    "baseline": 8,
+    "candidate": 8,
+    "restored": 8
+  }
+}
