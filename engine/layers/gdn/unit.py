@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 # Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 # Copyright 2023-2026 SGLang Team
 # SPDX-License-Identifier: Apache-2.0
@@ -29,6 +30,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from itertools import accumulate
 from typing import TYPE_CHECKING, Any
 
 import torch
@@ -37,6 +39,7 @@ from core.contracts.plan import GRAPH, GDNBackend, PersistentBatch, PlanKey
 from core.contracts.records import BatchPlan
 from core.contracts.state import StateDecl
 from layers.solutions import Kernels
+from worker.staging import PinnedUpload
 
 KIND = "gdn.slots"
 FLA_CHUNK = 64
@@ -82,6 +85,8 @@ class Metadata:
     intermediate buffers at the row's lane (``lanes``), committed after the acceptance (``commit``)."""
     steps: int = 0
     lanes: torch.Tensor | None = None
+    chunk_indices: torch.Tensor | None = None
+    chunk_offsets: torch.Tensor | None = None
 
 
 @dataclass(frozen=True)
@@ -122,6 +127,9 @@ class GDNAttnBackend:
         self.graph_buffers: dict[str, torch.Tensor] = {}
         self.tracked: set[int] = set()
         """Buckets whose last replay kept states: their mask is cleared before the next one."""
+        self._prefill_indices = PinnedUpload()
+        self._prefill_initial = PinnedUpload()
+        self._prefill_tracking = PinnedUpload()
         self._stage_slots: torch.Tensor | None = None
         self._stage_cursor = 0
 
@@ -195,35 +203,44 @@ class GDNAttnBackend:
                     self.tracked.add(size)
             self.forward_metadata = m
             return
+        if plan.phase != "decode":
+            self.forward_metadata = self._prefill_metadata(batch, plan, device)
+            return
         rows = on_device(torch.tensor(list(plan.rows.values()), dtype=torch.int64), device)
-        extend = on_device(torch.tensor(list(plan.num_tokens.values()), dtype=torch.int32), device)
         prefix = on_device(torch.tensor(list(plan.positions.values()), dtype=torch.int64), device)
-        bs = rows.shape[0]
-        decode = plan.phase == "decode"
-        if decode and plan.draft_tokens:  # a verify step: SGLang's TARGET_VERIFY metadata
+        bs = len(plan.rows)
+        lanes = self._decode_track(batch, plan, bs)
+        track = None if lanes is None else Track(on_device(torch.tensor(lanes[0]), device),
+                                                 on_device(torch.tensor(lanes[1], dtype=mapping.dtype), device))
+        if plan.draft_tokens:  # a verify step: SGLang's TARGET_VERIFY metadata
             steps = plan.draft_tokens
-            lanes = self._decode_track(batch, plan, bs)
-            track = None if lanes is None else Track(on_device(torch.tensor(lanes[0]), device),
-                                                     on_device(torch.tensor(lanes[1], dtype=mapping.dtype), device))
             self.forward_metadata = Metadata(
                 True, torch.arange(bs + 1, dtype=torch.int32, device=device) * steps, mapping[rows + 1], prefix > 0,
                 [steps] * bs, track=track, verify=True, steps=steps, lanes=torch.arange(bs, device=device))
             return
-        if decode:
-            query_start_loc = torch.arange(0, bs + 1, dtype=torch.int32, device=device)
-        else:
-            query_start_loc = torch.cat([torch.zeros(1, dtype=torch.int32, device=device),
-                                         torch.cumsum(extend, dim=0, dtype=torch.int32)])
-        # get_mamba_indices: req_index_to_mamba_index_mapping[req_pool_indices]
-        cache_indices = mapping[rows + 1]
-        if decode:
-            lanes = self._decode_track(batch, plan, bs)
-            track = None if lanes is None else Track(on_device(torch.tensor(lanes[0]), device),
-                                                     on_device(torch.tensor(lanes[1], dtype=mapping.dtype), device))
-        else:
-            track = self._prefill_track(batch, plan, mapping, device)
-        self.forward_metadata = Metadata(decode, query_start_loc, cache_indices, prefix > 0,
-                                         [int(n) for n in plan.num_tokens.values()], track=track)
+        self.forward_metadata = Metadata(True, torch.arange(bs + 1, dtype=torch.int32, device=device),
+                                         mapping[rows + 1], prefix > 0, [int(n) for n in plan.num_tokens.values()], track=track)
+
+    def _prefill_metadata(self, batch: PersistentBatch, plan: BatchPlan, device: torch.device) -> Metadata:
+        rows = [int(r) for r in plan.rows.values()]
+        lengths = [int(n) for n in plan.num_tokens.values()]
+        positions = [int(p) for p in plan.positions.values()]
+        starts = list(accumulate(lengths, initial=0))
+        counts = [(n + FLA_CHUNK - 1) // FLA_CHUNK for n in lengths]
+        offsets = list(accumulate(counts, initial=0))
+        ids = batch.ids(KIND)
+        slots = [held[-1] + 1 if (held := ids.get(row)) else 0 for row in rows]
+        # The FLA input and output kernels use identical (sequence, local chunk) pairs.
+        # Below 64 tokens the output block covers the entire packed input, hence each
+        # sequence still occupies exactly one block.
+        indices = [value for lane, count in enumerate(counts) for chunk in range(count) for value in (lane, chunk)]
+        packet = torch.tensor(starts + slots + offsets + indices, dtype=torch.int32)
+        query, cache, chunk_offsets, pairs = self._prefill_indices.upload(packet, device).split(
+            [len(starts), len(slots), len(offsets), len(indices)])
+        initial = self._prefill_initial.upload(torch.tensor([p > 0 for p in positions], dtype=torch.bool), device)
+        track = self._prefill_track(batch, rows, positions, lengths, starts, offsets, slots, device)
+        return Metadata(False, query, cache, initial, lengths, track=track, chunk_indices=pairs.view(-1, 2),
+                        chunk_offsets=chunk_offsets)
 
     def _verify_bucket(self, batch: PersistentBatch, plan: BatchPlan, size: int, mapping: torch.Tensor) -> Metadata:
         """A verify bucket's fixed buffers (``MambaAttnBackendBase._replay_metadata`` in ``TARGET_VERIFY``):
@@ -269,48 +286,40 @@ class GDNAttnBackend:
             mask[i], slots[i] = True, d + 1
         return mask, slots
 
-    def _prefill_track(self, batch: PersistentBatch, plan: BatchPlan, mapping: torch.Tensor,
-                       device: torch.device) -> Track | None:
+    def _prefill_track(self, batch: PersistentBatch, plan_rows: list[int], positions: list[int], lengths: list[int],
+                       starts: list[int], chunks: list[int], slots: list[int], device: torch.device) -> Track | None:
         """``_init_track_ssm_indices`` and ``_init_track_conv_indices``: where each tracked row's
         state comes from."""
         rows, dst, upto = batch.track(KIND)
         if not rows:
             return None
-        lane = {int(r): i for i, r in enumerate(plan.rows.values())}
-        positions = [int(p) for p in plan.positions.values()]
-        lengths = [int(n) for n in plan.num_tokens.values()]
-        starts = [0]
-        chunks = [0]
-        for n in lengths:
-            starts.append(starts[-1] + n)
-            chunks.append(chunks[-1] + (n - 1) // FLA_CHUNK + 1)
+        lane = {r: i for i, r in enumerate(plan_rows)}
         width = self.states.bind(self.states.pools()[2]).buffers()["conv"].shape[-1]
         final_src: list[int] = []
         final_dst: list[int] = []
         h_src: list[int] = []
         h_dst: list[int] = []
-        window: list[list[int]] = []
+        window: list[int] = []
         for r, d, at in zip(rows, dst, upto, strict=True):
             i = lane[r]
             rel = at - positions[i]
             if rel == lengths[i]:
-                final_src.append(int(r) + 1)
+                final_src.append(slots[i])
                 final_dst.append(d + 1)
             elif 0 < rel < lengths[i] and rel % FLA_CHUNK == 0 and rel >= width:
                 h_src.append(chunks[i] + rel // FLA_CHUNK)
                 h_dst.append(d + 1)
-                window.append(list(range(starts[i] + rel - width, starts[i] + rel)))
+                window.extend(range(starts[i] + rel - width, starts[i] + rel))
             else:
                 raise ValueError(f"row {r} keeps its state at {at}, {rel} into an input of {lengths[i]} tokens: "
                                  f"not its end nor a multiple of {FLA_CHUNK} inside it")
 
-        def dev(values: list[int]) -> torch.Tensor:
-            return on_device(torch.tensor(values, dtype=torch.int64), device)
-
-        src = mapping[dev(final_src)].to(torch.int64) if final_src else None
-        return Track(None, None, src, dev(final_dst) if final_dst else None, dev(h_src) if h_src else None,
-                     dev(h_dst) if h_dst else None, dev([x for w in window for x in w]).view(len(window), width)
-                     if window else None)
+        packet = torch.tensor(final_src + final_dst + h_src + h_dst + window, dtype=torch.int64)
+        src, dst_slots, h_rows, h_slots, conv = self._prefill_tracking.upload(packet, device).split(
+            [len(final_src), len(final_dst), len(h_src), len(h_dst), len(window)])
+        return Track(final_src=src if final_src else None, final_dst=dst_slots if final_dst else None,
+                     h_src=h_rows if h_src else None, h_dst=h_slots if h_dst else None,
+                     conv_window=conv.view(len(h_src), width) if h_src else None)
 
     def release_graphs(self) -> None:
         self.graph_metadata.clear()
@@ -376,9 +385,11 @@ class GDNAttnBackend:
         key = key.view(1, actual_seq_len, num_k_heads, head_k_dim)
         value = value.view(1, actual_seq_len, num_v_heads, head_v_dim)
         g, beta = self.kernels("prefill", "gdn.gating@1")(A_log, a, b, dt_bias)  # _prefill_gates
-        core_attn_out, _, h = self.kernels("prefill", "gdn.chunk_delta_rule@1")(query, key, value, g, beta,
-                                                                              ssm_states, cache_indices,
-                                                                              m.query_start_loc)
+        rule = self.kernels("prefill", "gdn.chunk_delta_rule@1")
+        # The @1 definition also accepts installed solutions with the original signature.
+        tables = ({"chunk_indices": m.chunk_indices, "chunk_offsets": m.chunk_offsets,
+                   "o_chunk_indices": m.chunk_indices} if getattr(rule, "supports_chunk_tables", False) else {})
+        core_attn_out, _, h = rule(query, key, value, g, beta, ssm_states, cache_indices, m.query_start_loc, **tables)
         if t is not None:  # _track_mamba_state_extend
             if t.h_src is not None and t.h_dst is not None:
                 ssm_states[t.h_dst] = h.squeeze(0)[t.h_src].to(ssm_states.dtype)

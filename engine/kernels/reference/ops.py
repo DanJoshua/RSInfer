@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 # Copyright 2023-2026 SGLang Team
 # Copyright contributors to the vLLM project (causal_conv1d_ref, causal_conv1d_update_ref)
 # SPDX-License-Identifier: Apache-2.0
@@ -221,11 +222,11 @@ def kv_store(k_cache: torch.Tensor, v_cache: torch.Tensor, loc: torch.Tensor, ca
 
 def create_flashinfer_kv_indices(req_to_token: torch.Tensor, req_pool_indices: torch.Tensor,
                                  page_kernel_lens: torch.Tensor, kv_indptr: torch.Tensor, kv_indices: torch.Tensor,
-                                 out_cache_loc: torch.Tensor | None = None) -> None:
+                                 out_cache_loc: torch.Tensor | None = None, qo_indptr: torch.Tensor | None = None) -> None:
     """``attn.kv_indices@1``: what ``create_flashinfer_kv_indices_triton`` writes
     (kernels/ops/attention/kv_indices.py): row ``r``'s first ``page_kernel_lens[r]`` slots of
     ``req_to_token[req_pool_indices[r]]`` at ``kv_indices[kv_indptr[r]:]``; with ``out_cache_loc``,
-    also row ``r``'s last slot at ``out_cache_loc[r]`` (where a decode step stores). Reads nothing
+    also the slots of its query suffix (a single last slot when ``qo_indptr`` is omitted). Reads nothing
     on the host: ``kv_indices`` past ``kv_indptr[rows]`` keeps what it held."""
     rows = req_pool_indices.numel()
     if not rows:
@@ -236,8 +237,18 @@ def create_flashinfer_kv_indices(req_to_token: torch.Tensor, req_pool_indices: t
     row = torch.searchsorted(starts[1:], j, right=True).clamp_(max=rows - 1)
     slots = req_to_token[req_pool_indices[row], (j - starts[row]).clamp_(0, width - 1)]
     kv_indices.copy_(torch.where(j < starts[rows], slots.to(kv_indices.dtype), kv_indices))
-    if out_cache_loc is not None:
+    if out_cache_loc is not None and qo_indptr is None:
         out_cache_loc.copy_(req_to_token[req_pool_indices, page_kernel_lens.long() - 1])
+    elif out_cache_loc is not None and qo_indptr is not None:
+        q = torch.arange(out_cache_loc.numel(), device=out_cache_loc.device)
+        ends = qo_indptr[1:rows + 1].long()
+        lane = torch.searchsorted(ends, q, right=True).clamp_(max=rows - 1)
+        pos = page_kernel_lens[lane] - ends[lane] + q
+        slots = req_to_token[req_pool_indices[lane], pos.clamp_(0, width - 1)]
+        out_cache_loc.copy_(torch.where(q < ends[-1], slots, out_cache_loc))
+
+
+setattr(create_flashinfer_kv_indices, "supports_qo_indptr", True)
 
 
 def attention_extend(query: torch.Tensor, output: torch.Tensor, k_cache: torch.Tensor, v_cache: torch.Tensor,
@@ -564,7 +575,9 @@ def torch_recurrent_gated_delta_rule(query: torch.Tensor, key: torch.Tensor, val
 
 def chunk_gated_delta_rule(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, g: torch.Tensor, beta: torch.Tensor,
                            initial_state: torch.Tensor, initial_state_indices: torch.Tensor, cu_seqlens: torch.Tensor,
-                           use_qk_l2norm_in_kernel: bool = True) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+                           use_qk_l2norm_in_kernel: bool = True, *, chunk_indices: torch.Tensor | None = None,
+                           chunk_offsets: torch.Tensor | None = None, o_chunk_indices: torch.Tensor | None = None
+                           ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """``gdn.chunk_delta_rule@1``, the prefill rule ``TritonGDNKernel.extend`` calls:
     ``chunk_gated_delta_rule_update`` of the CPU test, on the pool ``initial_state``
     ``[slots, HV, V, K]`` at ``initial_state_indices``, updated in place. ``q``, ``k``

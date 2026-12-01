@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 # Modified 2026-11-30 by DanJoshua: RSInfer scheduling and decode host overhead optimizations.
 # Copyright 2023-2026 SGLang Team
 # SPDX-License-Identifier: Apache-2.0
@@ -23,6 +24,7 @@ from __future__ import annotations
 
 from array import array
 from dataclasses import dataclass
+from itertools import accumulate
 from types import MappingProxyType
 from typing import Any
 
@@ -31,6 +33,7 @@ import torch
 from core.contracts.plan import GRAPH, PersistentBatch, PlanKey
 from core.contracts.records import BatchPlan
 from layers.solutions import Kernels
+from worker.staging import PinnedUpload
 
 DEFINITIONS = MappingProxyType({"prefill": "attn.paged_extend@1", "decode": "attn.paged_decode@1"})
 KV_INDICES = "attn.kv_indices@1"
@@ -93,6 +96,8 @@ class PagedAttnBackend:
         self._stage_i64: torch.Tensor | None = None
         self._stage_indptr: torch.Tensor | None = None
         self._stage_cursor = 0
+        self._rows_and_lengths = PinnedUpload()
+        self._indptrs = PinnedUpload()
 
     def release_graphs(self) -> None:
         self.graph_metadata.clear()
@@ -166,19 +171,29 @@ class PagedAttnBackend:
             extend = [int(n) for n in plan.num_tokens.values()]
             lengths = [p + n for p, n in zip(prefix, extend, strict=True)]
             table = "decode" if decode else "prefill"
-            req_pool_indices = on_device(torch.tensor(rows, dtype=torch.int64), device)
-            kv_indptr_cpu = indptr_of(lengths)
-            kv_indptr = on_device(kv_indptr_cpu, device)
-            kv_indices = torch.empty(int(kv_indptr_cpu[-1]), dtype=torch.int32, device=device)
+            row_data = torch.tensor([rows, lengths], dtype=torch.int64)
+            req_pool_indices, seq_lens = self._rows_and_lengths.upload(row_data, device).unbind()
+            # FlashInfer plans from these per-step host values. Upload a separate packed copy
+            # for the layout kernel, so later planning cannot race reuse of the upload slot.
+            ptrs = torch.tensor([list(accumulate(lengths, initial=0)), list(accumulate(extend, initial=0))],
+                                dtype=torch.int32)
+            kv_indptr_cpu, qo_indptr_cpu = ptrs.unbind()
+            kv_indptr, qo_indptr = self._indptrs.upload(ptrs, device).unbind()
+            kv_indices = torch.empty(sum(lengths), dtype=torch.int32, device=device)
+            layout = self.kernels(table, KV_INDICES)
             one_each = all(n == 1 for n in extend)
-            out_cache_loc = torch.empty(len(rows), dtype=torch.int64, device=device) if one_each else None
-            self.kernels(table, KV_INDICES)(req_to_token, req_pool_indices,
-                                            on_device(torch.tensor(lengths, dtype=torch.int64), device), kv_indptr,
-                                            kv_indices, out_cache_loc)
-            if out_cache_loc is None:
+            if one_each:
+                out_cache_loc = torch.empty(len(rows), dtype=torch.int64, device=device)
+                layout(req_to_token, req_pool_indices, seq_lens, kv_indptr, kv_indices, out_cache_loc)
+            elif getattr(layout, "supports_qo_indptr", False):
+                out_cache_loc = torch.empty(sum(extend), dtype=torch.int64, device=device)
+                layout(req_to_token, req_pool_indices, seq_lens, kv_indptr, kv_indices, out_cache_loc, qo_indptr)
+            else:
+                # Custom solutions of the original six-argument definition.
+                layout(req_to_token, req_pool_indices, seq_lens, kv_indptr, kv_indices, None)
                 out_cache_loc = torch.cat([req_to_token[r, p:p + n]
                                            for r, p, n in zip(rows, prefix, extend, strict=True)]).to(torch.int64)
-            m = Metadata(table, 0, indptr_of(extend), kv_indptr_cpu, kv_indptr, kv_indices, out_cache_loc)
+            m = Metadata(table, 0, qo_indptr_cpu, kv_indptr_cpu, kv_indptr, kv_indices, out_cache_loc)
         m.planned = False
         self.forward_metadata = m
         made = self.operator(m)

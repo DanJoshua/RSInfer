@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 # type: ignore
 # Copyright 2023-2026 SGLang Team
 # SPDX-License-Identifier: Apache-2.0
@@ -19,6 +20,7 @@ def create_flashinfer_kv_indices_triton(
     kv_indices_ptr,
     req_to_token_ptr_stride,
     out_cache_loc_ptr=None,
+    qo_indptr=None,
 ):
     BLOCK_SIZE: tl.constexpr = 512
     pid = tl.program_id(axis=0)
@@ -33,6 +35,10 @@ def create_flashinfer_kv_indices_triton(
         kv_start = tl.load(kv_start_idx + pid).to(tl.int32)
         kv_end = kv_start
     kv_end += tl.load(page_kernel_lens_ptr + pid).to(tl.int32)
+    if qo_indptr is not None:
+        qo_start = tl.load(qo_indptr + pid)
+        qo_len = tl.load(qo_indptr + pid + 1) - qo_start
+        prefix = kv_end - kv_start - qo_len
 
     num_loop = tl.cdiv(kv_end - kv_start, BLOCK_SIZE)
     for i in range(0, num_loop):
@@ -41,6 +47,8 @@ def create_flashinfer_kv_indices_triton(
         mask = offset < kv_end - kv_start
         data = tl.load(req_to_token_ptr + req_pool_index * req_to_token_ptr_stride + kv_start + offset, mask=mask)
         tl.store(kv_indices_ptr + kv_indices_offset + offset, data, mask=mask)
-    if out_cache_loc_ptr is not None:
+        if out_cache_loc_ptr is not None and qo_indptr is not None:
+            tl.store(out_cache_loc_ptr + qo_start + (offset - prefix), data, mask=mask & (offset >= prefix))
+    if out_cache_loc_ptr is not None and qo_indptr is None:
         last = tl.load(req_to_token_ptr + req_pool_index * req_to_token_ptr_stride + kv_end - 1)
         tl.store(out_cache_loc_ptr + pid, last)

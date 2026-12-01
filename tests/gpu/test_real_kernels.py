@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 """The real kernels on one CUDA GPU of 24 GB or more: SGLang's Triton GDN kernels
 (``kernels.triton``) and FlashInfer's paged attention (``kernels.flashinfer``), at Qwen3.8-27B's
 shapes.
@@ -421,6 +422,14 @@ def test_triton_kv_indices_stays_within_its_definition(triton: Any) -> None:
     triton.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, got_idx2)
     ref.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, want_idx2)
     assert torch.equal(got_idx2, want_idx2)
+    # The suffix may cross a TILE boundary or start inside one. Preserve the padded tail.
+    counts = [1, 3, 45, 1, 600]
+    qo = indptr_of(counts).to(DEVICE)
+    got_suffix = torch.full((sum(counts) + 9,), -11, dtype=torch.int64, device=DEVICE)
+    want_suffix = got_suffix.clone()
+    triton.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, got_idx2, got_suffix, qo)
+    ref.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, want_idx2, want_suffix, qo)
+    assert torch.equal(got_idx2, want_idx2) and torch.equal(got_suffix, want_suffix)
 
 
 # ------------------------------------------------------------------ the worker stack, 4 layers in bf16

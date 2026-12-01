@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 # Copyright 2023-2026 SGLang Team
 # SPDX-License-Identifier: Apache-2.0
 """The GDN definitions, and the fused glue of an attention layer, on SGLang's Triton kernels
@@ -72,12 +73,19 @@ def fused_gdn_gating(A_log: torch.Tensor, a: torch.Tensor, b: torch.Tensor,
 
 def chunk_gated_delta_rule(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, g: torch.Tensor, beta: torch.Tensor,
                            initial_state: torch.Tensor, initial_state_indices: torch.Tensor,
-                           cu_seqlens: torch.Tensor) -> tuple[torch.Tensor, None, Any]:
+                           cu_seqlens: torch.Tensor, chunk_indices: torch.Tensor | None = None,
+                           chunk_offsets: torch.Tensor | None = None, o_chunk_indices: torch.Tensor | None = None
+                           ) -> tuple[torch.Tensor, None, Any]:
     """``gdn.chunk_delta_rule@1``: ``TritonGDNKernel.extend``. Not for fp32 activations (the
     kernel refuses them)."""
     return _chunk_gated_delta_rule(q=q, k=k, v=v, g=g, beta=beta, initial_state=initial_state,
                                    cu_seqlens=cu_seqlens, head_first=False, use_qk_l2norm_in_kernel=True,
-                                   initial_state_indices=initial_state_indices, inplace_update=True)
+                                   initial_state_indices=initial_state_indices, inplace_update=True,
+                                   chunk_indices=chunk_indices, chunk_offsets=chunk_offsets,
+                                   o_chunk_indices=o_chunk_indices)
+
+
+setattr(chunk_gated_delta_rule, "supports_chunk_tables", True)
 
 
 def fused_recurrent_gated_delta_rule_packed_decode(mixed_qkv: torch.Tensor, a: torch.Tensor, b: torch.Tensor,
@@ -121,14 +129,17 @@ def fused_sigmoid_mul(attn_output: torch.Tensor, gate: torch.Tensor) -> torch.Te
 
 def create_flashinfer_kv_indices(req_to_token: torch.Tensor, req_pool_indices: torch.Tensor,
                                  page_kernel_lens: torch.Tensor, kv_indptr: torch.Tensor, kv_indices: torch.Tensor,
-                                 out_cache_loc: torch.Tensor | None = None) -> None:
+                                 out_cache_loc: torch.Tensor | None = None, qo_indptr: torch.Tensor | None = None) -> None:
     """``attn.kv_indices@1``: ``create_flashinfer_kv_indices_triton[(rows,)]``, as
     ``FlashInferIndicesUpdaterDecode.call_begin_forward`` launches it, one program per row; with
-    ``out_cache_loc``, the same programs write each row's last slot."""
+    ``out_cache_loc``, the same programs write each row's query suffix (one last slot by default)."""
     rows = req_pool_indices.numel()
     if rows:
         _create_flashinfer_kv_indices[(rows,)](req_to_token, req_pool_indices, page_kernel_lens, kv_indptr, None,
-                                               kv_indices, req_to_token.stride(0), out_cache_loc)
+                                               kv_indices, req_to_token.stride(0), out_cache_loc, qo_indptr)
+
+
+setattr(create_flashinfer_kv_indices, "supports_qo_indptr", True)
 
 
 def track_states(conv: torch.Tensor, temporal: torch.Tensor, cache_indices: torch.Tensor, mask: torch.Tensor,

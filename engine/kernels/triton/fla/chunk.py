@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 # type: ignore
 # Adapted from https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/gated_delta_rule/chunk.py
 # -*- coding: utf-8 -*-
@@ -98,6 +99,7 @@ class ChunkGatedDeltaRuleFunction(torch.autograd.Function):
         inplace_update: bool = True,
         chunk_indices: Optional[torch.LongTensor] = None,
         chunk_offsets: Optional[torch.LongTensor] = None,
+        o_chunk_indices: Optional[torch.LongTensor] = None,
     ):
         q_orig = q
         k_orig = k
@@ -108,7 +110,8 @@ class ChunkGatedDeltaRuleFunction(torch.autograd.Function):
 
         # Caller-built tables (CUDA-graph capture) also serve chunk_fwd_o; without
         # them chunk_fwd_o derives its own for its token-count dependent chunk size.
-        o_chunk_indices = chunk_indices
+        if o_chunk_indices is None:
+            o_chunk_indices = chunk_indices
         if chunk_indices is None and cu_seqlens is not None:
             chunk_indices = prepare_chunk_indices(cu_seqlens, CHUNK_SIZE)
         g, o, A, w, h, v_new = chunk_gated_delta_rule_fwd(
@@ -145,6 +148,7 @@ def chunk_gated_delta_rule(
     inplace_update: bool = True,
     chunk_indices: Optional[torch.LongTensor] = None,
     chunk_offsets: Optional[torch.LongTensor] = None,
+    o_chunk_indices: Optional[torch.LongTensor] = None,
 ):
     r"""
     Args:
@@ -261,5 +265,6 @@ def chunk_gated_delta_rule(
         inplace_update,
         chunk_indices,
         chunk_offsets,
+        o_chunk_indices,
     )
     return o, None, h

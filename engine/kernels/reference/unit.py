@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 """``kernels.reference``: every definition Qwen3.8 needs, with its PyTorch reference solution
 (stage2-contract.md §6), ported from SGLang (``ops``). Other kernel units add faster solutions of
 the same definitions; a definition's signature is the one of the SGLang kernel it names."""
@@ -33,7 +34,8 @@ DEFINITIONS: tuple[tuple[str, str, KernelFn, Tolerance, bool], ...] = (
     ("embed.lookup@1", "embedding rows by token id", ops.embedding, Tolerance(), True),
     ("kv.store@1", "set_kv_buffer: keys and values at their token slots", ops.kv_store, Tolerance(), True),
     ("attn.kv_indices@1", "each row's token slots as one list (create_flashinfer_kv_indices_triton), and "
-     "optionally each row's last slot", ops.create_flashinfer_kv_indices, Tolerance(), True),
+     "optionally the query suffix slots (last slot by default, supports_qo_indptr for extend)",
+     ops.create_flashinfer_kv_indices, Tolerance(), True),
     ("attn.extend@1", "causal attention of each sequence's new tokens over req_to_token", ops.attention_extend,
      LOOSE, True),
     ("attn.decode@1", "attention of one token per sequence over req_to_token", ops.attention_decode, LOOSE, True),

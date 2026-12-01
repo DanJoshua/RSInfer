@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 # Copyright 2023-2026 SGLang Team
 # SPDX-License-Identifier: Apache-2.0
 """``executors.pytorch``: the worker's one executor (``executor@1``), on every torch platform.
@@ -29,6 +30,7 @@ from __future__ import annotations
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from itertools import accumulate
 from typing import Any
 
 import torch
@@ -38,6 +40,7 @@ from core.contracts.plan import Plan, PlanKey, PlanService
 from core.contracts.records import BatchPlan, Capacity, Resync, RowDelta, Sampled, StateOps, StepStats
 from executors.pytorch.spec import Speculative, spec_draft_tokens
 from platforms.base import StaleGraph
+from worker.staging import PinnedUpload
 
 
 def on_device(values: torch.Tensor, device: torch.device) -> torch.Tensor:
@@ -172,7 +175,8 @@ class PyTorchExecutor:
         """``0 .. n - 1`` on the device, as long as the largest decode step so far."""
         self._dec_h2d_pin: torch.Tensor | None = None
         self._dec_h2d_dev: torch.Tensor | None = None
-        self._pref_tok_pin: torch.Tensor | None = None
+        self._pref_tokens = PinnedUpload()
+        self._pref_rows = PinnedUpload()
         self._d2h_ring: torch.Tensor | None = None
         self._event_ring: list[torch.cuda.Event] = []
         self._event_cursor = 0
@@ -274,7 +278,7 @@ class PyTorchExecutor:
         self._copies(state, "before")
 
         rows_dev_cached: torch.Tensor | None = None
-        end_dev: torch.Tensor | None = None
+        prefill_last: torch.Tensor | None = None
         if plan.phase == "decode" and not len(plan.tokens) and all(n == 1 for n in num_tokens) and all(from_prev):
             if device.type == "cuda":
                 n_rows = len(rows)
@@ -296,15 +300,8 @@ class PyTorchExecutor:
             n_tok = len(plan.tokens)
             if n_tok == 0:
                 given = torch.empty(0, dtype=torch.int64, device=device)
-            elif device.type == "cuda" and n_tok <= 65536:
-                if self._pref_tok_pin is None or self._pref_tok_pin.shape[1] < n_tok:
-                    self._pref_tok_pin = torch.empty((4, max(n_tok, 65536)), dtype=torch.int64, pin_memory=True)
-                pin_tok = self._pref_tok_pin[epoch & 3][:n_tok]
-                mv = memoryview(plan.tokens.data)
-                pin_tok.copy_(torch.frombuffer(mv if not mv.readonly else bytearray(mv), dtype=torch.int64))
-                given = pin_tok.to(device, non_blocking=True)
             else:
-                given = on_device(torch.frombuffer(bytearray(plan.tokens.data), dtype=torch.int64), device)
+                given = self._pref_tokens.upload(torch.frombuffer(bytearray(plan.tokens.data), dtype=torch.int64), device)
             if not any(from_prev):
                 input_ids = given
             else:
@@ -317,16 +314,23 @@ class PyTorchExecutor:
                         parts.append(given[offset:offset + n])
                         offset += n
                 input_ids = torch.cat(parts)
-            if device.type == "cuda" and len(rows) == 1:
-                pos = torch.arange(positions[0], positions[0] + num_tokens[0], dtype=torch.int64, device=device)
-            elif device.type == "cuda":
-                nt_p0 = on_device(torch.tensor([num_tokens, positions], dtype=torch.int64), device)
-                nt_dev, p0_dev = nt_p0[0], nt_p0[1]
-                total_tok = sum(num_tokens)
-                end_dev = torch.cumsum(nt_dev, 0)
-                base_dev = end_dev - nt_dev
-                seq_dev = torch.repeat_interleave(torch.arange(len(rows), device=device), nt_dev, output_size=total_tok)
-                pos = p0_dev[seq_dev] + torch.arange(total_tok, dtype=torch.int64, device=device) - base_dev[seq_dev]
+            if device.type == "cuda":
+                # Upload row metadata together, including just the rows that will emit a sample.
+                nrows = len(rows)
+                selected = range(nrows) if sample_at is None else sample_at
+                ends = list(accumulate(num_tokens))
+                host = torch.tensor([*num_tokens, *positions, *(ends[i] - 1 for i in selected),
+                                     *(rows[i] + 1 for i in selected)], dtype=torch.int64)
+                packed = self._pref_rows.upload(host, device)
+                prefill_last = packed[2 * nrows:2 * nrows + len(selected)]
+                rows_dev_cached = packed[2 * nrows + len(selected):]
+                if nrows == 1:
+                    pos = torch.arange(positions[0], positions[0] + num_tokens[0], dtype=torch.int64, device=device)
+                else:
+                    counts_dev = packed[:nrows]
+                    starts = torch.cumsum(counts_dev, 0) - counts_dev
+                    seq = torch.repeat_interleave(torch.arange(nrows, device=device), counts_dev, output_size=ends[-1])
+                    pos = packed[nrows:2 * nrows][seq] + torch.arange(ends[-1], device=device) - starts[seq]
             else:
                 pos = on_device(torch.cat([torch.arange(p, p + n) for p, n in zip(positions, num_tokens, strict=True)]),
                                 device)
@@ -335,10 +339,8 @@ class PyTorchExecutor:
                 self.row_index = torch.arange(max(len(rows), int(getattr(self.batch, "max_rows", len(rows)))),
                                               device=device)
             last_index = self.row_index[:len(rows)]
-        elif device.type == "cuda" and len(rows) == 1 and sample_at is None:
-            last_index = torch.full((1,), num_tokens[0] - 1, dtype=torch.int64, device=device)
-        elif end_dev is not None and sample_at is None:
-            last_index = end_dev - 1
+        elif prefill_last is not None:
+            last_index = prefill_last
         else:
             last = torch.cumsum(torch.tensor(num_tokens), dim=0) - 1
             if sample_at is not None:
@@ -365,7 +367,7 @@ class PyTorchExecutor:
             sample_pos = pos if plan.phase == "decode" else pos[last_index]
             if sample_rows:
                 next_token_ids = self.sampler.sample(logits, self.batch.sampling(sample_rows), sample_pos)
-                if sample_at is None and rows_dev_cached is not None and hasattr(self.batch, "record_dev"):
+                if rows_dev_cached is not None and hasattr(self.batch, "record_dev"):
                     self.batch.record_dev(sample_rows, rows_dev_cached, next_token_ids)
                 else:
                     self.batch.record(sample_rows, next_token_ids)

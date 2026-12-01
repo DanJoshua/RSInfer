@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 """The paged attention backend of ``layers.attn`` (``PagedAttnBackend``, SGLang's
 ``FlashInferAttnBackend``) on the CPU. No library provides paged kernels there, so the backend
 never chooses that family by itself: the test puts it on the reference operators, and the worker
@@ -97,6 +98,10 @@ def test_the_kv_indices_reference_lays_out_the_same_lists_and_each_rows_last_slo
     reference.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, buffer, last)
     assert buffer.tolist() == [130, 131, 110, 111, 112, 113, 114, 120, -1, -1, -1, -1]
     assert last.tolist() == [131, 114, 120]
+    # Suffix lengths 2, 3, 1; the second query begins at position 2.
+    suffix = torch.full((8,), -1, dtype=torch.int64)
+    reference.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, buffer, suffix, indptr_of([2, 3, 1]))
+    assert suffix.tolist() == [130, 131, 112, 113, 114, 120, -1, -1]
     for r in range(3):
         alone, one = torch.full((5,), -1, dtype=torch.int32), torch.zeros(1, dtype=torch.int64)
         reference.create_flashinfer_kv_indices(req_to_token, rows[r:r + 1], lens[r:r + 1], indptr_of([int(lens[r])]),

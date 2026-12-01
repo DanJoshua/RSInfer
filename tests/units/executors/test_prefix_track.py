@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: prefill and mixed-step metadata staging.
 """The prefix cache's part in the worker (doc/specs/prefix-cache.md), on torch_eager (CPU, fp32):
 the GDN layer keeps a row's state where the step's ``StateTrack`` says, inside a prefill chunk (the
 chunk kernel's state before a chunk of 64, the conv window from the input), at the end of a chunk,
@@ -94,3 +95,31 @@ def test_a_position_neither_at_the_end_nor_on_a_chunk_is_refused(worker: Worker)
     d.add(0, PROMPT)
     with pytest.raises(ValueError, match="not its end nor a multiple of 64"):
         d.step({0: 100}, track=track([0], [6], [50]))
+
+
+@pytest.mark.parametrize("tables", [False, True], ids=["original-signature", "packed-chunk-tables"])
+def test_chunk_rule_receives_the_tables_only_if_it_accepts_them(worker: Worker, tables: bool) -> None:
+    backend = worker.service("layers.gdn@1")
+    key = ("prefill", "gdn.chunk_delta_rule@1")
+    reference = backend.kernels.fns[key]
+    calls = []
+
+    def original(*args: torch.Tensor):
+        assert len(args) == 8
+        calls.append(args[-1].tolist())
+        return reference(*args)
+
+    def packed(*args: torch.Tensor, chunk_indices: torch.Tensor, chunk_offsets: torch.Tensor,
+               o_chunk_indices: torch.Tensor):
+        assert chunk_indices.tolist() == [[0, 0], [0, 1], [1, 0]]
+        assert chunk_offsets.tolist() == [0, 2, 3]
+        assert o_chunk_indices is chunk_indices
+        return original(*args)
+
+    setattr(packed, "supports_chunk_tables", True)
+    backend.kernels.fns[key] = packed if tables else original
+    driver = Driver(worker)
+    driver.add(0, PROMPT)
+    driver.add(1, PROMPT[:5])
+    driver.step({0: 100, 1: 5})
+    assert calls and all(starts == [0, 100, 105] for starts in calls)
