@@ -1,6 +1,6 @@
 # RSInfer 优化成果加强验证实验方案
 
-本文档定义面向导师交付的 **RSInfer（Qwen3.5-2B BF16）优化成果完整验证方案**，覆盖方向 A（`policy.mixed_chunk` 混批调度）与方向 B（CUDA Graph Decode Host Pinned Staging 优化 + `sched.overlap` 协同）。目标是以可复现、反序对照、带统计置信区间与任务正确率的证据，验证优化在持续稳态流量、高并发、核心机制兼容（热更新/前缀缓存/图重录）以及多调度域语义下的有效性与边界。
+本文档定义 **RSInfer（Qwen3.5-2B BF16）优化成果完整验证方案**，覆盖方向 A（`policy.mixed_chunk` 混批调度）与方向 B（CUDA Graph Decode Host Pinned Staging 优化 + `sched.overlap` 协同）。目标是以可复现、反序对照、带统计置信区间与任务正确率的证据，验证优化在持续稳态流量、高并发、核心机制兼容（热更新/前缀缓存/图重录）以及多调度域语义下的有效性与边界。
 
 ---
 
@@ -135,7 +135,7 @@ PYTHONPATH=engine:. pytest \
     1. 异构锁步：域 0 运行 `mixed` 步的同时域 1 运行纯 `decode` 步；
     2. 开启 `sched.balance_prefill=True` 时的跨域负载均衡与逐 token 精确匹配；
     3. 全部请求完成后账本一致性检查（`ledger.check() == []`）与零故障。
-  - **报告边界声明**：在最终给导师的报告中明确界定——**端到端性能数据为单张 RTX 4090 D 实测，多调度域正确性已由单元测试验证，多卡 DP/EP 物理扩展性能留待多卡评测环境纳入后续验证**。不以单卡数据外推多卡扩展比。
+  - **验证范围**：**端到端性能数据为单张 RTX 4090 D 实测，多调度域正确性已由单元测试验证，多卡 DP/EP 物理扩展性能留待多卡评测环境纳入后续验证**。不以单卡数据外推多卡扩展比。
 
 ---
 
@@ -148,7 +148,7 @@ PYTHONPATH=engine:. pytest \
 | 3 | 模块二 B+C：前缀缓存 + `mixed_chunk` 一致性与在线热切验证 | ~3 分钟 | 4090 D |
 | 4 | 模块三：高并发扩展曲线（4/8/16/32）+ 方向 B 同步消融 | ~6 分钟 | 4090 D |
 | 5 | 模块一：持续泊松到达（中/高负载，反序两轮）稳态压测 | ~10 分钟 | 4090 D |
-| 6 | 数据回传、Bootstrap 95% CI 汇总、撰写导师总汇报文档 | ~3 分钟 | 本地 |
+| 6 | 数据回传、Bootstrap 95% CI 汇总、整理实验结果 | ~3 分钟 | 本地 |
 
 **实验控制纪律**：
 - 每次服务启停均为全新冷启动进程（不复用反复 `apply` 后的进程做性能计时）；
@@ -158,7 +158,7 @@ PYTHONPATH=engine:. pytest \
 
 ---
 
-## 7. 最终交付物清单（面向导师）
+## 7. 实验交付物清单
 
 1. **代码与独立补丁**：
    - `rsinfer-evaluation/4090d/mixed/mixed-chunk.patch`（方向 A）
@@ -170,5 +170,5 @@ PYTHONPATH=engine:. pytest \
    - 持续泊松到达：`validation/poisson-{medium,high}.json` / `poisson-summary.json`
    - 并发扩展与方向 B 同步消融：`validation/scaling.json`、`dirb-sync-ab.json`
    - 官方 GPU 回归与机制验收日志：`validation/gpu-regression.log`、`mechanisms-summary.json`
-3. **总汇报文档**：
+3. **实验报告**：
    - 汇总全部实验结论、95% 置信区间、任务正确率、适用条件边界与一键复现命令，并同步更新根目录 `HANDOFF.md`。

@@ -1,6 +1,6 @@
 # RSInfer 热更新、预填充与 Decode 优化实验
 
-更新至 2026-12-01。实验基于上游提交 `c7a1947ec1505d41db4ead4bdea0eaaf5e03757a`，测量 Qwen3.5-2B BF16 在单卡及四卡 RTX 4090 D 上的服务性能。[导师报告](ADVISOR-REPORT.md) · [完整实验记录](EXPERIMENT-RECORDS.md) · [上游仓库](https://github.com/open-agent-infra/RSInfer)
+更新至 2026-12-01。实验基于上游提交 `c7a1947ec1505d41db4ead4bdea0eaaf5e03757a`，测量 Qwen3.5-2B BF16 在单卡及四卡 RTX 4090 D 上的服务性能。[完整实验记录](EXPERIMENT-RECORDS.md) · [上游仓库](https://github.com/open-agent-infra/RSInfer)
 
 ## 最近三轮单卡实验
 
