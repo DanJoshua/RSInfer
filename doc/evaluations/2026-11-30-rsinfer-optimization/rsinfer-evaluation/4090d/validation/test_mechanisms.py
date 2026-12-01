@@ -185,7 +185,7 @@ def radix_work(url, groups, arc, pool):
     return rows
 
 
-def live_switch(url, run, target, pool, anchor_tokens=1024):
+def live_switch(url, run, target, pool, anchor_tokens=1024, probe_count=None):
     first = threading.Event()
     anchor = pool.submit(stream, url, dict(id="anchor", kind="anchor", output=anchor_tokens,
                                            prompt="List the positive integers one at a time."), first)
@@ -193,7 +193,7 @@ def live_switch(url, run, target, pool, anchor_tokens=1024):
         raise RuntimeError(f"anchor stream failed to start: {anchor.result()}")
     job = pool.submit(control, run, "apply", "--config", json.dumps({"policy.mixed_chunk": target}))
     probes = []
-    while not job.done():
+    while (not job.done() if probe_count is None else len(probes) < probe_count):
         probes.append(pool.submit(stream, url, dict(id=f"probe-{len(probes)}", kind="probe", output=4,
                                                     prompt=f"Say hello to visitor {len(probes)}.")))
         time.sleep(.025)

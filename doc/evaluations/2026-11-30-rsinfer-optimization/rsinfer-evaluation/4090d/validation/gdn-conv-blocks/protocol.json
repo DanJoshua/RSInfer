@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-01",
+  "plan": "GDN-CONV-BLOCK-TABLE-PLAN.md",
+  "plan_sha256": "e398bea6bed1c0db8f010f63180f2450e68e6ae3e748fb476993bf9092e94ddd",
+  "baseline": "SyncFree",
+  "baseline_tree_sha256": "a0a90f0f802ad90a014d2c1ed510eda26fbc8d2111743dc0ced5049bd591a956",
+  "baseline_engine_files": 320,
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "sm": 89,
+  "memory_mib": 24564,
+  "driver": "595.91.07",
+  "pytorch": "2.11.0+cu130",
+  "triton": "3.6.0",
+  "flashinfer": "0.7.2",
+  "python": "3.12.3",
+  "mixed_shapes": [
+    [
+      3968,
+      1,
+      1,
+      1
+    ],
+    [
+      2048,
+      1,
+      1,
+      1
+    ]
+  ],
+  "pilot_rule": "row_count * max(row_blocks) >= 2 * sum(row_blocks) and row_count * max(row_blocks) - sum(row_blocks) >= 128",
+  "kernel_gate": "Both target shapes must show reproducible kernel-time savings on the original grid versus the compact table. Require bitwise equality of defined output and state.",
+  "worker_gate": "At least 1% lower paired wall-clock median, both run orders favorable beyond A/A drift; check balanced shapes for a repeatable >1% regression.",
+  "deployment_gate": "Require a negative upper 95% bound on Poisson short-request maximum gap p95 (candidate minus baseline) with no reproducible deterioration in long TTFT, delivered output rate or visible answer quality.",
+  "conditional_service_seed": 20261201
+}

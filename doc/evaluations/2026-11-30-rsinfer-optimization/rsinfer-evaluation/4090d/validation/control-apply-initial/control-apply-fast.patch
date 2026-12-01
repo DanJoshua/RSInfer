@@ -1,0 +1,686 @@
+diff --git a/engine/core/deps/planner.py b/engine/core/deps/planner.py
+index 8e46148..d348ed4 100644
+--- a/engine/core/deps/planner.py
++++ b/engine/core/deps/planner.py
+@@ -15,7 +15,9 @@ closes a door, and they stop taking requests themselves once empty (a scheduler
+ 
+ from __future__ import annotations
+ 
++from collections import OrderedDict
+ from dataclasses import dataclass, field
++from functools import cached_property
+ from typing import Any
+ 
+ import msgspec
+@@ -27,10 +29,10 @@ from core.common.ids import ProcId, UnitId
+ from core.common.manifest import ConfigKeyDecl, UnitSection
+ from core.common.result import Diagnostic, Failed, Ok, Result, diag
+ from core.context.config import config_entries
+-from core.sourcetree import Tree, module_of
++from core.sourcetree import Tree, module_of, snapshot_hashes
+ from core.supervisor.protocol import ProcIntrospection
+ from core.supervisor.topology import DesiredProc, Topology, desired_procs
+-from unit.runtime.imports import ImportGraph
++from unit.runtime.imports import ImportGraph, imports_of, parents
+ from unit.runtime.types import ProcessPlan, ReloadPlan, UnitSpec
+ 
+ COMPONENT = "core.deps"
+@@ -58,7 +60,31 @@ class World:
+     notes: list[str] = field(default_factory=list[str])
+ 
+ 
+-def plan(w: World) -> Result[ActionPlan]:
++type ImportCache = OrderedDict[tuple[str, str], frozenset[str]]
++
++
++class _SnapshotGraph(ImportGraph):
++    """Reuse raw import names across snapshots. Edges are filtered against this snapshot's modules,
++    since the same import can acquire or lose its target without any change to the importer."""
++    def __init__(self, tree: Tree, files: dict[str, str], imports: ImportCache) -> None:
++        hashes = snapshot_hashes(files)
++        self.modules = tree.modules
++        self.edges = {}
++        for name, path in tree.modules.items():
++            rel = "engine/" + path.relative_to(tree.root).as_posix()
++            key = (rel, hashes[rel])  # relative path determines module name and package-ness
++            targets = imports.get(key)
++            if targets is None:
++                targets = imports_of(path, name, path.name == "__init__.py").union(parents(name))
++                imports[key] = targets
++                if len(imports) > 2048:
++                    imports.popitem(last=False)
++            else:
++                imports.move_to_end(key)
++            self.edges[name] = {t for t in targets if t in self.modules and t != name}
++
++
++def plan(w: World, imports: ImportCache | None = None) -> Result[ActionPlan]:
+     topo = w.new.topology
+     if topo is None:
+         return Failed([diag(COMPONENT, "plan", "the system has no topology", code="deps.no_topology")])
+@@ -76,7 +102,7 @@ def plan(w: World) -> Result[ActionPlan]:
+     if bad:
+         return Failed(bad)
+ 
+-    p = _Planner(w, changed_paths, changed_modules)
++    p = _Planner(w, changed_paths, changed_modules, imports)
+     old_topo = w.base.topology or topo
+     want = _desired(w.new_tree, topo)
+     had = _desired(w.base_tree, old_topo)
+@@ -167,16 +193,31 @@ def _roots(unit: UnitSection) -> list[str]:
+ 
+ 
+ class _Planner:
+-    def __init__(self, w: World, changed_paths: list[str], changed_modules: list[str]) -> None:
++    def __init__(self, w: World, changed_paths: list[str], changed_modules: list[str],
++                 imports: ImportCache | None) -> None:
+         assert w.base_tree is not None
+         self.w = w
+         self.base_tree = w.base_tree
+         self.changed_paths = changed_paths
+         self.changed = set(changed_modules)
+-        self.new_graph = ImportGraph(w.new_tree.modules)
+-        self.base_graph = ImportGraph(w.base_tree.modules)
++        self.imports = imports
+         self.owners = _owners(w.new_tree)
+ 
++    def _graph(self, tree: Tree, files: dict[str, str]) -> ImportGraph:
++        if self.imports is None:
++            return ImportGraph(tree.modules)
++        return _SnapshotGraph(tree, files, self.imports)
++
++    @cached_property
++    def new_graph(self) -> ImportGraph:
++        return self._graph(self.w.new_tree, self.w.new.files)
++
++    @cached_property
++    def base_graph(self) -> ImportGraph:
++        if self.base_tree is self.w.new_tree:
++            return self.new_graph
++        return self._graph(self.base_tree, self.w.base.files)
++
+     def binding(self, key: str) -> str:
+         owner = self.owners.get(key)
+         return owner[1].binding if owner is not None else "startup"
+@@ -190,12 +231,16 @@ class _Planner:
+         new, old = self.w.new_tree.units.get(uid), self.base_tree.units.get(uid)
+         if new is None or old is None or new.manifest != old.manifest:
+             return True
++        if not self.changed:
++            return False
+         closure = self.new_graph.imports_closure(_roots(new.manifest.unit)) | \
+             self.base_graph.imports_closure(_roots(old.manifest.unit))
+         return bool(closure & self.changed)
+ 
+     def stageable(self, uid: UnitId) -> bool:
+         """New units load during prepare unless they import a changed module (unit-runtime.md §6.3)."""
++        if not self.changed:
++            return True
+         s = self.w.new_tree.units[uid]
+         return not (self.new_graph.imports_closure([s.manifest.unit.entry_module]) & self.changed)
+ 
+diff --git a/engine/core/deps/unit.py b/engine/core/deps/unit.py
+index 122b75e..8109a6d 100644
+--- a/engine/core/deps/unit.py
++++ b/engine/core/deps/unit.py
+@@ -3,7 +3,10 @@
+ from __future__ import annotations
+ 
+ import asyncio
++from collections import OrderedDict
+ from contextlib import ExitStack
++from copy import deepcopy
++from pathlib import Path
+ from typing import Any
+ 
+ from core.change.coordinator import PlanInput
+@@ -11,7 +14,7 @@ from core.change.types import ActionPlan
+ from core.common.framework import FrameworkModules
+ from core.common.ids import ProcId
+ from core.common.result import Diagnostic, Failed, Ok, Result, diag
+-from core.deps.planner import World, plan
++from core.deps.planner import ImportCache, World, plan
+ from core.sourcetree import Tree, read_tree
+ from core.supervisor.protocol import Introspect, ProcIntrospection
+ 
+@@ -23,12 +26,30 @@ class Planner:
+         self._host = host
+         self._sup = supervisor
+         self._framework = FrameworkModules.default()
++        self._trees: OrderedDict[tuple[tuple[str, str], ...], Tree] = OrderedDict()
++        self._imports: ImportCache = OrderedDict()
++
++    def _tree(self, held: ExitStack, files: dict[str, str]) -> Tree:
++        # Rematerialize a pruned snapshot, and keep its paths valid across introspection RPCs.
++        root: Path = held.enter_context(self._host.analysing(files))
++        key = tuple(sorted(files.items()))
++        tree = self._trees.get(key)
++        if tree is not None and tree.root == root:
++            self._trees.move_to_end(key)
++            return tree
++        tree = read_tree(root)
++        self._trees[key] = tree
++        self._trees.move_to_end(key)
++        if len(self._trees) > 4:
++            self._trees.popitem(last=False)
++        return tree
+ 
+     async def plan(self, inp: PlanInput) -> Result[ActionPlan]:
+         with ExitStack() as held:  # the trees are read lazily while planning, across the awaits below
+-            new_tree = read_tree(held.enter_context(self._host.analysing(inp.new.files)))
+-            base_tree = read_tree(held.enter_context(self._host.analysing(inp.base.files))) \
+-                if inp.base.files else None
++            new_tree = self._tree(held, inp.new.files)
++            base_tree = None
++            if inp.base.files:
++                base_tree = new_tree if inp.base.files == inp.new.files else self._tree(held, inp.base.files)
+             return await self._plan(inp, new_tree, base_tree)
+ 
+     async def _plan(self, inp: PlanInput, new_tree: Tree, base_tree: Tree | None) -> Result[ActionPlan]:
+@@ -46,7 +67,11 @@ class Planner:
+             return Failed(missing)
+         w = World(cs=inp.cs, base=inp.base, new=inp.new, base_tree=base_tree, new_tree=new_tree, running=intro,
+                   control=self._host.introspect_self(), framework=self._framework)
+-        return plan(w)
++        result = plan(w, self._imports)
++        # Even live-only participants carry plan_after, including mutable values from cached manifests.
++        if isinstance(result, Ok) and (result.value.procs or result.value.control or result.value.spawn):
++            return deepcopy(result)
++        return result
+ 
+ 
+ class Unit:
+diff --git a/engine/core/manifest/checks.py b/engine/core/manifest/checks.py
+index 63d6eb5..97fbca8 100644
+--- a/engine/core/manifest/checks.py
++++ b/engine/core/manifest/checks.py
+@@ -8,7 +8,9 @@ the cross-checks between what a unit declares and what its code does.
+ from __future__ import annotations
+ 
+ import ast
++from collections import OrderedDict
+ from collections.abc import Mapping
++from dataclasses import dataclass
+ from pathlib import Path
+ from types import MappingProxyType
+ 
+@@ -36,13 +38,58 @@ READ_METHODS = frozenset({"get", "peek"})
+ must still be declared."""
+ 
+ 
+-def check_tree(root: Path, topology: Topology | None, framework: FrameworkModules
++@dataclass(frozen=True)
++class _ModuleFacts:
++    config_keys: frozenset[str]
++    imports: frozenset[str]
++    mutable_names: tuple[str, ...]
++    globals: tuple[str, ...]
++    calls_graph: bool
++
++
++class ModuleCache:
++    """Cache only file-local facts. Import resolution, ownership and manifest rules run per tree."""
++
++    def __init__(self) -> None:
++        self._facts: OrderedDict[tuple[str, str, bool, bool, bool], _ModuleFacts] = OrderedDict()
++
++    def read(self, path: Path, module: str, owned: bool, framework: bool, digest: str | None) -> _ModuleFacts:
++        if digest is None:
++            return _analyse_file(path, module, owned, framework)
++        key = (module, digest, path.name == "__init__.py", owned, framework)
++        if key in self._facts:
++            self._facts.move_to_end(key)
++            return self._facts[key]
++        facts = _analyse_file(path, module, owned, framework)
++        self._facts[key] = facts
++        if len(self._facts) > 2048:
++            self._facts.popitem(last=False)
++        return facts
++
++
++def _analyse_file(path: Path, module: str, owned: bool, framework: bool) -> _ModuleFacts:
++    mod = ast.parse(path.read_bytes(), filename=str(path))
++    mutable_names: list[str] = []
++    globals_: list[str] = []
++    if not framework:
++        for node in mod.body:
++            target, value = _assignment(node)
++            if target is not None and value is not None and not target.startswith("__") and _mutable(value):
++                mutable_names.append(target)
++        globals_ = [", ".join(node.names) for node in ast.walk(mod) if isinstance(node, ast.Global)]
++    return _ModuleFacts(frozenset(_config_keys(mod)) if owned else frozenset(),
++                        imports_of(path, module, path.name == "__init__.py") if owned else frozenset(),
++                        tuple(mutable_names), tuple(globals_), owned and not framework and _calls_graph(mod))
++
++
++def check_tree(root: Path, topology: Topology | None, framework: FrameworkModules,
++               modules: ModuleCache | None = None, hashes: Mapping[str, str] | None = None
+                ) -> tuple[list[Diagnostic], list[Diagnostic]]:
+     """Errors (nothing may run) and warnings."""
+     tree = read_tree(root)
+     errors = list(tree.errors)
+     warnings: list[Diagnostic] = []
+-    parsed = _parse_all(tree, errors)
++    parsed = _parse_all(tree, framework, modules or ModuleCache(), hashes or {}, errors)
+     _entries(tree, errors)
+     _config(tree, parsed, errors, warnings)
+     _roles(tree, topology, errors)
+@@ -52,15 +99,18 @@ def check_tree(root: Path, topology: Topology | None, framework: FrameworkModule
+     return errors, warnings
+ 
+ 
+-def _parse_all(tree: Tree, errors: list[Diagnostic]) -> dict[str, ast.Module]:
+-    """Every module's syntax tree. A module that does not parse is an error, and the checks that
++def _parse_all(tree: Tree, framework: FrameworkModules, modules: ModuleCache,
++               hashes: Mapping[str, str], errors: list[Diagnostic]) -> dict[str, _ModuleFacts]:
++    """Facts extracted from each module. A module that does not parse is an error, and the checks that
+     read code skip it: they cannot tell what it imports or reads."""
+-    out: dict[str, ast.Module] = {}
++    out: dict[str, _ModuleFacts] = {}
+     for module, path in sorted(tree.modules.items()):
++        rel = path.relative_to(tree.root).as_posix()
+         try:
+-            out[module] = ast.parse(path.read_bytes(), filename=str(path))
++            out[module] = modules.read(path, module, module in tree.owner, framework.contains(module),
++                                       hashes.get("engine/" + rel))
+         except (SyntaxError, ValueError) as e:  # ValueError: undecodable source
+-            where = f"{path.relative_to(tree.root).as_posix()}"
++            where = rel
+             if isinstance(e, SyntaxError) and e.lineno is not None:
+                 where += f", line {e.lineno}"
+             reason = e.msg if isinstance(e, SyntaxError) else str(e)
+@@ -85,7 +135,7 @@ def _entries(tree: Tree, errors: list[Diagnostic]) -> None:
+                                code="manifest.cross_unit_import", hint="a unit builds with its own code"))
+ 
+ 
+-def _config(tree: Tree, parsed: Mapping[str, ast.Module], errors: list[Diagnostic],
++def _config(tree: Tree, parsed: Mapping[str, _ModuleFacts], errors: list[Diagnostic],
+             warnings: list[Diagnostic]) -> None:
+     owners: dict[str, list[UnitId]] = {}
+     for uid, s in tree.units.items():
+@@ -104,7 +154,7 @@ def _config(tree: Tree, parsed: Mapping[str, ast.Module], errors: list[Diagnosti
+         used: set[str] = set()
+         for module in s.modules:
+             if module in parsed:
+-                used |= _config_keys(parsed[module])
++                used.update(parsed[module].config_keys)
+         for key in sorted(used - readable):
+             errors.append(diag(COMPONENT, "config", f"code reads {key!r}, which its manifest does not declare",
+                                subject=uid, code="manifest.read_not_declared",
+@@ -161,13 +211,12 @@ def _roles(tree: Tree, topology: Topology | None, errors: list[Diagnostic]) -> N
+                                        hint="it would wait in PENDING forever"))
+ 
+ 
+-def _imports(tree: Tree, parsed: Mapping[str, ast.Module], framework: FrameworkModules,
++def _imports(tree: Tree, parsed: Mapping[str, _ModuleFacts], framework: FrameworkModules,
+              errors: list[Diagnostic]) -> None:
+     for module, uid in sorted(tree.owner.items()):
+         if module not in parsed:
+             continue
+-        path = tree.modules[module]
+-        for name in sorted(imports_of(path, module, path.name == "__init__.py")):
++        for name in sorted(parsed[module].imports):
+             target = _resolve(name, tree.modules)
+             if target is None or framework.contains(target):
+                 continue
+@@ -189,26 +238,23 @@ def _resolve(name: str, modules: dict[str, Path]) -> str | None:
+     return None
+ 
+ 
+-def _modules(tree: Tree, parsed: Mapping[str, ast.Module], framework: FrameworkModules,
++def _modules(tree: Tree, parsed: Mapping[str, _ModuleFacts], framework: FrameworkModules,
+              errors: list[Diagnostic]) -> None:
+     for module, mod in sorted(parsed.items()):
+         if framework.contains(module):
+             continue
+         uid = tree.owner.get(module)
+         subject = uid or module
+-        for node in mod.body:
+-            target, value = _assignment(node)
+-            if target is not None and value is not None and not target.startswith("__") and _mutable(value):
+-                errors.append(diag(COMPONENT, "rules", f"{module}: module-level {target!r} is mutable", subject=subject,
+-                                   code="manifest.mutable_global",
+-                                   hint="keep it on the instance, or in a state unit if it must survive a reload; "
+-                                        "constants can be tuples, frozensets or MappingProxyType"))
+-        for node in ast.walk(mod):
+-            if isinstance(node, ast.Global):
+-                errors.append(diag(COMPONENT, "rules", f"{module}: 'global {', '.join(node.names)}'",
+-                                   subject=subject, code="manifest.mutable_global"))
++        for target in mod.mutable_names:
++            errors.append(diag(COMPONENT, "rules", f"{module}: module-level {target!r} is mutable", subject=subject,
++                               code="manifest.mutable_global",
++                               hint="keep it on the instance, or in a state unit if it must survive a reload; "
++                                    "constants can be tuples, frozensets or MappingProxyType"))
++        for names in mod.globals:
++            errors.append(diag(COMPONENT, "rules", f"{module}: 'global {names}'",
++                               subject=subject, code="manifest.mutable_global"))
+         captures = uid is not None and tree.units[uid].manifest.capabilities.captures_graph
+-        if uid is not None and not captures and _calls_graph(mod):
++        if uid is not None and not captures and mod.calls_graph:
+             errors.append(diag(COMPONENT, "rules", f"{module} calls platform.graph() but {uid} is not a plan unit",
+                                subject=uid, code="manifest.graph_outside_plan",
+                                hint="only units with capabilities.captures_graph record graphs"))
+diff --git a/engine/core/manifest/unit.py b/engine/core/manifest/unit.py
+index b8eddaa..e963e9a 100644
+--- a/engine/core/manifest/unit.py
++++ b/engine/core/manifest/unit.py
+@@ -2,12 +2,16 @@
+ 
+ from __future__ import annotations
+ 
++from collections import OrderedDict
+ from typing import Any
+ 
++import msgspec
++
+ from core.change.coordinator import PlanInput
+ from core.common.framework import FrameworkModules
+-from core.common.result import Failed, Ok, Result
+-from core.manifest.checks import check_tree
++from core.common.result import Diagnostic, Failed, Ok, Result
++from core.manifest.checks import ModuleCache, check_tree
++from core.sourcetree import snapshot_hashes
+ 
+ 
+ class Checker:
+@@ -16,13 +20,25 @@ class Checker:
+     def __init__(self, host: Any) -> None:
+         self._host = host
+         self._framework = FrameworkModules.default()
++        self._modules = ModuleCache()
++        self._results: OrderedDict[tuple[tuple[tuple[str, str], ...], bytes],
++                                   tuple[tuple[Diagnostic, ...], tuple[Diagnostic, ...]]] = OrderedDict()
+ 
+     async def check(self, inp: PlanInput) -> Result[None]:
+-        with self._host.analysing(inp.new.files) as root:
+-            errors, warnings = check_tree(root, inp.new.topology, self._framework)
++        key = (tuple(sorted(inp.new.files.items())), msgspec.json.encode(inp.new.topology))
++        if key in self._results:
++            self._results.move_to_end(key)
++        else:
++            with self._host.analysing(inp.new.files) as root:
++                errors, warnings = check_tree(root, inp.new.topology, self._framework, self._modules,
++                                              snapshot_hashes(inp.new.files))
++            self._results[key] = (tuple(errors), tuple(warnings))
++            if len(self._results) > 8:
++                self._results.popitem(last=False)
++        errors, warnings = self._results[key]
+         if errors:
+             return Failed([*errors, *warnings])
+-        return Ok(None, warnings)
++        return Ok(None, list(warnings))
+ 
+ 
+ class Unit:
+diff --git a/engine/core/sourcetree.py b/engine/core/sourcetree.py
+index 1387860..62d543a 100644
+--- a/engine/core/sourcetree.py
++++ b/engine/core/sourcetree.py
+@@ -5,6 +5,7 @@ from files without importing anything. A library shared by ``core.manifest`` and
+ from __future__ import annotations
+ 
+ from dataclasses import dataclass, field
++from os.path import normpath
+ from pathlib import Path
+ 
+ from core.common.ids import UnitId
+@@ -42,6 +43,12 @@ class Tree:
+         return sorted(u for u, s in self.units.items() if role in s.manifest.unit.process)
+ 
+ 
++def snapshot_hashes(files: dict[str, str]) -> dict[str, str]:
++    """Map each materialized path to its digest. Control writes files in sorted input order,
++    so the last alias wins if two input paths name the same file."""
++    return {normpath(rel): files[rel] for rel in sorted(files)}
++
++
+ def read_tree(root: Path) -> Tree:
+     """Manifests and modules of a code root (the ``engine/`` directory of a snapshot)."""
+     errors: list[Diagnostic] = []
+diff --git a/tests/units/core/test_deps.py b/tests/units/core/test_deps.py
+index 7761c70..27582f0 100644
+--- a/tests/units/core/test_deps.py
++++ b/tests/units/core/test_deps.py
+@@ -6,27 +6,36 @@ what was recorded from it) and 4 (startup key: reload only its readers).
+ 
+ from __future__ import annotations
+ 
++import asyncio
+ import json
++from collections import OrderedDict
++from collections.abc import Generator
++from contextlib import contextmanager, nullcontext
+ from dataclasses import dataclass, field
+ from pathlib import Path
+ from typing import Any
++from unittest.mock import Mock, patch
+ 
+ from msgspec.structs import replace
+ 
+ from core.change.blobs import content_hash
++from core.change.coordinator import PlanInput
+ from core.change.state import IdentityManifest
+ from core.change.types import ActionPlan, ChangeMeta, ChangeSet, ProcActions, StateRequest, UnitAction, WhenBusy
+ from core.common.framework import FrameworkModules
+ from core.common.ids import HostId, Identity, ProcId, UnitId
+ from core.common.manifest import parse_manifest
+-from core.common.result import Failed
+-from core.deps.planner import FORCE_DRAIN_S, World, plan
++from core.common.result import Failed, Ok
++from core.deps.planner import FORCE_DRAIN_S, ImportCache, World, _Planner, plan
++from core.deps.unit import Planner
+ from core.sourcetree import read_tree
+ from core.supervisor import HostSpec, Mesh, RankPlacement, RoleSpec, Topology
+ from core.supervisor.topology import desired_procs
+-from core.supervisor.protocol import ProcIntrospection, ReadRecord, UnitBrief
++from core.supervisor.protocol import Introspect, ProcIntrospection, ReadRecord, UnitBrief
++from core.supervisor.supervisor import ProcStatus
+ from tests.framework.support import manifest_toml, write_tree
+ from unit.runtime import DerivedArtifact, InstanceState
++from unit.runtime.imports import ImportGraph, imports_of
+ 
+ H = HostId("h")
+ W0 = ProcId(H, "worker", 0)
+@@ -65,7 +74,7 @@ class Case:
+     meta: ChangeMeta = field(default_factory=ChangeMeta)
+     artifacts: list[DerivedArtifact] | None = None
+ 
+-    def plan(self) -> ActionPlan | Failed:
++    def world(self) -> World:
+         base_root = write_tree(self.tmp / "base" / "engine", self.base)
+         new_root = write_tree(self.tmp / "new" / "engine", self.new)
+         base = IdentityManifest(files=_hashes(base_root), topology=topology())
+@@ -80,8 +89,11 @@ class Case:
+             artifacts=self.artifacts if self.artifacts is not None else
+                       [DerivedArtifact(UnitId("pkg.a"), "g", "pkg.rebuild", ["pkg.plan"], [])],
+             config=dict(CURRENT))
+-        r = plan(World(cs, base, new, read_tree(base_root), read_tree(new_root), {W0: intro}, None,
+-                       FrameworkModules.default()))
++        return World(cs, base, new, read_tree(base_root), read_tree(new_root), {W0: intro}, None,
++                     FrameworkModules.default())
++
++    def plan(self) -> ActionPlan | Failed:
++        r = plan(self.world())
+         return r if isinstance(r, Failed) else r.value
+ 
+ 
+@@ -435,3 +447,93 @@ def test_the_same_inputs_give_the_same_plan(tmp_path: Path) -> None:
+     a = Case(tmp_path / "1", config={"pkg.plan": 16, "pkg.live": 2}).plan()
+     b = Case(tmp_path / "2", config={"pkg.plan": 16, "pkg.live": 2}).plan()
+     assert a == b
++
++
++def test_config_plan_equals_eager_graphs_without_reading_imports(tmp_path: Path) -> None:
++    case = Case(tmp_path, config={"pkg.plan": 16, "pkg.live": 5})
++    # Evaluate the previous closure-based code-change predicate for every staying unit.
++    def eager_changed(p: _Planner, uid: UnitId) -> bool:
++        new = p.w.new_tree.units[uid].manifest.unit
++        old = p.base_tree.units[uid].manifest.unit
++        assert new == old and not new.build
++        reachable = p.new_graph.imports_closure([new.entry_module]) | p.base_graph.imports_closure([old.entry_module])
++        return bool(reachable & p.changed)
++
++    with patch.object(_Planner, "code_changed", eager_changed), \
++            patch("core.deps.planner.ImportGraph", wraps=ImportGraph) as graphs:
++        expected = case.plan()
++        assert graphs.call_count == 2
++    with patch.object(_Planner, "_graph", side_effect=AssertionError("config change built a graph")):
++        assert case.plan() == expected
++
++
++def test_import_cache_tracks_changed_imports_across_snapshots(tmp_path: Path) -> None:
++    imports: ImportCache = OrderedDict()
++    first = {**BASE, "pkg/lib.py": "# edited library\n"}
++    second = {**first, "pkg/a/unit.py": "from . import helper\nfrom pkg import lib\nclass Unit: pass\n"}
++    third = {**second, "pkg/lib.py": "# edited again\n"}
++    for i, (base, new, reloads) in enumerate(((BASE, first, ["pkg.b"]), (first, second, ["pkg.a"]),
++                                               (second, third, ["pkg.a", "pkg.b"]))):
++        case = Case(tmp_path / str(i), base=base, new=new)
++        expected = case.plan()
++        assert reloaded(only(expected)) == reloads
++        with patch("core.deps.planner.imports_of", wraps=imports_of) as read:
++            result = plan(case.world(), imports)
++            assert isinstance(result, Ok) and result.value == expected
++            if i:
++                assert read.call_count == 1
++                assert read.call_args.args[1] == ("pkg.a.unit" if i == 1 else "pkg.lib")
++
++
++def test_config_plans_share_a_pinned_tree_and_reopen_pruned_snapshots(tmp_path: Path) -> None:
++    case = Case(tmp_path, config={"pkg.live": 5})
++    world = case.world()
++    expected = case.plan()
++    root = world.new_tree.root
++    pins: list[Path] = []
++
++    @contextmanager
++    def analysing(files: dict[str, str]) -> Generator[Path]:
++        assert files == world.new.files and root.is_dir()
++        pins.append(root)
++        try:
++            yield root
++        finally:
++            pins.pop()
++
++    async def introspect(proc: ProcId, msg: Introspect) -> Ok[ProcIntrospection]:
++        assert pins == [root] and isinstance(msg, Introspect)
++        return Ok(world.running[proc])
++
++    host = Mock()
++    host.analysing.side_effect = analysing
++    host.introspect_self.return_value = None
++    planner = Planner(host, Mock(call=introspect))
++    inp = PlanInput(world.cs, Identity("b"), world.base, world.new, [ProcStatus(W0, "RUNNING", Identity("b"), [])])
++    with patch("core.deps.unit.read_tree", wraps=read_tree) as scan:
++        for _ in range(2):
++            result = asyncio.run(planner.plan(inp))
++            assert isinstance(result, Ok) and result.value == expected and pins == []
++        assert scan.call_count == 1 and host.analysing.call_count == 2
++        # A host may rematerialize the same bytes at a different path after eviction.
++        root = root.rename(tmp_path / "restored-engine")
++        result = asyncio.run(planner.plan(inp))
++        assert isinstance(result, Ok) and result.value == expected
++        assert scan.call_args.args == (root,) and scan.call_count == 2 and pins == []
++
++
++def test_returned_unit_specs_do_not_expose_cached_manifests(tmp_path: Path) -> None:
++    case = Case(tmp_path)
++    world = case.world()
++    host = Mock()
++    host.analysing.return_value = nullcontext(world.new_tree.root)
++    host.introspect_self.return_value = None
++
++    planner = Planner(host, Mock())
++    # No running workers: both plans contain a full ProcessPlan to spawn one.
++    inp = PlanInput(world.cs, Identity("b"), world.base, world.new, [])
++    first = asyncio.run(planner.plan(inp))
++    assert isinstance(first, Ok)
++    first.value.spawn[0].units[0].manifest.provides.services.clear()
++    second = asyncio.run(planner.plan(inp))
++    assert isinstance(second, Ok) and second.value.spawn[0].units[0].manifest.provides.services == ["pkg.a@1"]
+diff --git a/tests/units/core/test_manifest.py b/tests/units/core/test_manifest.py
+index 30ee475..2498acf 100644
+--- a/tests/units/core/test_manifest.py
++++ b/tests/units/core/test_manifest.py
+@@ -6,14 +6,24 @@ code against the manifest), which needed this unit.
+ 
+ from __future__ import annotations
+ 
++import ast
++import asyncio
++from contextlib import nullcontext
+ from pathlib import Path
+ from typing import Any
++from unittest.mock import Mock, patch
+ 
+ import pytest
++from msgspec.structs import replace
+ 
++from core.change.blobs import content_hash
++from core.change.coordinator import PlanInput
++from core.change.state import IdentityManifest
++from core.change.types import ChangeSet
+ from core.common.framework import FrameworkModules
+-from core.common.ids import HostId, UnitId
++from core.common.ids import HostId, Identity, UnitId
+ from core.manifest.checks import check_tree
++from core.manifest.unit import Checker
+ from core.supervisor import HostSpec, Mesh, RankPlacement, RoleSpec, Topology
+ from tests.framework.support import manifest_toml, write_tree
+ 
+@@ -138,3 +148,55 @@ def test_code_that_does_not_parse_is_reported_with_its_line_and_checked_no_furth
+                                                      ("manifest.syntax_error", "pkg.lib")]
+     assert "pkg/b/unit.py, line 3" in errors[0].reason and "pkg/lib.py, line 1" in errors[1].reason
+     assert warnings == []
++
++
++def _candidate(root: Path) -> PlanInput:
++    files = {"engine/" + path.relative_to(root).as_posix(): content_hash(path.read_bytes())
++             for path in root.rglob("*") if path.is_file()}
++    manifest = IdentityManifest(files, topology=TOPO)
++    identity = Identity("base")
++    return PlanInput(ChangeSet(identity), identity, manifest, manifest, [])
++
++
++def test_checker_cache_uses_files_and_topology_and_copies_diagnostics(tmp_path: Path) -> None:
++    no_read = USER.replace('        self.k = config["pkg.k"]\n', "")
++    root = write_tree(tmp_path / "engine", change(**{"pkg/b/unit.py": no_read}))
++    inp = _candidate(root)
++    host = Mock()
++    host.analysing.return_value = nullcontext(root)
++    checker = Checker(host)
++    first = asyncio.run(checker.check(inp))
++    assert first.ok and [d.code for d in first.diagnostics] == ["manifest.unused_read"]
++    first.diagnostics.clear()
++
++    config_only = replace(inp.new, files=dict(reversed(inp.new.files.items())), config={"pkg.k": 2})
++    again = asyncio.run(checker.check(replace(inp, new=config_only)))
++    assert again.ok and [d.code for d in again.diagnostics] == ["manifest.unused_read"]
++    host.analysing.assert_called_once()
++
++    bad_role = replace(TOPO, roles=[RoleSpec("sched", [UnitId("pkg.a")], hosts=[HostId("h")])])
++    wrong = replace(inp, new=replace(inp.new, topology=bad_role))
++    result = asyncio.run(checker.check(wrong))
++    assert not result.ok and [d.code for d in result.diagnostics] == ["manifest.wrong_role", "manifest.unused_read"]
++    result.diagnostics.clear()
++    assert len(asyncio.run(checker.check(wrong)).diagnostics) == 2
++    assert host.analysing.call_count == 2
++
++
++def test_checker_reanalyses_only_the_changed_file_across_snapshots(tmp_path: Path) -> None:
++    host = Mock()
++    checker = Checker(host)
++    for n, (source, expected) in enumerate([
++        (USER, []), ("import pkg.a.unit\n" + USER, ["manifest.cross_unit_import"]),
++        (USER + "        syntax = (\n", ["manifest.syntax_error"]),
++    ]):
++        root = write_tree(tmp_path / str(n) / "engine", change(**{"pkg/b/unit.py": source}))
++        host.analysing.return_value = nullcontext(root)
++        inp = _candidate(root)
++        with (patch.object(ast, "parse", wraps=ast.parse) as parse,
++              patch.object(Path, "read_bytes", autospec=True, side_effect=Path.read_bytes) as read):
++            result = asyncio.run(checker.check(inp))
++        assert [d.code for d in result.diagnostics] == expected
++        if n:
++            assert {call.kwargs["filename"] for call in parse.call_args_list} == {str(root / "pkg/b/unit.py")}
++            assert {call.args[0] for call in read.call_args_list} == {root / "pkg/b/unit.py"}

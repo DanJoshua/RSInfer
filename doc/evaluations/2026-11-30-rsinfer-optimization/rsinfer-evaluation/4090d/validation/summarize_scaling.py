@@ -114,20 +114,20 @@ def paired_intervals(a_rounds, b_rounds, resamples):
     return delta, {k: np.percentile(s, [2.5, 97.5]).tolist() for k, s in samples.items()}
 
 
-def ablation(runs, resamples):
-    by = groups(runs, [C1, C2])
+def ablation(runs, resamples, baseline=C1, candidate=C2):
+    by = groups(runs, [baseline, candidate])
     raw = {v: [r["waves"] for r in by[v]] for v in by}
-    n = len(raw[C1][0])
+    n = len(raw[baseline][0])
     if n < 2 or any(len(w) != n for variant in raw.values() for w in variant):
         raise ValueError("expected the same wave seeds in both rounds of every variant")
-    pairing = [pair_counts(a, b) for a, b in zip(raw[C1], raw[C2], strict=True)]
+    pairing = [pair_counts(a, b) for a, b in zip(raw[baseline], raw[candidate], strict=True)]
     repeat = {v: pair_counts(*raw[v]) for v in by}
     scores = {v: [[wave_values(wave, True) for wave in run] for run in raw[v]] for v in by}
     per_round = {v: [metrics(run) for run in score] for v, score in scores.items()}
 
     observed = {v: metrics(score[0] + score[1]) for v, score in scores.items()}
-    delta, intervals = paired_intervals(scores[C1], scores[C2], resamples)
-    return {"paired_wave_seeds": n, "rounds": 2, "bootstrap_resamples": resamples, "seed": 20261129,
+    delta, intervals = paired_intervals(scores[baseline], scores[candidate], resamples)
+    return {"baseline": baseline, "candidate": candidate, "paired_wave_seeds": n, "rounds": 2, "bootstrap_resamples": resamples, "seed": 20261129,
             "metric_scope": "SSE gaps and maxima for ARC; TTFT for retrieval; output/s across each full wave",
             "bootstrap_unit": "wave seed with both matched AB/BA rounds retained together",
             "per_round": per_round, "pooled": observed, "C2_minus_C1": delta,
@@ -190,10 +190,12 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=["scaling", "ablation"])
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--arms", nargs=2, default=(C1, C2), metavar=("BASE", "CANDIDATE"),
+                        help="variant labels in the first ablation round")
     parser.add_argument("--resamples", type=int, default=2000)
     args = parser.parse_args()
     if args.resamples < 1:
         parser.error("--resamples must be positive")
     runs = json.loads(args.input.read_text())
-    report = scaling(runs, args.resamples) if args.mode == "scaling" else ablation(runs, args.resamples)
+    report = scaling(runs, args.resamples) if args.mode == "scaling" else ablation(runs, args.resamples, *args.arms)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")

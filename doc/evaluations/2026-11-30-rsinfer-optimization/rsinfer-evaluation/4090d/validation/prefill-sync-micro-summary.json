@@ -1,0 +1,100 @@
+{
+  "checks": {
+    "records": true,
+    "overlap": true,
+    "script_sha256": true,
+    "config": true,
+    "baseline_sync_detected": true,
+    "candidate_guard_passed": true
+  },
+  "metrics": {
+    "s1_submit_ms": {
+      "baseline": {
+        "n": 12,
+        "median": 25.341063,
+        "p95": 27.32826,
+        "max": 27.32826
+      },
+      "candidate": {
+        "n": 12,
+        "median": 24.461054500000003,
+        "p95": 34.431635,
+        "max": 34.431635
+      }
+    },
+    "s2_submit_ms": {
+      "baseline": {
+        "n": 12,
+        "median": 99.07557349999999,
+        "p95": 101.818022,
+        "max": 101.818022
+      },
+      "candidate": {
+        "n": 12,
+        "median": 24.667669,
+        "p95": 34.551837,
+        "max": 34.551837
+      }
+    },
+    "s1_sample_available_ms": {
+      "baseline": {
+        "n": 12,
+        "median": 124.2889855,
+        "p95": 127.194507,
+        "max": 127.194507
+      },
+      "candidate": {
+        "n": 12,
+        "median": 98.4472125,
+        "p95": 98.692945,
+        "max": 98.692945
+      }
+    },
+    "s1_device_ms": {
+      "baseline": {
+        "n": 12,
+        "median": 98.8036003112793,
+        "p95": 99.1069107055664,
+        "max": 99.1069107055664
+      },
+      "candidate": {
+        "n": 12,
+        "median": 98.37063980102539,
+        "p95": 98.58415985107422,
+        "max": 98.58415985107422
+      }
+    },
+    "s2_device_ms": {
+      "baseline": {
+        "n": 12,
+        "median": 54.45124816894531,
+        "p95": 56.124000549316406,
+        "max": 56.124000549316406
+      },
+      "candidate": {
+        "n": 12,
+        "median": 53.64382362365723,
+        "p95": 53.6723518371582,
+        "max": 53.6723518371582
+      }
+    },
+    "pair_done_ms": {
+      "baseline": {
+        "n": 12,
+        "median": 153.436105,
+        "p95": 155.265452,
+        "max": 155.265452
+      },
+      "candidate": {
+        "n": 12,
+        "median": 152.0891755,
+        "p95": 152.274603,
+        "max": 152.274603
+      }
+    }
+  },
+  "input_sha256": {
+    "prefill-sync-micro-baseline.json": "6e2f1291a890c6d640d8ae10d0886ee6354e8173840fd354fafe1a12c4e41701",
+    "prefill-sync-micro-candidate.json": "1712046c7139ba423c273da287728aa798bf91815834fd7bdac5f81df6cf441e"
+  }
+}

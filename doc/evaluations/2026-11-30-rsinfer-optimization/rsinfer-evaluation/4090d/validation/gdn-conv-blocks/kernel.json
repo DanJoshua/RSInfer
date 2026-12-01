@@ -1,0 +1,5802 @@
+{
+  "metadata": {
+    "seed": 20261201,
+    "pairs": 16,
+    "warmup_per_arm": 12,
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "torch": "2.11.0+cu130",
+    "triton": "3.6.0",
+    "python": "3.12.3",
+    "driver": "595.91.07",
+    "source": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/final",
+    "conv_channels": 6144,
+    "projection_channels": 8192,
+    "conv_width": 4,
+    "layers": 18,
+    "source_sha256": "85eb85253974d247665aab0eac008193c888729e3fa49efd615792507dd2bd21",
+    "model_config_sha256": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+    "script_sha256": "e9ae373fc09f54ead391303928a51ada6b73c0d5486af7f15964230598ff3b6c"
+  },
+  "complete": true,
+  "shapes": {
+    "s1": {
+      "lengths": [
+        3968,
+        1,
+        1,
+        1
+      ],
+      "cta_dense": 47616,
+      "cta_compact": 11976,
+      "table_bytes": 3992,
+      "cpu_table_build_us": {
+        "median": 171.765,
+        "p10": 170.822,
+        "p90": 176.514
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 7,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 98.30400347709656,
+          "p10": 97.28000313043594,
+          "p90": 98.39999675750732
+        },
+        "dense_control": {
+          "median": 98.30400347709656,
+          "p10": 97.28000313043594,
+          "p90": 98.30400347709656
+        },
+        "compact": {
+          "median": 98.30400347709656,
+          "p10": 97.28000313043594,
+          "p90": 99.32799637317657
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": -1.024000346660614,
+          "p90": 1.024000346660614
+        },
+        "compact": {
+          "median": 0.0,
+          "p10": -1.023992896080017,
+          "p90": 1.024000346660614
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense": 98.24000298976898
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "compact": 97.28000313043594,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 99.32799637317657,
+            "compact": 97.43999689817429,
+            "dense": 98.39999675750732
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "compact": 98.30400347709656,
+            "dense_control": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.4639972448349,
+            "compact": 99.32799637317657,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "compact": 98.36799651384354,
+            "dense_control": 98.36799651384354
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 99.32799637317657,
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 97.28000313043594,
+            "compact": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 97.28000313043594,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 96.25600278377533,
+            "compact": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 99.16800260543823,
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "compact": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 97.28000313043594,
+            "dense_control": 99.32799637317657,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "compact": 97.28000313043594,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense": 98.39999675750732
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 97.28000313043594,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 97.28000313043594,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 99.32799637317657,
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.36799651384354,
+            "dense_control": 98.30400347709656,
+            "dense": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 97.28000313043594,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "compact": 98.2080027461052
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 99.32799637317657,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 97.34400361776352,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 97.28000313043594,
+            "dense": 99.32799637317657,
+            "compact": 98.30400347709656
+          }
+        }
+      ]
+    },
+    "s2": {
+      "lengths": [
+        2048,
+        1,
+        1,
+        1
+      ],
+      "cta_dense": 24576,
+      "cta_compact": 6216,
+      "table_bytes": 2072,
+      "cpu_table_build_us": {
+        "median": 88.944,
+        "p10": 88.525,
+        "p90": 90.315
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 7,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 24.57600086927414,
+          "p10": 23.552000522613525,
+          "p90": 25.599999353289604
+        },
+        "dense_control": {
+          "median": 25.520000606775284,
+          "p10": 23.552000522613525,
+          "p90": 25.599999353289604
+        },
+        "compact": {
+          "median": 24.07999988645315,
+          "p10": 22.52800017595291,
+          "p90": 24.57600086927414
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": -0.9920001029968262,
+          "p90": 1.0239984840154648
+        },
+        "compact": {
+          "median": -1.0239984840154648,
+          "p10": -2.047998830676079,
+          "p90": 0.0
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 25.599999353289604,
+            "compact": 24.57600086927414,
+            "dense": 25.599999353289604
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 25.599999353289604,
+            "compact": 24.54400062561035,
+            "dense_control": 25.50400048494339
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 25.599999353289604,
+            "dense": 24.57600086927414,
+            "compact": 24.57600086927414
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 24.57600086927414,
+            "dense": 25.599999353289604,
+            "dense_control": 25.599999353289604
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 24.57600086927414,
+            "dense": 25.50400048494339,
+            "compact": 24.57600086927414
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 24.57600086927414,
+            "dense": 24.57600086927414,
+            "dense_control": 25.599999353289604
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 24.480000138282776,
+            "dense_control": 25.599999353289604,
+            "dense": 24.57600086927414
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 24.57600086927414,
+            "dense_control": 25.599999353289604,
+            "compact": 23.552000522613525
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 24.57600086927414,
+            "dense": 24.57600086927414,
+            "dense_control": 24.639999493956566
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 25.599999353289604,
+            "dense": 25.599999353289604,
+            "compact": 24.57600086927414
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 23.552000522613525,
+            "dense": 25.599999353289604,
+            "dense_control": 24.57600086927414
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 25.599999353289604,
+            "dense": 25.567999109625816,
+            "compact": 24.57600086927414
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 25.599999353289604,
+            "compact": 24.57600086927414,
+            "dense": 25.599999353289604
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 24.57600086927414,
+            "compact": 24.57600086927414,
+            "dense_control": 24.57600086927414
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 24.607999250292778,
+            "dense": 25.599999353289604,
+            "compact": 23.64799939095974
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 24.57600086927414,
+            "dense": 24.57600086927414,
+            "dense_control": 25.599999353289604
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 25.599999353289604,
+            "dense_control": 25.599999353289604,
+            "compact": 24.480000138282776
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 23.552000522613525,
+            "dense_control": 24.57600086927414,
+            "dense": 25.599999353289604
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 24.57600086927414,
+            "compact": 23.552000522613525,
+            "dense_control": 24.639999493956566
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 25.599999353289604,
+            "compact": 23.552000522613525,
+            "dense": 25.599999353289604
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 24.57600086927414,
+            "compact": 24.57600086927414,
+            "dense_control": 24.671999737620354
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 25.599999353289604,
+            "compact": 24.57600086927414,
+            "dense": 24.57600086927414
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 23.552000522613525,
+            "dense_control": 24.57600086927414,
+            "dense": 24.57600086927414
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 24.73600022494793,
+            "dense_control": 25.599999353289604,
+            "compact": 23.552000522613525
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 24.57600086927414,
+            "dense_control": 24.57600086927414,
+            "compact": 23.679999634623528
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 23.552000522613525,
+            "dense_control": 24.57600086927414,
+            "dense": 25.599999353289604
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 23.615999147295952,
+            "dense": 24.70399998128414,
+            "dense_control": 25.536000728607178
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 25.599999353289604,
+            "dense": 23.520000278949738,
+            "compact": 22.52800017595291
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 22.52800017595291,
+            "dense": 23.520000278949738,
+            "dense_control": 23.552000522613525
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 22.592000663280487,
+            "dense": 23.552000522613525,
+            "compact": 22.52800017595291
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 23.552000522613525,
+            "compact": 22.52800017595291,
+            "dense_control": 23.552000522613525
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 23.552000522613525,
+            "compact": 23.455999791622162,
+            "dense": 23.552000522613525
+          }
+        }
+      ]
+    },
+    "single_long": {
+      "lengths": [
+        3968
+      ],
+      "cta_dense": 11904,
+      "cta_compact": 11904,
+      "table_bytes": 3968,
+      "cpu_table_build_us": {
+        "median": 170.917,
+        "p10": 170.034,
+        "p90": 172.67
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 4,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 100.35199671983719,
+          "p10": 99.5199978351593,
+          "p90": 101.3759970664978
+        },
+        "dense_control": {
+          "median": 101.34399682283401,
+          "p10": 100.35199671983719,
+          "p90": 101.3759970664978
+        },
+        "compact": {
+          "median": 101.3759970664978,
+          "p10": 100.35199671983719,
+          "p90": 101.3759970664978
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.04800036549568176,
+          "p10": -1.024000346660614,
+          "p90": 1.0879933834075928
+        },
+        "compact": {
+          "median": 0.1759938895702362,
+          "p10": -0.9920001029968262,
+          "p90": 1.024000346660614
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 100.35199671983719,
+            "compact": 100.35199671983719,
+            "dense": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 101.24800354242325,
+            "compact": 101.3759970664978,
+            "dense_control": 100.28800368309021
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 102.39999741315842,
+            "dense_control": 100.35199671983719,
+            "dense": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 101.3759970664978,
+            "dense_control": 101.3759970664978,
+            "compact": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 101.3759970664978,
+            "compact": 101.3759970664978,
+            "dense_control": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 100.35199671983719,
+            "compact": 100.41599720716476,
+            "dense": 101.40799731016159
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 101.3759970664978,
+            "dense_control": 100.28800368309021,
+            "dense": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 99.5199978351593,
+            "dense_control": 100.54399818181992,
+            "compact": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 101.3759970664978,
+            "compact": 101.3759970664978,
+            "dense": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 102.30399668216705,
+            "compact": 101.3759970664978,
+            "dense_control": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 100.35199671983719,
+            "dense_control": 100.35199671983719,
+            "compact": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 101.3759970664978,
+            "dense_control": 101.3759970664978,
+            "dense": 101.43999755382538
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 101.3759970664978,
+            "dense": 100.35199671983719,
+            "dense_control": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 100.44799745082855,
+            "dense": 100.35199671983719,
+            "compact": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 100.35199671983719,
+            "dense_control": 100.35199671983719,
+            "compact": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 100.51199793815613,
+            "dense_control": 101.3759970664978,
+            "dense": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 101.3759970664978,
+            "dense": 100.35199671983719,
+            "dense_control": 100.47999769449234
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 101.31199657917023,
+            "dense": 102.39999741315842,
+            "compact": 100.41599720716476
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 100.35199671983719,
+            "dense_control": 101.3759970664978,
+            "compact": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 101.3759970664978,
+            "dense_control": 102.39999741315842,
+            "dense": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 99.32799637317657,
+            "dense_control": 101.3759970664978,
+            "compact": 101.31199657917023
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 100.35199671983719,
+            "dense_control": 101.3759970664978,
+            "dense": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 101.3759970664978,
+            "dense": 99.32799637317657,
+            "compact": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 100.35199671983719,
+            "dense": 100.35199671983719,
+            "dense_control": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 100.35199671983719,
+            "dense_control": 101.3759970664978,
+            "compact": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 100.44799745082855,
+            "dense_control": 101.3759970664978,
+            "dense": 100.28800368309021
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 100.38399696350098,
+            "dense_control": 100.35199671983719,
+            "dense": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 100.35199671983719,
+            "dense_control": 100.35199671983719,
+            "compact": 101.31199657917023
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 100.35199671983719,
+            "dense_control": 100.35199671983719,
+            "compact": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 100.35199671983719,
+            "dense_control": 100.35199671983719,
+            "dense": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 101.3759970664978,
+            "dense_control": 101.3759970664978,
+            "dense": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 101.18400305509567,
+            "dense_control": 101.3759970664978,
+            "compact": 101.3759970664978
+          }
+        }
+      ]
+    },
+    "equal_long": {
+      "lengths": [
+        992,
+        992,
+        992,
+        992
+      ],
+      "cta_dense": 11904,
+      "cta_compact": 11904,
+      "table_bytes": 3968,
+      "cpu_table_build_us": {
+        "median": 162.481,
+        "p10": 161.027,
+        "p90": 163.794
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 7,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 97.28000313043594,
+          "p10": 96.28800302743912,
+          "p90": 98.30400347709656
+        },
+        "dense_control": {
+          "median": 97.28000313043594,
+          "p10": 97.21600264310837,
+          "p90": 98.30400347709656
+        },
+        "compact": {
+          "median": 97.28000313043594,
+          "p10": 97.21600264310837,
+          "p90": 98.30400347709656
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": -1.024000346660614,
+          "p90": 1.024000346660614
+        },
+        "compact": {
+          "median": 0.0,
+          "p10": -1.024000346660614,
+          "p90": 1.024000346660614
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 97.28000313043594,
+            "compact": 97.28000313043594,
+            "dense": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "compact": 97.28000313043594,
+            "dense_control": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 97.28000313043594,
+            "compact": 96.25600278377533,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "compact": 98.30400347709656,
+            "dense_control": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 97.28000313043594,
+            "dense": 97.28000313043594,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.2080027461052,
+            "dense": 97.28000313043594,
+            "dense_control": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 97.28000313043594,
+            "dense": 97.28000313043594,
+            "dense_control": 96.25600278377533
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "dense_control": 98.30400347709656,
+            "compact": 97.34400361776352
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 97.43999689817429,
+            "dense": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 97.28000313043594,
+            "dense": 96.25600278377533
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.1760025024414,
+            "dense_control": 98.30400347709656,
+            "compact": 96.25600278377533
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 97.28000313043594,
+            "compact": 96.25600278377533
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 97.28000313043594,
+            "dense_control": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 97.28000313043594,
+            "dense": 96.25600278377533
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 97.28000313043594,
+            "dense": 97.34400361776352
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 97.43999689817429,
+            "dense_control": 96.25600278377533,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 96.25600278377533,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 96.28800302743912,
+            "dense_control": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "compact": 97.28000313043594,
+            "dense_control": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 99.29600358009338,
+            "compact": 97.28000313043594,
+            "dense": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 97.21600264310837,
+            "dense": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "compact": 97.28000313043594,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 96.25600278377533,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 97.21600264310837,
+            "dense": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 97.28000313043594,
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 97.28000313043594,
+            "dense": 97.28000313043594,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 97.28000313043594,
+            "dense": 97.28000313043594,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 97.28000313043594,
+            "dense": 97.28000313043594,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 97.28000313043594,
+            "dense": 97.28000313043594,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 97.28000313043594,
+            "dense": 97.28000313043594,
+            "dense_control": 97.28000313043594
+          }
+        }
+      ]
+    },
+    "balanced_long": {
+      "lengths": [
+        1000,
+        992,
+        1000,
+        992
+      ],
+      "cta_dense": 12000,
+      "cta_compact": 11952,
+      "table_bytes": 3984,
+      "cpu_table_build_us": {
+        "median": 161.99,
+        "p10": 161.256,
+        "p90": 163.324
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 7,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 98.30400347709656,
+          "p10": 98.1760025024414,
+          "p90": 98.39999675750732
+        },
+        "dense_control": {
+          "median": 98.30400347709656,
+          "p10": 98.30400347709656,
+          "p90": 99.32799637317657
+        },
+        "compact": {
+          "median": 98.30400347709656,
+          "p10": 97.34400361776352,
+          "p90": 99.20000284910202
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": -0.831998884677887,
+          "p90": 1.023992896080017
+        },
+        "compact": {
+          "median": 0.0,
+          "p10": -1.024000346660614,
+          "p90": 0.8960068225860596
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 99.32799637317657,
+            "dense": 98.30400347709656,
+            "dense_control": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 99.32799637317657,
+            "dense_control": 97.43999689817429,
+            "dense": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 99.32799637317657,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 97.28000313043594,
+            "dense_control": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 99.32799637317657,
+            "dense": 98.30400347709656,
+            "compact": 98.39999675750732
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 99.29600358009338,
+            "compact": 99.32799637317657,
+            "dense": 98.39999675750732
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "compact": 99.20000284910202,
+            "dense_control": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 98.36799651384354,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.43199700117111,
+            "dense_control": 98.33600372076035,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "compact": 98.49599748849869,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "compact": 97.28000313043594,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense": 97.4079966545105
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 97.28000313043594,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 98.30400347709656,
+            "dense_control": 98.27200323343277
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 99.32799637317657,
+            "dense": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 98.1760025024414,
+            "compact": 98.49599748849869
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 99.13600236177444,
+            "compact": 97.34400361776352,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 99.32799637317657,
+            "dense": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 97.4079966545105,
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "dense": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.4639972448349,
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.39999675750732,
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 99.32799637317657,
+            "dense": 98.30400347709656,
+            "compact": 97.28000313043594
+          }
+        }
+      ]
+    },
+    "moderate_skew": {
+      "lengths": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "cta_dense": 12288,
+      "cta_compact": 7680,
+      "table_bytes": 2560,
+      "cpu_table_build_us": {
+        "median": 107.789,
+        "p10": 107.306,
+        "p90": 108.317
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 7,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 26.623999699950218,
+          "p10": 26.623999699950218,
+          "p90": 26.623999699950218
+        },
+        "dense_control": {
+          "median": 26.623999699950218,
+          "p10": 26.623999699950218,
+          "p90": 26.623999699950218
+        },
+        "compact": {
+          "median": 27.51999907195568,
+          "p10": 26.623999699950218,
+          "p90": 27.648000046610832
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "compact": {
+          "median": 0.5280002951622009,
+          "p10": 0.0,
+          "p90": 1.024000346660614
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "compact": 27.648000046610832
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 26.623999699950218,
+            "dense_control": 26.72000043094158,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 27.51999907195568,
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218,
+            "compact": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 27.648000046610832,
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "compact": 27.648000046610832
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "compact": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 27.648000046610832,
+            "dense_control": 26.688000187277794,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "compact": 27.488000690937042
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 27.51999907195568,
+            "compact": 27.648000046610832,
+            "dense_control": 25.599999353289604
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 26.623999699950218,
+            "compact": 27.648000046610832,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218,
+            "compact": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 26.623999699950218,
+            "dense": 26.496000587940216,
+            "dense_control": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "compact": 27.648000046610832
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 27.648000046610832,
+            "dense_control": 26.75200067460537,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "compact": 27.648000046610832
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 27.51999907195568,
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218,
+            "compact": 26.815999299287796
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 26.623999699950218,
+            "compact": 27.648000046610832,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 26.623999699950218,
+            "compact": 26.623999699950218,
+            "dense_control": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 27.648000046610832,
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 27.648000046610832,
+            "dense_control": 26.623999699950218,
+            "compact": 27.615999802947044
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 26.72000043094158,
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "compact": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "compact": 27.648000046610832
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 26.623999699950218,
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218,
+            "compact": 27.648000046610832
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 27.648000046610832,
+            "dense": 26.623999699950218,
+            "dense_control": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 26.623999699950218,
+            "dense": 27.648000046610832,
+            "dense_control": 26.623999699950218
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 26.623999699950218,
+            "dense": 26.623999699950218,
+            "compact": 26.623999699950218
+          }
+        }
+      ]
+    },
+    "four_to_one": {
+      "lengths": [
+        1024,
+        256,
+        256,
+        256
+      ],
+      "cta_dense": 12288,
+      "cta_compact": 5376,
+      "table_bytes": 1792,
+      "cpu_table_build_us": {
+        "median": 78.922,
+        "p10": 78.649,
+        "p90": 79.338
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 7,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 20.479999482631683,
+          "p10": 20.479999482631683,
+          "p90": 20.479999482631683
+        },
+        "dense_control": {
+          "median": 20.479999482631683,
+          "p10": 20.479999482631683,
+          "p90": 20.640000700950623
+        },
+        "compact": {
+          "median": 20.479999482631683,
+          "p10": 19.61600035429001,
+          "p90": 20.479999482631683
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": -0.9280014783143997,
+          "p90": 0.9279996156692505
+        },
+        "compact": {
+          "median": 0.0,
+          "p10": -0.9599998593330383,
+          "p90": 0.0
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 19.551999866962433,
+            "dense_control": 20.479999482631683,
+            "dense": 20.608000457286835
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 20.38400061428547,
+            "dense_control": 19.45599913597107,
+            "compact": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "compact": 20.479999482631683,
+            "dense_control": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 20.479999482631683,
+            "compact": 20.479999482631683,
+            "dense": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 20.479999482631683,
+            "compact": 20.479999482631683,
+            "dense": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "compact": 20.479999482631683,
+            "dense_control": 21.43999934196472
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 20.479999482631683,
+            "dense_control": 20.479999482631683,
+            "dense": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "dense_control": 20.479999482631683,
+            "compact": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 20.479999482631683,
+            "dense": 21.47199958562851,
+            "compact": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 19.45599913597107,
+            "dense": 20.479999482631683,
+            "dense_control": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 20.479999482631683,
+            "dense": 21.47199958562851,
+            "compact": 20.51199972629547
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 20.479999482631683,
+            "dense": 20.479999482631683,
+            "dense_control": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 20.479999482631683,
+            "compact": 20.287999883294106,
+            "dense": 19.551999866962433
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "compact": 20.479999482631683,
+            "dense_control": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "compact": 20.479999482631683,
+            "dense_control": 20.640000700950623
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 21.503999829292297,
+            "compact": 20.479999482631683,
+            "dense": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 20.479999482631683,
+            "compact": 20.35200037062168,
+            "dense": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "compact": 20.35200037062168,
+            "dense_control": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 20.479999482631683,
+            "compact": 19.61600035429001,
+            "dense": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "compact": 20.479999482631683,
+            "dense_control": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "compact": 20.479999482631683,
+            "dense_control": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 20.479999482631683,
+            "compact": 20.479999482631683,
+            "dense": 20.447999238967896
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "dense_control": 20.479999482631683,
+            "compact": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 20.479999482631683,
+            "dense_control": 20.479999482631683,
+            "dense": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "compact": 19.58400011062622,
+            "dense_control": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 20.479999482631683,
+            "compact": 20.479999482631683,
+            "dense": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 20.320000126957893,
+            "dense_control": 20.479999482631683,
+            "dense": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "dense_control": 20.479999482631683,
+            "compact": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "dense_control": 21.503999829292297,
+            "compact": 20.479999482631683
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 20.479999482631683,
+            "dense_control": 20.479999482631683,
+            "dense": 20.51199972629547
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 20.479999482631683,
+            "dense_control": 21.503999829292297,
+            "compact": 20.447999238967896
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 20.447999238967896,
+            "dense_control": 19.487999379634857,
+            "dense": 20.479999482631683
+          }
+        }
+      ]
+    },
+    "long_plus_7": {
+      "lengths": [
+        3968,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "cta_dense": 95232,
+      "cta_compact": 12072,
+      "table_bytes": 4024,
+      "cpu_table_build_us": {
+        "median": 173.78,
+        "p10": 173.067,
+        "p90": 176.734
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 11,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 98.30400347709656,
+          "p10": 97.28000313043594,
+          "p90": 98.43199700117111
+        },
+        "dense_control": {
+          "median": 98.30400347709656,
+          "p10": 97.28000313043594,
+          "p90": 99.2640033364296
+        },
+        "compact": {
+          "median": 98.30400347709656,
+          "p10": 97.28000313043594,
+          "p90": 98.30400347709656
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": -1.0879933834075928,
+          "p90": 1.023992896080017
+        },
+        "compact": {
+          "median": 0.0,
+          "p10": -1.024000346660614,
+          "p90": 1.024000346660614
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 98.36799651384354,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "dense": 97.37599641084671
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 99.2640033364296,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 99.23200309276581,
+            "dense_control": 97.28000313043594,
+            "compact": 97.4079966545105
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 99.32799637317657,
+            "compact": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 97.28000313043594,
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656,
+            "dense": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 97.28000313043594,
+            "dense": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656,
+            "compact": 99.20000284910202
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense": 97.34400361776352
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "compact": 99.32799637317657,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 97.28000313043594,
+            "dense_control": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 97.28000313043594,
+            "dense": 98.43199700117111,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 99.32799637317657,
+            "dense_control": 98.30400347709656,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 97.28000313043594,
+            "dense": 99.20000284910202
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 97.28000313043594,
+            "compact": 97.28000313043594,
+            "dense": 98.36799651384354
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "dense": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 98.30400347709656,
+            "dense_control": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 98.27200323343277,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "compact": 98.30400347709656,
+            "dense_control": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 98.30400347709656,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "compact": 98.30400347709656,
+            "dense_control": 98.2080027461052
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 97.28000313043594,
+            "dense": 98.30400347709656,
+            "dense_control": 98.24000298976898
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 98.4639972448349,
+            "dense": 98.30400347709656,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 99.32799637317657,
+            "dense": 97.28000313043594,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 97.28000313043594,
+            "dense": 98.2080027461052,
+            "dense_control": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 98.30400347709656,
+            "compact": 97.28000313043594,
+            "dense": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 97.28000313043594,
+            "compact": 98.30400347709656,
+            "dense_control": 98.30400347709656
+          }
+        }
+      ]
+    },
+    "long_plus_15": {
+      "lengths": [
+        3968,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "cta_dense": 190464,
+      "cta_compact": 12264,
+      "table_bytes": 4088,
+      "cpu_table_build_us": {
+        "median": 177.706,
+        "p10": 176.817,
+        "p90": 181.907
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 19,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 102.91199758648872,
+          "p10": 102.39999741315842,
+          "p90": 103.42399775981903
+        },
+        "dense_control": {
+          "median": 102.39999741315842,
+          "p10": 102.39999741315842,
+          "p90": 103.42399775981903
+        },
+        "compact": {
+          "median": 99.32799637317657,
+          "p10": 98.30400347709656,
+          "p90": 100.35199671983719
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": -1.024000346660614,
+          "p90": 1.024000346660614
+        },
+        "compact": {
+          "median": -3.072001039981842,
+          "p10": -5.119994282722473,
+          "p90": -2.048000693321228
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 102.39999741315842,
+            "compact": 99.32799637317657,
+            "dense": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 103.42399775981903,
+            "compact": 100.35199671983719,
+            "dense_control": 103.29599678516388
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 103.42399775981903,
+            "dense": 103.42399775981903
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 103.55199873447418,
+            "dense_control": 103.42399775981903,
+            "compact": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 102.39999741315842,
+            "dense": 104.44799810647964
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 104.38399761915207,
+            "dense_control": 102.39999741315842,
+            "compact": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 102.27199643850327,
+            "dense": 102.39999741315842,
+            "compact": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 99.32799637317657,
+            "dense": 102.39999741315842,
+            "dense_control": 103.42399775981903
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 103.42399775981903,
+            "compact": 99.32799637317657,
+            "dense_control": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 103.42399775981903,
+            "compact": 100.35199671983719,
+            "dense": 102.36799716949463
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 103.42399775981903,
+            "compact": 100.35199671983719,
+            "dense_control": 103.42399775981903
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 103.42399775981903,
+            "compact": 100.35199671983719,
+            "dense": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 103.42399775981903,
+            "compact": 100.35199671983719,
+            "dense_control": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 102.39999741315842,
+            "compact": 100.35199671983719,
+            "dense": 101.3759970664978
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 102.39999741315842,
+            "dense": 103.42399775981903
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 104.44799810647964,
+            "dense_control": 102.46399790048599,
+            "compact": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 102.39999741315842,
+            "dense": 103.42399775981903,
+            "compact": 100.35199671983719
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 102.39999741315842,
+            "dense_control": 103.45599800348282
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 99.32799637317657,
+            "dense": 102.39999741315842,
+            "dense_control": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 103.4879982471466,
+            "dense": 102.39999741315842,
+            "compact": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 102.39999741315842,
+            "compact": 99.32799637317657,
+            "dense": 103.42399775981903
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 103.42399775981903,
+            "compact": 100.35199671983719,
+            "dense_control": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 102.39999741315842,
+            "compact": 100.35199671983719,
+            "dense_control": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 102.36799716949463,
+            "compact": 99.32799637317657,
+            "dense": 102.30399668216705
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 103.42399775981903,
+            "compact": 101.3759970664978,
+            "dense": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 103.42399775981903,
+            "compact": 100.35199671983719,
+            "dense_control": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 103.35999727249146,
+            "dense": 102.39999741315842,
+            "compact": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 99.32799637317657,
+            "dense": 102.39999741315842,
+            "dense_control": 103.42399775981903
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 103.42399775981903,
+            "compact": 98.49599748849869,
+            "dense": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 103.42399775981903,
+            "compact": 99.45599734783173,
+            "dense_control": 102.39999741315842
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 103.39199751615524,
+            "dense": 103.42399775981903,
+            "compact": 99.32799637317657
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 102.39999741315842,
+            "dense_control": 102.39999741315842
+          }
+        }
+      ]
+    },
+    "long_plus_31": {
+      "lengths": [
+        3968,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "cta_dense": 380928,
+      "cta_compact": 12648,
+      "table_bytes": 4216,
+      "cpu_table_build_us": {
+        "median": 187.508,
+        "p10": 186.462,
+        "p90": 189.777
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 35,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 198.65599274635315,
+          "p10": 198.65599274635315,
+          "p90": 199.52000677585602
+        },
+        "dense_control": {
+          "median": 198.65599274635315,
+          "p10": 198.65599274635315,
+          "p90": 198.71999323368073
+        },
+        "compact": {
+          "median": 98.30400347709656,
+          "p10": 97.28000313043594,
+          "p90": 99.32799637317657
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": -0.8640140295028687,
+          "p90": 0.032007694244384766
+        },
+        "compact": {
+          "median": -100.35198926925659,
+          "p10": -101.3759896159172,
+          "p90": -99.42398965358734
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 198.65599274635315,
+            "compact": 98.30400347709656,
+            "dense_control": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "compact": 98.30400347709656,
+            "dense": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 198.65599274635315,
+            "dense": 199.68000054359436
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 198.65599274635315,
+            "dense_control": 198.65599274635315,
+            "compact": 98.36799651384354
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 104.44799810647964,
+            "dense": 198.65599274635315,
+            "dense_control": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "dense": 198.65599274635315,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "compact": 98.30400347709656,
+            "dense": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 198.65599274635315,
+            "compact": 97.28000313043594,
+            "dense_control": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 199.52000677585602,
+            "compact": 99.32799637317657,
+            "dense_control": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "compact": 98.30400347709656,
+            "dense": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 99.32799637317657,
+            "dense": 199.68000054359436,
+            "dense_control": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 199.61600005626678,
+            "dense": 198.65599274635315,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 104.44799810647964,
+            "dense": 198.65599274635315,
+            "dense_control": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "dense": 198.65599274635315,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 103.42399775981903,
+            "dense": 198.65599274635315,
+            "dense_control": 199.68000054359436
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "dense": 198.65599274635315,
+            "compact": 99.23200309276581
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 198.65599274635315,
+            "compact": 98.30400347709656,
+            "dense_control": 198.68800044059753
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "compact": 98.30400347709656,
+            "dense": 199.52000677585602
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 198.65599274635315,
+            "compact": 98.30400347709656,
+            "dense_control": 198.59200716018677
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "compact": 98.30400347709656,
+            "dense": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense": 198.65599274635315,
+            "dense_control": 198.71999323368073
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 199.5519995689392,
+            "dense": 199.68000054359436,
+            "compact": 98.30400347709656
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "compact": 98.2080027461052,
+            "dense": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 199.68000054359436,
+            "compact": 98.30400347709656,
+            "dense_control": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "compact": 98.30400347709656,
+            "dense": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 198.65599274635315,
+            "compact": 97.28000313043594,
+            "dense_control": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 198.65599274635315,
+            "compact": 98.30400347709656,
+            "dense_control": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 198.65599274635315,
+            "compact": 97.28000313043594,
+            "dense": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 98.30400347709656,
+            "dense_control": 198.65599274635315,
+            "dense": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 198.65599274635315,
+            "dense_control": 199.68000054359436,
+            "compact": 97.28000313043594
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 104.44799810647964,
+            "dense_control": 198.65599274635315,
+            "dense": 198.65599274635315
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 198.65599274635315,
+            "dense_control": 198.65599274635315,
+            "compact": 98.30400347709656
+          }
+        }
+      ]
+    },
+    "short_uniform": {
+      "lengths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "cta_dense": 768,
+      "cta_compact": 768,
+      "table_bytes": 256,
+      "cpu_table_build_us": {
+        "median": 23.322,
+        "p10": 22.18,
+        "p90": 24.723
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 35,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 5.96800004132092,
+          "p10": 5.119999870657921,
+          "p90": 6.144000217318535
+        },
+        "dense_control": {
+          "median": 5.600000033155084,
+          "p10": 5.119999870657921,
+          "p90": 6.144000217318535
+        },
+        "compact": {
+          "median": 6.144000217318535,
+          "p10": 5.119999870657921,
+          "p90": 6.144000217318535
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": -1.024000346660614,
+          "p90": 1.024000346660614
+        },
+        "compact": {
+          "median": 0.0,
+          "p10": -1.024000346660614,
+          "p90": 1.024000346660614
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 5.216000135987997,
+            "dense": 5.119999870657921,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "dense": 5.119999870657921,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "dense": 5.119999870657921,
+            "compact": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 5.119999870657921,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 5.119999870657921,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 6.0800001956522465
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 5.280000157654285,
+            "compact": 6.144000217318535,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 5.119999870657921,
+            "compact": 5.119999870657921,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.111999973654747,
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.016000173985958,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense": 5.119999870657921,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 5.119999870657921,
+            "dense": 5.119999870657921,
+            "compact": 5.216000135987997
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 5.119999870657921,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 5.247999913990498,
+            "dense": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 5.119999870657921,
+            "dense": 5.183999892324209,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense": 5.119999870657921,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 5.119999870657921,
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense_control": 5.216000135987997,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense": 5.119999870657921,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "dense": 5.119999870657921,
+            "compact": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 5.119999870657921,
+            "dense": 6.144000217318535,
+            "compact": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 5.119999870657921,
+            "dense": 5.95200015231967,
+            "dense_control": 5.98399993032217
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 5.119999870657921,
+            "compact": 5.119999870657921,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.047999951988459,
+            "compact": 5.98399993032217,
+            "dense": 5.98399993032217
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 5.119999870657921,
+            "dense": 5.119999870657921,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "dense": 5.183999892324209,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.016000173985958,
+            "compact": 6.144000217318535,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 5.119999870657921,
+            "compact": 5.119999870657921,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense_control": 5.119999870657921
+          }
+        }
+      ]
+    },
+    "boundary_7_8_9": {
+      "lengths": [
+        7,
+        8,
+        9,
+        1,
+        15,
+        16,
+        17
+      ],
+      "cta_dense": 504,
+      "cta_compact": 288,
+      "table_bytes": 96,
+      "cpu_table_build_us": {
+        "median": 12.341,
+        "p10": 12.107,
+        "p90": 12.791
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 10,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 6.144000217318535,
+          "p10": 6.144000217318535,
+          "p90": 6.144000217318535
+        },
+        "dense_control": {
+          "median": 6.144000217318535,
+          "p10": 6.144000217318535,
+          "p90": 6.144000217318535
+        },
+        "compact": {
+          "median": 6.144000217318535,
+          "p10": 6.144000217318535,
+          "p90": 6.304000038653612
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "compact": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.12800004333257675
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 7.168000098317862,
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 7.168000098317862,
+            "dense": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.207999773323536,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 7.168000098317862,
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 7.040000054985285,
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "dense_control": 6.175999995321035,
+            "compact": 6.207999773323536
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense_control": 7.040000054985285
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.175999995321035,
+            "dense": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 6.175999995321035,
+            "dense_control": 6.144000217318535,
+            "compact": 6.304000038653612
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 6.304000038653612,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense_control": 6.207999773323536
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 6.304000038653612,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 5.95200015231967,
+            "dense_control": 6.144000217318535
+          }
+        }
+      ]
+    },
+    "tiny_skew": {
+      "lengths": [
+        32,
+        1,
+        1,
+        1
+      ],
+      "cta_dense": 384,
+      "cta_compact": 168,
+      "table_bytes": 56,
+      "cpu_table_build_us": {
+        "median": 10.14,
+        "p10": 9.936,
+        "p90": 10.871
+      },
+      "input_strides": [
+        1,
+        8192
+      ],
+      "output_and_state_bitwise_equal": true,
+      "untouched_slots": 7,
+      "finite_full_output": true,
+      "output_guard_elements_each_end": 256,
+      "us": {
+        "dense": {
+          "median": 6.144000217318535,
+          "p10": 5.119999870657921,
+          "p90": 6.144000217318535
+        },
+        "dense_control": {
+          "median": 6.144000217318535,
+          "p10": 5.119999870657921,
+          "p90": 6.144000217318535
+        },
+        "compact": {
+          "median": 6.144000217318535,
+          "p10": 5.119999870657921,
+          "p90": 6.144000217318535
+        }
+      },
+      "paired_delta_us": {
+        "dense_control": {
+          "median": 0.0,
+          "p10": -1.024000346660614,
+          "p90": 1.024000346660614
+        },
+        "compact": {
+          "median": 0.0,
+          "p10": -1.024000346660614,
+          "p90": 1.024000346660614
+        }
+      },
+      "records": [
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 5.119999870657921,
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 5.119999870657921,
+            "dense_control": 6.144000217318535,
+            "dense": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 5.119999870657921,
+            "dense_control": 5.119999870657921,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 6.047999951988459,
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "dense": 5.119999870657921,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 5.119999870657921,
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "dense_control": 5.119999870657921,
+            "compact": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "dense_control": 6.144000217318535,
+            "compact": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense": 5.247999913990498,
+            "dense_control": 6.016000173985958
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 5.152000114321709,
+            "dense": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 5.119999870657921,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 5.247999913990498,
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 5.119999870657921,
+            "dense": 5.119999870657921,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535,
+            "dense_control": 5.247999913990498
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 5.152000114321709,
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense",
+            "dense_control"
+          ],
+          "us": {
+            "compact": 5.183999892324209,
+            "dense": 5.152000114321709,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "dense",
+            "compact"
+          ],
+          "us": {
+            "dense_control": 5.119999870657921,
+            "dense": 5.119999870657921,
+            "compact": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 5.183999892324209,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense_control": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 5.119999870657921,
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 6.016000173985958,
+            "dense_control": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "dense_control",
+            "dense"
+          ],
+          "us": {
+            "compact": 5.119999870657921,
+            "dense_control": 6.144000217318535,
+            "dense": 5.119999870657921
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "dense_control",
+            "compact"
+          ],
+          "us": {
+            "dense": 5.183999892324209,
+            "dense_control": 6.047999951988459,
+            "compact": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 5.119999870657921,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense_control",
+            "compact",
+            "dense"
+          ],
+          "us": {
+            "dense_control": 6.144000217318535,
+            "compact": 6.144000217318535,
+            "dense": 6.144000217318535
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "compact",
+            "dense_control"
+          ],
+          "us": {
+            "dense": 5.119999870657921,
+            "compact": 6.144000217318535,
+            "dense_control": 6.144000217318535
+          }
+        }
+      ]
+    }
+  }
+}

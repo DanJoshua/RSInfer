@@ -1,0 +1,50 @@
+{
+  "baseline": "after-dirb",
+  "upstream": "c7a1947ec1505d41db4ead4bdea0eaaf5e03757a",
+  "patch_sha256": "d82d848b075a587fa7219b54158d6b53bd8f0c859a72f9c39f4ea8e92adc2487",
+  "engine_files": {
+    "baseline": 319,
+    "candidate": 320
+  },
+  "tree_sha256": {
+    "baseline": "1e10e9ab0baf733e66ee934f4119b1efdd1dabd8cfc688f7d25eeff3345ef36b",
+    "candidate": "a0a90f0f802ad90a014d2c1ed510eda26fbc8d2111743dc0ced5049bd591a956"
+  },
+  "changed_files": [
+    "engine/executors/pytorch/unit.py",
+    "engine/kernels/reference/ops.py",
+    "engine/kernels/reference/unit.py",
+    "engine/kernels/triton/fla/chunk.py",
+    "engine/kernels/triton/kv_indices.py",
+    "engine/kernels/triton/ops.py",
+    "engine/layers/attn/paged.py",
+    "engine/layers/gdn/unit.py",
+    "engine/worker/staging.py"
+  ],
+  "drivers": {
+    "validation/bench_prefill_sync.py": "11abf25ec5acb5b68753899744d8eee5529ffd5f0935489104f92f5053897f79",
+    "mixed/run_mixed_qa.py": "7ecbd4624ac8daad00a8de8aee1dfcae07b44b9265b9f91e5ce8cd6ac055d272",
+    "validation/run_poisson.py": "dcce0bb7ac68d5282db4cc5be3753cfc72bb625be54f828b0f82b0bb6fb53b84",
+    "validation/analyze_poisson.py": "ba02742faa900545bdfb1bd4cb518b3be3cf9215a9a0b24f9c05aa6c1832e6ee",
+    "validation/summarize_scaling.py": "e531bdf5fcc0b519f8ea392f33fa8c0e0b6e1d89b446b02c109a31faa6af83f2",
+    "validation/prefill-sync/run_e2e.sh": "bcd0e20ed302de4d63358bc60e925da85712fe418a45b7771838399bae0f0d70",
+    "validation/prefill-sync/audit_launches.py": "f002183e37b1438db88302534484c27c2a47849ace80dd1f9bb5ce2ad0895369",
+    "validation/prefill-sync/check_hotapply.py": "13ac5b52454ce11ab0309df0ab27930ec71327a125f5597036ddc7ad66c745b7",
+    "validation/run_scaling.py": "229529ec15f4f8d577179ff07eeae1bfbe9de31fefb840d811ff748d182ce546",
+    "validation/prefill-sync/check_cpu_edges.py": "1d09bccb7a5dfc7a7cf8acb017cbd08172213b883da26983ba67ab5050cf9d29"
+  },
+  "tree_hash_method": "SHA-256 of json.dumps(relative_path_to_file_sha256, sort_keys=True).encode(); engine/ paths include their prefix, excluding __pycache__ and .pyc",
+  "e2e_runner_as_launched_sha256": "f09a7c5f377dfd8d77f417b8eb3a9f006fc4ef5153a12867e4cbdf8209443adb",
+  "e2e_runner_as_launched_note": "The distributed runner appends an invocation of audit_launches.py after measurement and analysis. The original bytes equal the distributed file without its last line. The audit was separately run on the measured launches.",
+  "result_sha256": {
+    "prefill-sync-micro-baseline.json": "6e2f1291a890c6d640d8ae10d0886ee6354e8173840fd354fafe1a12c4e41701",
+    "prefill-sync-micro-candidate.json": "1712046c7139ba423c273da287728aa798bf91815834fd7bdac5f81df6cf441e",
+    "prefill-sync-micro-summary.json": "78b3fe120ee0265eb530625b828307cbfdcfea9c92954a4a465e344ad58beb83",
+    "prefill-sync/qa.json": "bf3361c18cceae468d6cede4bee57f5e06be1eef9361a731a6bcad73dcdca825",
+    "prefill-sync/qa-summary.json": "30eef717f14c0dd4376daefc1d4c6fc77c913e817050b2b0b9989565752a24e7",
+    "prefill-sync/poisson-stress12.json": "dafb9880d1b2b32bac0a31a8ba4ee1ba78b75a01bacdc58ac33fee043b121f18",
+    "prefill-sync/poisson-summary.json": "186d9b48b65ae997c603d273a5b2e9bc9c7026b0dc117c40afc9b65039c10389",
+    "prefill-sync/launches.json": "281d3368bf3b3dc641ef6e12743c22a40c665aafba6d9b1883207e39be5f90aa",
+    "prefill-sync/hotapply.json": "3a063728f808445ec8bbdfce8b3d7f4958c43d6c5de0540202efcbe280477d0a"
+  }
+}

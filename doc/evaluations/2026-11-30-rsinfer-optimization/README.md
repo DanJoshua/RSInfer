@@ -1,8 +1,16 @@
-# RSInfer 调度与 Decode 优化实验
+# RSInfer 热更新、预填充与 Decode 优化实验
 
-2026-11-30。基于 [open-agent-infra/RSInfer](https://github.com/open-agent-infra/RSInfer) 的 `c7a1947ec1505d41db4ead4bdea0eaaf5e03757a`，验证 Qwen3.5-2B BF16 在单卡及四卡 RTX 4090 D 上的服务性能。完整结果、负面实验与适用边界见 [实验记录](EXPERIMENT-RECORDS.md)，简报见 [导师报告](ADVISOR-REPORT.md)。
+更新至 2026-12-01。实验基于上游提交 `c7a1947ec1505d41db4ead4bdea0eaaf5e03757a`，测量 Qwen3.5-2B BF16 在单卡及四卡 RTX 4090 D 上的服务性能。[导师报告](ADVISOR-REPORT.md) · [完整实验记录](EXPERIMENT-RECORDS.md) · [上游仓库](https://github.com/open-agent-infra/RSInfer)
 
-后续单卡持续负载实验与 decode 调度节奏修复另见 [实验计划](CAPACITY-PLAN.md)、[独立确认阶段结果](CAPACITY-RESULTS.md) 和 [阶段评估](CAPACITY-REVIEW.md)。以下历史结果与后续独立确认分开记录。
+## 最近三轮单卡实验
+
+| 方案 | 实测结果 | 复现材料 |
+| --- | --- | --- |
+| 控制面热更新 | 空闲配置切换时，服务端检查与规划中位数 2.733 s → 22.04 ms，完整 CLI 3.637 s → 0.886 s。已合入 fork。 | [计划](rsinfer-evaluation/4090d/CONTROL-APPLY-PLAN.md) · [结果与原始记录](rsinfer-evaluation/4090d/validation/CONTROL-APPLY-REPORT.md) |
+| 预填充与混合步去同步 | 固定轨迹的 12 请求/秒泊松实验中，4,300 个请求全部完成。短请求最长停顿 p95 134.80 → 112.62 ms，长请求首 token 延迟 p95 412.44 → 378.29 ms。已合入 fork。 | [计划](rsinfer-evaluation/4090d/PREFILL-MIXED-SYNC-PLAN.md) · [结果与原始记录](rsinfer-evaluation/4090d/validation/PREFILL-SYNC-REPORT.md) |
+| GDN 紧凑卷积网格 | 两个目标四行混合形状在独立复测中每层分别慢 0.26 和 0.13 µs，按预设门槛结束。fork 保留现有卷积网格。 | [计划](rsinfer-evaluation/4090d/GDN-CONV-BLOCK-TABLE-PLAN.md) · [初筛结果与原始记录](rsinfer-evaluation/4090d/validation/GDN-CONV-BLOCK-TABLE-REPORT.md) |
+
+控制面与预填充优化各自在历史 `after-dirb` 基线上独立测量。当前 fork 同时包含这两项与此前的 decode 调度修复，组合版本的端到端收益仍待实测。此前持续负载的反序确认见[实验计划](CAPACITY-PLAN.md)、[确认结果](CAPACITY-RESULTS.md)和[阶段评估](CAPACITY-REVIEW.md)。
 
 ## 代码改动
 
@@ -54,6 +62,8 @@ python3 "$V/analyze_capacity.py" \
 模型使用 `Qwen/Qwen3.5-2B`，修订 `15852e8c16360a2fea060d615a32b45270f8a8fc`；权重 SHA-256 为 `aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1`。模型权重、Python 环境和服务器运行目录不纳入 Git。
 
 ## 验证状态
+
+2026-12-01 发布组合版本在 CPU 环境通过 Pyright（452 个文件，零诊断）。默认收集 799 项测试，其中可在本机会话独立执行的 473 项全部通过。其余用例涉及本地套接字等运行条件，本机尝试全量执行时遇到 ZeroMQ 绑定失败。三轮实验的六份汇总从 fork 内原始数据复算，与归档逐字节一致。预填充优化的 **41/41** 项 GPU 回归来自实验时的独立候选版本，本次发布未在 GPU 上重测组合版本。
 
 后续修复已在依赖完整的单卡服务器完成全量默认测试 **790/790**、调度/契约 **115/115**、红绿回归、受控热更新和固定计划数值回放；静态检查有 **8 项旧代码也存在的 Triton 类型错误**，没有新增诊断。独立反序确认共 28,280 请求零失败。详细收益、质量波动与复现证据见 [后续结果](CAPACITY-RESULTS.md)和[评估](CAPACITY-REVIEW.md)。以下保留最初发布时的历史环境记录。
 

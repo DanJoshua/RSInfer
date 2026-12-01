@@ -1,0 +1,494 @@
+{
+  "run": "/root/autodl-tmp/rsinfer-ab/control-apply-20261130/results-final/r0-optimized-mh9eeik_/run",
+  "source_modules": 251,
+  "processes": [
+    "host-a/frontend/0",
+    "host-a/sched/0",
+    "host-a/worker/0"
+  ],
+  "scope": "Offline scratch snapshots; local RPC stubs; inclusive timings overlap, exclusive timings add.",
+  "warmup": {
+    "snapshot.materialize": {
+      "calls": 2,
+      "inclusive_s": 0.0005339831113815308,
+      "exclusive_s": 0.0005339831113815308
+    },
+    "tree.load_manifest": {
+      "calls": 88,
+      "inclusive_s": 0.016301830299198627,
+      "exclusive_s": 0.016301830299198627
+    },
+    "tree.scan_modules": {
+      "calls": 2,
+      "inclusive_s": 0.013499009422957897,
+      "exclusive_s": 0.013499009422957897
+    },
+    "manifest.read_tree": {
+      "calls": 1,
+      "inclusive_s": 0.024918179027736187,
+      "exclusive_s": 0.007062111981213093
+    },
+    "manifest.analyse_file": {
+      "calls": 251,
+      "inclusive_s": 1.984283541329205,
+      "exclusive_s": 1.984283541329205
+    },
+    "manifest.parse_all": {
+      "calls": 1,
+      "inclusive_s": 2.0183022590354085,
+      "exclusive_s": 0.03401871770620346
+    },
+    "manifest.entries": {
+      "calls": 1,
+      "inclusive_s": 2.420414239168167e-05,
+      "exclusive_s": 2.420414239168167e-05
+    },
+    "manifest.config": {
+      "calls": 1,
+      "inclusive_s": 0.00021318159997463226,
+      "exclusive_s": 0.00021318159997463226
+    },
+    "manifest.roles": {
+      "calls": 1,
+      "inclusive_s": 5.4960139095783234e-05,
+      "exclusive_s": 5.4960139095783234e-05
+    },
+    "manifest.imports": {
+      "calls": 1,
+      "inclusive_s": 0.0017909538000822067,
+      "exclusive_s": 0.0017909538000822067
+    },
+    "manifest.modules": {
+      "calls": 1,
+      "inclusive_s": 0.000317608006298542,
+      "exclusive_s": 0.000317608006298542
+    },
+    "manifest.natives": {
+      "calls": 1,
+      "inclusive_s": 0.0029541999101638794,
+      "exclusive_s": 0.0029541999101638794
+    },
+    "Checker.check": {
+      "calls": 1,
+      "inclusive_s": 2.049516356550157,
+      "exclusive_s": 0.0006207507103681564
+    },
+    "deps.read_tree": {
+      "calls": 1,
+      "inclusive_s": 0.016536914743483067,
+      "exclusive_s": 0.004592142067849636
+    },
+    "deps.derive_plan": {
+      "calls": 1,
+      "inclusive_s": 0.0005974201485514641,
+      "exclusive_s": 0.0005974201485514641
+    },
+    "deps.copy_result": {
+      "calls": 1,
+      "inclusive_s": 0.0016173003241419792,
+      "exclusive_s": 0.0016173003241419792
+    },
+    "Planner.plan": {
+      "calls": 1,
+      "inclusive_s": 0.019253402017056942,
+      "exclusive_s": 0.00028784386813640594
+    },
+    "check_and_plan": {
+      "calls": 1,
+      "inclusive_s": 2.0687836203724146,
+      "exclusive_s": 1.3861805200576782e-05
+    }
+  },
+  "measurements": [
+    {
+      "change_id": 11,
+      "original_planned_journal_s": 1.1181588172912598,
+      "instrumented": {
+        "blob.get": {
+          "calls": 319,
+          "inclusive_s": 0.010995627380907536,
+          "exclusive_s": 0.010995627380907536
+        },
+        "snapshot.write_bytes": {
+          "calls": 319,
+          "inclusive_s": 0.010947516188025475,
+          "exclusive_s": 0.010947516188025475
+        },
+        "snapshot.materialize": {
+          "calls": 3,
+          "inclusive_s": 0.03421337716281414,
+          "exclusive_s": 0.01227023359388113
+        },
+        "tree.load_manifest": {
+          "calls": 88,
+          "inclusive_s": 0.013259769417345524,
+          "exclusive_s": 0.013259769417345524
+        },
+        "tree.scan_modules": {
+          "calls": 2,
+          "inclusive_s": 0.010785107500851154,
+          "exclusive_s": 0.010785107500851154
+        },
+        "manifest.read_tree": {
+          "calls": 1,
+          "inclusive_s": 0.01678605005145073,
+          "exclusive_s": 0.0048004454001784325
+        },
+        "manifest.analyse_file": {
+          "calls": 1,
+          "inclusive_s": 0.002503202296793461,
+          "exclusive_s": 0.002503202296793461
+        },
+        "manifest.parse_all": {
+          "calls": 1,
+          "inclusive_s": 0.017690087668597698,
+          "exclusive_s": 0.015186885371804237
+        },
+        "manifest.entries": {
+          "calls": 1,
+          "inclusive_s": 1.936592161655426e-05,
+          "exclusive_s": 1.936592161655426e-05
+        },
+        "manifest.config": {
+          "calls": 1,
+          "inclusive_s": 0.00019428879022598267,
+          "exclusive_s": 0.00019428879022598267
+        },
+        "manifest.roles": {
+          "calls": 1,
+          "inclusive_s": 4.8551708459854126e-05,
+          "exclusive_s": 4.8551708459854126e-05
+        },
+        "manifest.imports": {
+          "calls": 1,
+          "inclusive_s": 0.001843346282839775,
+          "exclusive_s": 0.001843346282839775
+        },
+        "manifest.modules": {
+          "calls": 1,
+          "inclusive_s": 0.0003125108778476715,
+          "exclusive_s": 0.0003125108778476715
+        },
+        "manifest.natives": {
+          "calls": 1,
+          "inclusive_s": 0.0027954913675785065,
+          "exclusive_s": 0.0027954913675785065
+        },
+        "Checker.check": {
+          "calls": 1,
+          "inclusive_s": 0.07388034742325544,
+          "exclusive_s": 0.0003866860643029213
+        },
+        "deps.read_tree": {
+          "calls": 1,
+          "inclusive_s": 0.016681884415447712,
+          "exclusive_s": 0.004622612148523331
+        },
+        "deps.import_miss": {
+          "calls": 252,
+          "inclusive_s": 0.6800664514303207,
+          "exclusive_s": 0.6800664514303207
+        },
+        "deps.build_graph": {
+          "calls": 2,
+          "inclusive_s": 0.7206629263237119,
+          "exclusive_s": 0.04059647489339113
+        },
+        "deps.derive_plan": {
+          "calls": 1,
+          "inclusive_s": 0.7220142846927047,
+          "exclusive_s": 0.0013513583689928055
+        },
+        "deps.copy_result": {
+          "calls": 1,
+          "inclusive_s": 0.0017675859853625298,
+          "exclusive_s": 0.0017675859853625298
+        },
+        "Planner.plan": {
+          "calls": 1,
+          "inclusive_s": 0.7412825068458915,
+          "exclusive_s": 0.00040934327989816666
+        },
+        "check_and_plan": {
+          "calls": 1,
+          "inclusive_s": 0.8151736417785287,
+          "exclusive_s": 1.0787509381771088e-05
+        }
+      },
+      "planned_reloads": {
+        "host-a/frontend/0": [],
+        "host-a/sched/0": [
+          "policies.prefill_first"
+        ],
+        "host-a/worker/0": []
+      },
+      "journal_reloads": {
+        "host-a/frontend/0": [],
+        "host-a/sched/0": [
+          "policies.prefill_first"
+        ],
+        "host-a/worker/0": []
+      }
+    },
+    {
+      "change_id": 12,
+      "original_planned_journal_s": 0.18718814849853516,
+      "instrumented": {
+        "blob.get": {
+          "calls": 319,
+          "inclusive_s": 0.011939408257603645,
+          "exclusive_s": 0.011939408257603645
+        },
+        "snapshot.write_bytes": {
+          "calls": 319,
+          "inclusive_s": 0.011621777899563313,
+          "exclusive_s": 0.011621777899563313
+        },
+        "snapshot.materialize": {
+          "calls": 3,
+          "inclusive_s": 0.03680329956114292,
+          "exclusive_s": 0.013242113403975964
+        },
+        "tree.load_manifest": {
+          "calls": 88,
+          "inclusive_s": 0.01459469273686409,
+          "exclusive_s": 0.01459469273686409
+        },
+        "tree.scan_modules": {
+          "calls": 2,
+          "inclusive_s": 0.010937442071735859,
+          "exclusive_s": 0.010937442071735859
+        },
+        "manifest.read_tree": {
+          "calls": 1,
+          "inclusive_s": 0.01859223935753107,
+          "exclusive_s": 0.0052401358261704445
+        },
+        "manifest.analyse_file": {
+          "calls": 1,
+          "inclusive_s": 0.002547129988670349,
+          "exclusive_s": 0.002547129988670349
+        },
+        "manifest.parse_all": {
+          "calls": 1,
+          "inclusive_s": 0.018209781497716904,
+          "exclusive_s": 0.015662651509046555
+        },
+        "manifest.entries": {
+          "calls": 1,
+          "inclusive_s": 1.934356987476349e-05,
+          "exclusive_s": 1.934356987476349e-05
+        },
+        "manifest.config": {
+          "calls": 1,
+          "inclusive_s": 0.00022392161190509796,
+          "exclusive_s": 0.00022392161190509796
+        },
+        "manifest.roles": {
+          "calls": 1,
+          "inclusive_s": 5.290098488330841e-05,
+          "exclusive_s": 5.290098488330841e-05
+        },
+        "manifest.imports": {
+          "calls": 1,
+          "inclusive_s": 0.0019227396696805954,
+          "exclusive_s": 0.0019227396696805954
+        },
+        "manifest.modules": {
+          "calls": 1,
+          "inclusive_s": 0.0003101751208305359,
+          "exclusive_s": 0.0003101751208305359
+        },
+        "manifest.natives": {
+          "calls": 1,
+          "inclusive_s": 0.002848230302333832,
+          "exclusive_s": 0.002848230302333832
+        },
+        "Checker.check": {
+          "calls": 1,
+          "inclusive_s": 0.07901850901544094,
+          "exclusive_s": 0.00045735202729701996
+        },
+        "deps.read_tree": {
+          "calls": 1,
+          "inclusive_s": 0.0168059803545475,
+          "exclusive_s": 0.004625949077308178
+        },
+        "deps.import_miss": {
+          "calls": 1,
+          "inclusive_s": 1.692492514848709e-05,
+          "exclusive_s": 1.692492514848709e-05
+        },
+        "deps.build_graph": {
+          "calls": 2,
+          "inclusive_s": 0.030424841679632664,
+          "exclusive_s": 0.030407916754484177
+        },
+        "deps.derive_plan": {
+          "calls": 1,
+          "inclusive_s": 0.03173873294144869,
+          "exclusive_s": 0.0013138912618160248
+        },
+        "deps.copy_result": {
+          "calls": 1,
+          "inclusive_s": 0.0018048454076051712,
+          "exclusive_s": 0.0018048454076051712
+        },
+        "Planner.plan": {
+          "calls": 1,
+          "inclusive_s": 0.05120569095015526,
+          "exclusive_s": 0.00043465755879879
+        },
+        "check_and_plan": {
+          "calls": 1,
+          "inclusive_s": 0.13023399002850056,
+          "exclusive_s": 9.79006290435791e-06
+        }
+      },
+      "planned_reloads": {
+        "host-a/frontend/0": [],
+        "host-a/sched/0": [
+          "policies.prefill_first"
+        ],
+        "host-a/worker/0": []
+      },
+      "journal_reloads": {
+        "host-a/frontend/0": [],
+        "host-a/sched/0": [
+          "policies.prefill_first"
+        ],
+        "host-a/worker/0": []
+      }
+    },
+    {
+      "change_id": 13,
+      "original_planned_journal_s": 0.1902909278869629,
+      "instrumented": {
+        "blob.get": {
+          "calls": 319,
+          "inclusive_s": 0.010546517558395863,
+          "exclusive_s": 0.010546517558395863
+        },
+        "snapshot.write_bytes": {
+          "calls": 319,
+          "inclusive_s": 0.010644967667758465,
+          "exclusive_s": 0.010644967667758465
+        },
+        "snapshot.materialize": {
+          "calls": 3,
+          "inclusive_s": 0.03288512770086527,
+          "exclusive_s": 0.011693642474710941
+        },
+        "tree.load_manifest": {
+          "calls": 88,
+          "inclusive_s": 0.019865010865032673,
+          "exclusive_s": 0.019865010865032673
+        },
+        "tree.scan_modules": {
+          "calls": 2,
+          "inclusive_s": 0.010797370225191116,
+          "exclusive_s": 0.010797370225191116
+        },
+        "manifest.read_tree": {
+          "calls": 1,
+          "inclusive_s": 0.016946273855865,
+          "exclusive_s": 0.004814827814698219
+        },
+        "manifest.analyse_file": {
+          "calls": 1,
+          "inclusive_s": 0.0036553721874952316,
+          "exclusive_s": 0.0036553721874952316
+        },
+        "manifest.parse_all": {
+          "calls": 1,
+          "inclusive_s": 0.020214357413351536,
+          "exclusive_s": 0.016558985225856304
+        },
+        "manifest.entries": {
+          "calls": 1,
+          "inclusive_s": 2.1748244762420654e-05,
+          "exclusive_s": 2.1748244762420654e-05
+        },
+        "manifest.config": {
+          "calls": 1,
+          "inclusive_s": 0.00024170707911252975,
+          "exclusive_s": 0.00024170707911252975
+        },
+        "manifest.roles": {
+          "calls": 1,
+          "inclusive_s": 5.855876952409744e-05,
+          "exclusive_s": 5.855876952409744e-05
+        },
+        "manifest.imports": {
+          "calls": 1,
+          "inclusive_s": 0.0021959980949759483,
+          "exclusive_s": 0.0021959980949759483
+        },
+        "manifest.modules": {
+          "calls": 1,
+          "inclusive_s": 0.00040434859693050385,
+          "exclusive_s": 0.00040434859693050385
+        },
+        "manifest.natives": {
+          "calls": 1,
+          "inclusive_s": 0.003228878602385521,
+          "exclusive_s": 0.003228878602385521
+        },
+        "Checker.check": {
+          "calls": 1,
+          "inclusive_s": 0.07625806145370007,
+          "exclusive_s": 0.0005100173875689507
+        },
+        "deps.read_tree": {
+          "calls": 1,
+          "inclusive_s": 0.023299536667764187,
+          "exclusive_s": 0.00476860161870718
+        },
+        "deps.import_miss": {
+          "calls": 1,
+          "inclusive_s": 1.7442740499973297e-05,
+          "exclusive_s": 1.7442740499973297e-05
+        },
+        "deps.build_graph": {
+          "calls": 2,
+          "inclusive_s": 0.03006645943969488,
+          "exclusive_s": 0.030049016699194908
+        },
+        "deps.derive_plan": {
+          "calls": 1,
+          "inclusive_s": 0.03129251953214407,
+          "exclusive_s": 0.0012260600924491882
+        },
+        "deps.copy_result": {
+          "calls": 1,
+          "inclusive_s": 0.0017593586817383766,
+          "exclusive_s": 0.0017593586817383766
+        },
+        "Planner.plan": {
+          "calls": 1,
+          "inclusive_s": 0.0572285708039999,
+          "exclusive_s": 0.0004282016307115555
+        },
+        "check_and_plan": {
+          "calls": 1,
+          "inclusive_s": 0.13349739275872707,
+          "exclusive_s": 1.0760501027107239e-05
+        }
+      },
+      "planned_reloads": {
+        "host-a/frontend/0": [],
+        "host-a/sched/0": [
+          "policies.prefill_first"
+        ],
+        "host-a/worker/0": []
+      },
+      "journal_reloads": {
+        "host-a/frontend/0": [],
+        "host-a/sched/0": [
+          "policies.prefill_first"
+        ],
+        "host-a/worker/0": []
+      }
+    }
+  ]
+}

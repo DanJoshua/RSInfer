@@ -1,0 +1,656 @@
+diff --git a/engine/executors/pytorch/unit.py b/engine/executors/pytorch/unit.py
+index c9a00cd..bec37dc 100644
+--- a/engine/executors/pytorch/unit.py
++++ b/engine/executors/pytorch/unit.py
+@@ -29,6 +29,7 @@ from __future__ import annotations
+ import time
+ from collections.abc import Callable
+ from dataclasses import dataclass
++from itertools import accumulate
+ from typing import Any
+ 
+ import torch
+@@ -38,6 +39,7 @@ from core.contracts.plan import Plan, PlanKey, PlanService
+ from core.contracts.records import BatchPlan, Capacity, Resync, RowDelta, Sampled, StateOps, StepStats
+ from executors.pytorch.spec import Speculative, spec_draft_tokens
+ from platforms.base import StaleGraph
++from worker.staging import PinnedUpload
+ 
+ 
+ def on_device(values: torch.Tensor, device: torch.device) -> torch.Tensor:
+@@ -172,7 +174,8 @@ class PyTorchExecutor:
+         """``0 .. n - 1`` on the device, as long as the largest decode step so far."""
+         self._dec_h2d_pin: torch.Tensor | None = None
+         self._dec_h2d_dev: torch.Tensor | None = None
+-        self._pref_tok_pin: torch.Tensor | None = None
++        self._pref_tokens = PinnedUpload()
++        self._pref_rows = PinnedUpload()
+         self._d2h_ring: torch.Tensor | None = None
+         self._event_ring: list[torch.cuda.Event] = []
+         self._event_cursor = 0
+@@ -274,7 +277,7 @@ class PyTorchExecutor:
+         self._copies(state, "before")
+ 
+         rows_dev_cached: torch.Tensor | None = None
+-        end_dev: torch.Tensor | None = None
++        prefill_last: torch.Tensor | None = None
+         if plan.phase == "decode" and not len(plan.tokens) and all(n == 1 for n in num_tokens) and all(from_prev):
+             if device.type == "cuda":
+                 n_rows = len(rows)
+@@ -296,15 +299,8 @@ class PyTorchExecutor:
+             n_tok = len(plan.tokens)
+             if n_tok == 0:
+                 given = torch.empty(0, dtype=torch.int64, device=device)
+-            elif device.type == "cuda" and n_tok <= 65536:
+-                if self._pref_tok_pin is None or self._pref_tok_pin.shape[1] < n_tok:
+-                    self._pref_tok_pin = torch.empty((4, max(n_tok, 65536)), dtype=torch.int64, pin_memory=True)
+-                pin_tok = self._pref_tok_pin[epoch & 3][:n_tok]
+-                mv = memoryview(plan.tokens.data)
+-                pin_tok.copy_(torch.frombuffer(mv if not mv.readonly else bytearray(mv), dtype=torch.int64))
+-                given = pin_tok.to(device, non_blocking=True)
+             else:
+-                given = on_device(torch.frombuffer(bytearray(plan.tokens.data), dtype=torch.int64), device)
++                given = self._pref_tokens.upload(torch.frombuffer(bytearray(plan.tokens.data), dtype=torch.int64), device)
+             if not any(from_prev):
+                 input_ids = given
+             else:
+@@ -317,16 +313,23 @@ class PyTorchExecutor:
+                         parts.append(given[offset:offset + n])
+                         offset += n
+                 input_ids = torch.cat(parts)
+-            if device.type == "cuda" and len(rows) == 1:
+-                pos = torch.arange(positions[0], positions[0] + num_tokens[0], dtype=torch.int64, device=device)
+-            elif device.type == "cuda":
+-                nt_p0 = on_device(torch.tensor([num_tokens, positions], dtype=torch.int64), device)
+-                nt_dev, p0_dev = nt_p0[0], nt_p0[1]
+-                total_tok = sum(num_tokens)
+-                end_dev = torch.cumsum(nt_dev, 0)
+-                base_dev = end_dev - nt_dev
+-                seq_dev = torch.repeat_interleave(torch.arange(len(rows), device=device), nt_dev, output_size=total_tok)
+-                pos = p0_dev[seq_dev] + torch.arange(total_tok, dtype=torch.int64, device=device) - base_dev[seq_dev]
++            if device.type == "cuda":
++                # Upload row metadata together, including just the rows that will emit a sample.
++                nrows = len(rows)
++                selected = range(nrows) if sample_at is None else sample_at
++                ends = list(accumulate(num_tokens))
++                host = torch.tensor([*num_tokens, *positions, *(ends[i] - 1 for i in selected),
++                                     *(rows[i] + 1 for i in selected)], dtype=torch.int64)
++                packed = self._pref_rows.upload(host, device)
++                prefill_last = packed[2 * nrows:2 * nrows + len(selected)]
++                rows_dev_cached = packed[2 * nrows + len(selected):]
++                if nrows == 1:
++                    pos = torch.arange(positions[0], positions[0] + num_tokens[0], dtype=torch.int64, device=device)
++                else:
++                    counts_dev = packed[:nrows]
++                    starts = torch.cumsum(counts_dev, 0) - counts_dev
++                    seq = torch.repeat_interleave(torch.arange(nrows, device=device), counts_dev, output_size=ends[-1])
++                    pos = packed[nrows:2 * nrows][seq] + torch.arange(ends[-1], device=device) - starts[seq]
+             else:
+                 pos = on_device(torch.cat([torch.arange(p, p + n) for p, n in zip(positions, num_tokens, strict=True)]),
+                                 device)
+@@ -335,10 +338,8 @@ class PyTorchExecutor:
+                 self.row_index = torch.arange(max(len(rows), int(getattr(self.batch, "max_rows", len(rows)))),
+                                               device=device)
+             last_index = self.row_index[:len(rows)]
+-        elif device.type == "cuda" and len(rows) == 1 and sample_at is None:
+-            last_index = torch.full((1,), num_tokens[0] - 1, dtype=torch.int64, device=device)
+-        elif end_dev is not None and sample_at is None:
+-            last_index = end_dev - 1
++        elif prefill_last is not None:
++            last_index = prefill_last
+         else:
+             last = torch.cumsum(torch.tensor(num_tokens), dim=0) - 1
+             if sample_at is not None:
+@@ -365,7 +366,7 @@ class PyTorchExecutor:
+             sample_pos = pos if plan.phase == "decode" else pos[last_index]
+             if sample_rows:
+                 next_token_ids = self.sampler.sample(logits, self.batch.sampling(sample_rows), sample_pos)
+-                if sample_at is None and rows_dev_cached is not None and hasattr(self.batch, "record_dev"):
++                if rows_dev_cached is not None and hasattr(self.batch, "record_dev"):
+                     self.batch.record_dev(sample_rows, rows_dev_cached, next_token_ids)
+                 else:
+                     self.batch.record(sample_rows, next_token_ids)
+diff --git a/engine/kernels/reference/ops.py b/engine/kernels/reference/ops.py
+index 842ec4b..d94cf23 100644
+--- a/engine/kernels/reference/ops.py
++++ b/engine/kernels/reference/ops.py
+@@ -221,11 +221,11 @@ def kv_store(k_cache: torch.Tensor, v_cache: torch.Tensor, loc: torch.Tensor, ca
+ 
+ def create_flashinfer_kv_indices(req_to_token: torch.Tensor, req_pool_indices: torch.Tensor,
+                                  page_kernel_lens: torch.Tensor, kv_indptr: torch.Tensor, kv_indices: torch.Tensor,
+-                                 out_cache_loc: torch.Tensor | None = None) -> None:
++                                 out_cache_loc: torch.Tensor | None = None, qo_indptr: torch.Tensor | None = None) -> None:
+     """``attn.kv_indices@1``: what ``create_flashinfer_kv_indices_triton`` writes
+     (kernels/ops/attention/kv_indices.py): row ``r``'s first ``page_kernel_lens[r]`` slots of
+     ``req_to_token[req_pool_indices[r]]`` at ``kv_indices[kv_indptr[r]:]``; with ``out_cache_loc``,
+-    also row ``r``'s last slot at ``out_cache_loc[r]`` (where a decode step stores). Reads nothing
++    also the slots of its query suffix (a single last slot when ``qo_indptr`` is omitted). Reads nothing
+     on the host: ``kv_indices`` past ``kv_indptr[rows]`` keeps what it held."""
+     rows = req_pool_indices.numel()
+     if not rows:
+@@ -236,8 +236,18 @@ def create_flashinfer_kv_indices(req_to_token: torch.Tensor, req_pool_indices: t
+     row = torch.searchsorted(starts[1:], j, right=True).clamp_(max=rows - 1)
+     slots = req_to_token[req_pool_indices[row], (j - starts[row]).clamp_(0, width - 1)]
+     kv_indices.copy_(torch.where(j < starts[rows], slots.to(kv_indices.dtype), kv_indices))
+-    if out_cache_loc is not None:
++    if out_cache_loc is not None and qo_indptr is None:
+         out_cache_loc.copy_(req_to_token[req_pool_indices, page_kernel_lens.long() - 1])
++    elif out_cache_loc is not None and qo_indptr is not None:
++        q = torch.arange(out_cache_loc.numel(), device=out_cache_loc.device)
++        ends = qo_indptr[1:rows + 1].long()
++        lane = torch.searchsorted(ends, q, right=True).clamp_(max=rows - 1)
++        pos = page_kernel_lens[lane] - ends[lane] + q
++        slots = req_to_token[req_pool_indices[lane], pos.clamp_(0, width - 1)]
++        out_cache_loc.copy_(torch.where(q < ends[-1], slots, out_cache_loc))
++
++
++setattr(create_flashinfer_kv_indices, "supports_qo_indptr", True)
+ 
+ 
+ def attention_extend(query: torch.Tensor, output: torch.Tensor, k_cache: torch.Tensor, v_cache: torch.Tensor,
+@@ -564,7 +574,9 @@ def torch_recurrent_gated_delta_rule(query: torch.Tensor, key: torch.Tensor, val
+ 
+ def chunk_gated_delta_rule(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, g: torch.Tensor, beta: torch.Tensor,
+                            initial_state: torch.Tensor, initial_state_indices: torch.Tensor, cu_seqlens: torch.Tensor,
+-                           use_qk_l2norm_in_kernel: bool = True) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
++                           use_qk_l2norm_in_kernel: bool = True, *, chunk_indices: torch.Tensor | None = None,
++                           chunk_offsets: torch.Tensor | None = None, o_chunk_indices: torch.Tensor | None = None
++                           ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+     """``gdn.chunk_delta_rule@1``, the prefill rule ``TritonGDNKernel.extend`` calls:
+     ``chunk_gated_delta_rule_update`` of the CPU test, on the pool ``initial_state``
+     ``[slots, HV, V, K]`` at ``initial_state_indices``, updated in place. ``q``, ``k``
+diff --git a/engine/kernels/reference/unit.py b/engine/kernels/reference/unit.py
+index 14116ca..f4feef3 100644
+--- a/engine/kernels/reference/unit.py
++++ b/engine/kernels/reference/unit.py
+@@ -33,7 +33,8 @@ DEFINITIONS: tuple[tuple[str, str, KernelFn, Tolerance, bool], ...] = (
+     ("embed.lookup@1", "embedding rows by token id", ops.embedding, Tolerance(), True),
+     ("kv.store@1", "set_kv_buffer: keys and values at their token slots", ops.kv_store, Tolerance(), True),
+     ("attn.kv_indices@1", "each row's token slots as one list (create_flashinfer_kv_indices_triton), and "
+-     "optionally each row's last slot", ops.create_flashinfer_kv_indices, Tolerance(), True),
++     "optionally the query suffix slots (last slot by default, supports_qo_indptr for extend)",
++     ops.create_flashinfer_kv_indices, Tolerance(), True),
+     ("attn.extend@1", "causal attention of each sequence's new tokens over req_to_token", ops.attention_extend,
+      LOOSE, True),
+     ("attn.decode@1", "attention of one token per sequence over req_to_token", ops.attention_decode, LOOSE, True),
+diff --git a/engine/kernels/triton/fla/chunk.py b/engine/kernels/triton/fla/chunk.py
+index d070d1d..50835ab 100644
+--- a/engine/kernels/triton/fla/chunk.py
++++ b/engine/kernels/triton/fla/chunk.py
+@@ -98,6 +98,7 @@ class ChunkGatedDeltaRuleFunction(torch.autograd.Function):
+         inplace_update: bool = True,
+         chunk_indices: Optional[torch.LongTensor] = None,
+         chunk_offsets: Optional[torch.LongTensor] = None,
++        o_chunk_indices: Optional[torch.LongTensor] = None,
+     ):
+         q_orig = q
+         k_orig = k
+@@ -108,7 +109,8 @@ class ChunkGatedDeltaRuleFunction(torch.autograd.Function):
+ 
+         # Caller-built tables (CUDA-graph capture) also serve chunk_fwd_o; without
+         # them chunk_fwd_o derives its own for its token-count dependent chunk size.
+-        o_chunk_indices = chunk_indices
++        if o_chunk_indices is None:
++            o_chunk_indices = chunk_indices
+         if chunk_indices is None and cu_seqlens is not None:
+             chunk_indices = prepare_chunk_indices(cu_seqlens, CHUNK_SIZE)
+         g, o, A, w, h, v_new = chunk_gated_delta_rule_fwd(
+@@ -145,6 +147,7 @@ def chunk_gated_delta_rule(
+     inplace_update: bool = True,
+     chunk_indices: Optional[torch.LongTensor] = None,
+     chunk_offsets: Optional[torch.LongTensor] = None,
++    o_chunk_indices: Optional[torch.LongTensor] = None,
+ ):
+     r"""
+     Args:
+@@ -261,5 +264,6 @@ def chunk_gated_delta_rule(
+         inplace_update,
+         chunk_indices,
+         chunk_offsets,
++        o_chunk_indices,
+     )
+     return o, None, h
+diff --git a/engine/kernels/triton/kv_indices.py b/engine/kernels/triton/kv_indices.py
+index 43a5422..d1ba4dd 100644
+--- a/engine/kernels/triton/kv_indices.py
++++ b/engine/kernels/triton/kv_indices.py
+@@ -19,6 +19,7 @@ def create_flashinfer_kv_indices_triton(
+     kv_indices_ptr,
+     req_to_token_ptr_stride,
+     out_cache_loc_ptr=None,
++    qo_indptr=None,
+ ):
+     BLOCK_SIZE: tl.constexpr = 512
+     pid = tl.program_id(axis=0)
+@@ -33,6 +34,10 @@ def create_flashinfer_kv_indices_triton(
+         kv_start = tl.load(kv_start_idx + pid).to(tl.int32)
+         kv_end = kv_start
+     kv_end += tl.load(page_kernel_lens_ptr + pid).to(tl.int32)
++    if qo_indptr is not None:
++        qo_start = tl.load(qo_indptr + pid)
++        qo_len = tl.load(qo_indptr + pid + 1) - qo_start
++        prefix = kv_end - kv_start - qo_len
+ 
+     num_loop = tl.cdiv(kv_end - kv_start, BLOCK_SIZE)
+     for i in range(0, num_loop):
+@@ -41,6 +46,8 @@ def create_flashinfer_kv_indices_triton(
+         mask = offset < kv_end - kv_start
+         data = tl.load(req_to_token_ptr + req_pool_index * req_to_token_ptr_stride + kv_start + offset, mask=mask)
+         tl.store(kv_indices_ptr + kv_indices_offset + offset, data, mask=mask)
+-    if out_cache_loc_ptr is not None:
++        if out_cache_loc_ptr is not None and qo_indptr is not None:
++            tl.store(out_cache_loc_ptr + qo_start + (offset - prefix), data, mask=mask & (offset >= prefix))
++    if out_cache_loc_ptr is not None and qo_indptr is None:
+         last = tl.load(req_to_token_ptr + req_pool_index * req_to_token_ptr_stride + kv_end - 1)
+         tl.store(out_cache_loc_ptr + pid, last)
+diff --git a/engine/kernels/triton/ops.py b/engine/kernels/triton/ops.py
+index 881507b..f3da8de 100644
+--- a/engine/kernels/triton/ops.py
++++ b/engine/kernels/triton/ops.py
+@@ -72,12 +72,19 @@ def fused_gdn_gating(A_log: torch.Tensor, a: torch.Tensor, b: torch.Tensor,
+ 
+ def chunk_gated_delta_rule(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, g: torch.Tensor, beta: torch.Tensor,
+                            initial_state: torch.Tensor, initial_state_indices: torch.Tensor,
+-                           cu_seqlens: torch.Tensor) -> tuple[torch.Tensor, None, Any]:
++                           cu_seqlens: torch.Tensor, chunk_indices: torch.Tensor | None = None,
++                           chunk_offsets: torch.Tensor | None = None, o_chunk_indices: torch.Tensor | None = None
++                           ) -> tuple[torch.Tensor, None, Any]:
+     """``gdn.chunk_delta_rule@1``: ``TritonGDNKernel.extend``. Not for fp32 activations (the
+     kernel refuses them)."""
+     return _chunk_gated_delta_rule(q=q, k=k, v=v, g=g, beta=beta, initial_state=initial_state,
+                                    cu_seqlens=cu_seqlens, head_first=False, use_qk_l2norm_in_kernel=True,
+-                                   initial_state_indices=initial_state_indices, inplace_update=True)
++                                   initial_state_indices=initial_state_indices, inplace_update=True,
++                                   chunk_indices=chunk_indices, chunk_offsets=chunk_offsets,
++                                   o_chunk_indices=o_chunk_indices)
++
++
++setattr(chunk_gated_delta_rule, "supports_chunk_tables", True)
+ 
+ 
+ def fused_recurrent_gated_delta_rule_packed_decode(mixed_qkv: torch.Tensor, a: torch.Tensor, b: torch.Tensor,
+@@ -121,14 +128,17 @@ def fused_sigmoid_mul(attn_output: torch.Tensor, gate: torch.Tensor) -> torch.Te
+ 
+ def create_flashinfer_kv_indices(req_to_token: torch.Tensor, req_pool_indices: torch.Tensor,
+                                  page_kernel_lens: torch.Tensor, kv_indptr: torch.Tensor, kv_indices: torch.Tensor,
+-                                 out_cache_loc: torch.Tensor | None = None) -> None:
++                                 out_cache_loc: torch.Tensor | None = None, qo_indptr: torch.Tensor | None = None) -> None:
+     """``attn.kv_indices@1``: ``create_flashinfer_kv_indices_triton[(rows,)]``, as
+     ``FlashInferIndicesUpdaterDecode.call_begin_forward`` launches it, one program per row; with
+-    ``out_cache_loc``, the same programs write each row's last slot."""
++    ``out_cache_loc``, the same programs write each row's query suffix (one last slot by default)."""
+     rows = req_pool_indices.numel()
+     if rows:
+         _create_flashinfer_kv_indices[(rows,)](req_to_token, req_pool_indices, page_kernel_lens, kv_indptr, None,
+-                                               kv_indices, req_to_token.stride(0), out_cache_loc)
++                                               kv_indices, req_to_token.stride(0), out_cache_loc, qo_indptr)
++
++
++setattr(create_flashinfer_kv_indices, "supports_qo_indptr", True)
+ 
+ 
+ def track_states(conv: torch.Tensor, temporal: torch.Tensor, cache_indices: torch.Tensor, mask: torch.Tensor,
+diff --git a/engine/layers/attn/paged.py b/engine/layers/attn/paged.py
+index 14a90b4..7acdf3c 100644
+--- a/engine/layers/attn/paged.py
++++ b/engine/layers/attn/paged.py
+@@ -23,6 +23,7 @@ from __future__ import annotations
+ 
+ from array import array
+ from dataclasses import dataclass
++from itertools import accumulate
+ from types import MappingProxyType
+ from typing import Any
+ 
+@@ -31,6 +32,7 @@ import torch
+ from core.contracts.plan import GRAPH, PersistentBatch, PlanKey
+ from core.contracts.records import BatchPlan
+ from layers.solutions import Kernels
++from worker.staging import PinnedUpload
+ 
+ DEFINITIONS = MappingProxyType({"prefill": "attn.paged_extend@1", "decode": "attn.paged_decode@1"})
+ KV_INDICES = "attn.kv_indices@1"
+@@ -93,6 +95,8 @@ class PagedAttnBackend:
+         self._stage_i64: torch.Tensor | None = None
+         self._stage_indptr: torch.Tensor | None = None
+         self._stage_cursor = 0
++        self._rows_and_lengths = PinnedUpload()
++        self._indptrs = PinnedUpload()
+ 
+     def release_graphs(self) -> None:
+         self.graph_metadata.clear()
+@@ -166,19 +170,29 @@ class PagedAttnBackend:
+             extend = [int(n) for n in plan.num_tokens.values()]
+             lengths = [p + n for p, n in zip(prefix, extend, strict=True)]
+             table = "decode" if decode else "prefill"
+-            req_pool_indices = on_device(torch.tensor(rows, dtype=torch.int64), device)
+-            kv_indptr_cpu = indptr_of(lengths)
+-            kv_indptr = on_device(kv_indptr_cpu, device)
+-            kv_indices = torch.empty(int(kv_indptr_cpu[-1]), dtype=torch.int32, device=device)
++            row_data = torch.tensor([rows, lengths], dtype=torch.int64)
++            req_pool_indices, seq_lens = self._rows_and_lengths.upload(row_data, device).unbind()
++            # FlashInfer plans from these per-step host values. Upload a separate packed copy
++            # for the layout kernel, so later planning cannot race reuse of the upload slot.
++            ptrs = torch.tensor([list(accumulate(lengths, initial=0)), list(accumulate(extend, initial=0))],
++                                dtype=torch.int32)
++            kv_indptr_cpu, qo_indptr_cpu = ptrs.unbind()
++            kv_indptr, qo_indptr = self._indptrs.upload(ptrs, device).unbind()
++            kv_indices = torch.empty(sum(lengths), dtype=torch.int32, device=device)
++            layout = self.kernels(table, KV_INDICES)
+             one_each = all(n == 1 for n in extend)
+-            out_cache_loc = torch.empty(len(rows), dtype=torch.int64, device=device) if one_each else None
+-            self.kernels(table, KV_INDICES)(req_to_token, req_pool_indices,
+-                                            on_device(torch.tensor(lengths, dtype=torch.int64), device), kv_indptr,
+-                                            kv_indices, out_cache_loc)
+-            if out_cache_loc is None:
++            if one_each:
++                out_cache_loc = torch.empty(len(rows), dtype=torch.int64, device=device)
++                layout(req_to_token, req_pool_indices, seq_lens, kv_indptr, kv_indices, out_cache_loc)
++            elif getattr(layout, "supports_qo_indptr", False):
++                out_cache_loc = torch.empty(sum(extend), dtype=torch.int64, device=device)
++                layout(req_to_token, req_pool_indices, seq_lens, kv_indptr, kv_indices, out_cache_loc, qo_indptr)
++            else:
++                # Custom solutions of the original six-argument definition.
++                layout(req_to_token, req_pool_indices, seq_lens, kv_indptr, kv_indices, None)
+                 out_cache_loc = torch.cat([req_to_token[r, p:p + n]
+                                            for r, p, n in zip(rows, prefix, extend, strict=True)]).to(torch.int64)
+-            m = Metadata(table, 0, indptr_of(extend), kv_indptr_cpu, kv_indptr, kv_indices, out_cache_loc)
++            m = Metadata(table, 0, qo_indptr_cpu, kv_indptr_cpu, kv_indptr, kv_indices, out_cache_loc)
+         m.planned = False
+         self.forward_metadata = m
+         made = self.operator(m)
+diff --git a/engine/layers/gdn/unit.py b/engine/layers/gdn/unit.py
+index a436e64..a6d1a4d 100644
+--- a/engine/layers/gdn/unit.py
++++ b/engine/layers/gdn/unit.py
+@@ -29,6 +29,7 @@ from __future__ import annotations
+ 
+ from collections.abc import Mapping, Sequence
+ from dataclasses import dataclass
++from itertools import accumulate
+ from typing import TYPE_CHECKING, Any
+ 
+ import torch
+@@ -37,6 +38,7 @@ from core.contracts.plan import GRAPH, GDNBackend, PersistentBatch, PlanKey
+ from core.contracts.records import BatchPlan
+ from core.contracts.state import StateDecl
+ from layers.solutions import Kernels
++from worker.staging import PinnedUpload
+ 
+ KIND = "gdn.slots"
+ FLA_CHUNK = 64
+@@ -82,6 +84,8 @@ class Metadata:
+     intermediate buffers at the row's lane (``lanes``), committed after the acceptance (``commit``)."""
+     steps: int = 0
+     lanes: torch.Tensor | None = None
++    chunk_indices: torch.Tensor | None = None
++    chunk_offsets: torch.Tensor | None = None
+ 
+ 
+ @dataclass(frozen=True)
+@@ -122,6 +126,9 @@ class GDNAttnBackend:
+         self.graph_buffers: dict[str, torch.Tensor] = {}
+         self.tracked: set[int] = set()
+         """Buckets whose last replay kept states: their mask is cleared before the next one."""
++        self._prefill_indices = PinnedUpload()
++        self._prefill_initial = PinnedUpload()
++        self._prefill_tracking = PinnedUpload()
+         self._stage_slots: torch.Tensor | None = None
+         self._stage_cursor = 0
+ 
+@@ -195,35 +202,44 @@ class GDNAttnBackend:
+                     self.tracked.add(size)
+             self.forward_metadata = m
+             return
++        if plan.phase != "decode":
++            self.forward_metadata = self._prefill_metadata(batch, plan, device)
++            return
+         rows = on_device(torch.tensor(list(plan.rows.values()), dtype=torch.int64), device)
+-        extend = on_device(torch.tensor(list(plan.num_tokens.values()), dtype=torch.int32), device)
+         prefix = on_device(torch.tensor(list(plan.positions.values()), dtype=torch.int64), device)
+-        bs = rows.shape[0]
+-        decode = plan.phase == "decode"
+-        if decode and plan.draft_tokens:  # a verify step: SGLang's TARGET_VERIFY metadata
++        bs = len(plan.rows)
++        lanes = self._decode_track(batch, plan, bs)
++        track = None if lanes is None else Track(on_device(torch.tensor(lanes[0]), device),
++                                                 on_device(torch.tensor(lanes[1], dtype=mapping.dtype), device))
++        if plan.draft_tokens:  # a verify step: SGLang's TARGET_VERIFY metadata
+             steps = plan.draft_tokens
+-            lanes = self._decode_track(batch, plan, bs)
+-            track = None if lanes is None else Track(on_device(torch.tensor(lanes[0]), device),
+-                                                     on_device(torch.tensor(lanes[1], dtype=mapping.dtype), device))
+             self.forward_metadata = Metadata(
+                 True, torch.arange(bs + 1, dtype=torch.int32, device=device) * steps, mapping[rows + 1], prefix > 0,
+                 [steps] * bs, track=track, verify=True, steps=steps, lanes=torch.arange(bs, device=device))
+             return
+-        if decode:
+-            query_start_loc = torch.arange(0, bs + 1, dtype=torch.int32, device=device)
+-        else:
+-            query_start_loc = torch.cat([torch.zeros(1, dtype=torch.int32, device=device),
+-                                         torch.cumsum(extend, dim=0, dtype=torch.int32)])
+-        # get_mamba_indices: req_index_to_mamba_index_mapping[req_pool_indices]
+-        cache_indices = mapping[rows + 1]
+-        if decode:
+-            lanes = self._decode_track(batch, plan, bs)
+-            track = None if lanes is None else Track(on_device(torch.tensor(lanes[0]), device),
+-                                                     on_device(torch.tensor(lanes[1], dtype=mapping.dtype), device))
+-        else:
+-            track = self._prefill_track(batch, plan, mapping, device)
+-        self.forward_metadata = Metadata(decode, query_start_loc, cache_indices, prefix > 0,
+-                                         [int(n) for n in plan.num_tokens.values()], track=track)
++        self.forward_metadata = Metadata(True, torch.arange(bs + 1, dtype=torch.int32, device=device),
++                                         mapping[rows + 1], prefix > 0, [int(n) for n in plan.num_tokens.values()], track=track)
++
++    def _prefill_metadata(self, batch: PersistentBatch, plan: BatchPlan, device: torch.device) -> Metadata:
++        rows = [int(r) for r in plan.rows.values()]
++        lengths = [int(n) for n in plan.num_tokens.values()]
++        positions = [int(p) for p in plan.positions.values()]
++        starts = list(accumulate(lengths, initial=0))
++        counts = [(n + FLA_CHUNK - 1) // FLA_CHUNK for n in lengths]
++        offsets = list(accumulate(counts, initial=0))
++        ids = batch.ids(KIND)
++        slots = [held[-1] + 1 if (held := ids.get(row)) else 0 for row in rows]
++        # The FLA input and output kernels use identical (sequence, local chunk) pairs.
++        # Below 64 tokens the output block covers the entire packed input, hence each
++        # sequence still occupies exactly one block.
++        indices = [value for lane, count in enumerate(counts) for chunk in range(count) for value in (lane, chunk)]
++        packet = torch.tensor(starts + slots + offsets + indices, dtype=torch.int32)
++        query, cache, chunk_offsets, pairs = self._prefill_indices.upload(packet, device).split(
++            [len(starts), len(slots), len(offsets), len(indices)])
++        initial = self._prefill_initial.upload(torch.tensor([p > 0 for p in positions], dtype=torch.bool), device)
++        track = self._prefill_track(batch, rows, positions, lengths, starts, offsets, slots, device)
++        return Metadata(False, query, cache, initial, lengths, track=track, chunk_indices=pairs.view(-1, 2),
++                        chunk_offsets=chunk_offsets)
+ 
+     def _verify_bucket(self, batch: PersistentBatch, plan: BatchPlan, size: int, mapping: torch.Tensor) -> Metadata:
+         """A verify bucket's fixed buffers (``MambaAttnBackendBase._replay_metadata`` in ``TARGET_VERIFY``):
+@@ -269,48 +285,40 @@ class GDNAttnBackend:
+             mask[i], slots[i] = True, d + 1
+         return mask, slots
+ 
+-    def _prefill_track(self, batch: PersistentBatch, plan: BatchPlan, mapping: torch.Tensor,
+-                       device: torch.device) -> Track | None:
++    def _prefill_track(self, batch: PersistentBatch, plan_rows: list[int], positions: list[int], lengths: list[int],
++                       starts: list[int], chunks: list[int], slots: list[int], device: torch.device) -> Track | None:
+         """``_init_track_ssm_indices`` and ``_init_track_conv_indices``: where each tracked row's
+         state comes from."""
+         rows, dst, upto = batch.track(KIND)
+         if not rows:
+             return None
+-        lane = {int(r): i for i, r in enumerate(plan.rows.values())}
+-        positions = [int(p) for p in plan.positions.values()]
+-        lengths = [int(n) for n in plan.num_tokens.values()]
+-        starts = [0]
+-        chunks = [0]
+-        for n in lengths:
+-            starts.append(starts[-1] + n)
+-            chunks.append(chunks[-1] + (n - 1) // FLA_CHUNK + 1)
++        lane = {r: i for i, r in enumerate(plan_rows)}
+         width = self.states.bind(self.states.pools()[2]).buffers()["conv"].shape[-1]
+         final_src: list[int] = []
+         final_dst: list[int] = []
+         h_src: list[int] = []
+         h_dst: list[int] = []
+-        window: list[list[int]] = []
++        window: list[int] = []
+         for r, d, at in zip(rows, dst, upto, strict=True):
+             i = lane[r]
+             rel = at - positions[i]
+             if rel == lengths[i]:
+-                final_src.append(int(r) + 1)
++                final_src.append(slots[i])
+                 final_dst.append(d + 1)
+             elif 0 < rel < lengths[i] and rel % FLA_CHUNK == 0 and rel >= width:
+                 h_src.append(chunks[i] + rel // FLA_CHUNK)
+                 h_dst.append(d + 1)
+-                window.append(list(range(starts[i] + rel - width, starts[i] + rel)))
++                window.extend(range(starts[i] + rel - width, starts[i] + rel))
+             else:
+                 raise ValueError(f"row {r} keeps its state at {at}, {rel} into an input of {lengths[i]} tokens: "
+                                  f"not its end nor a multiple of {FLA_CHUNK} inside it")
+ 
+-        def dev(values: list[int]) -> torch.Tensor:
+-            return on_device(torch.tensor(values, dtype=torch.int64), device)
+-
+-        src = mapping[dev(final_src)].to(torch.int64) if final_src else None
+-        return Track(None, None, src, dev(final_dst) if final_dst else None, dev(h_src) if h_src else None,
+-                     dev(h_dst) if h_dst else None, dev([x for w in window for x in w]).view(len(window), width)
+-                     if window else None)
++        packet = torch.tensor(final_src + final_dst + h_src + h_dst + window, dtype=torch.int64)
++        src, dst_slots, h_rows, h_slots, conv = self._prefill_tracking.upload(packet, device).split(
++            [len(final_src), len(final_dst), len(h_src), len(h_dst), len(window)])
++        return Track(final_src=src if final_src else None, final_dst=dst_slots if final_dst else None,
++                     h_src=h_rows if h_src else None, h_dst=h_slots if h_dst else None,
++                     conv_window=conv.view(len(h_src), width) if h_src else None)
+ 
+     def release_graphs(self) -> None:
+         self.graph_metadata.clear()
+@@ -376,9 +384,11 @@ class GDNAttnBackend:
+         key = key.view(1, actual_seq_len, num_k_heads, head_k_dim)
+         value = value.view(1, actual_seq_len, num_v_heads, head_v_dim)
+         g, beta = self.kernels("prefill", "gdn.gating@1")(A_log, a, b, dt_bias)  # _prefill_gates
+-        core_attn_out, _, h = self.kernels("prefill", "gdn.chunk_delta_rule@1")(query, key, value, g, beta,
+-                                                                              ssm_states, cache_indices,
+-                                                                              m.query_start_loc)
++        rule = self.kernels("prefill", "gdn.chunk_delta_rule@1")
++        # The @1 definition also accepts installed solutions with the original signature.
++        tables = ({"chunk_indices": m.chunk_indices, "chunk_offsets": m.chunk_offsets,
++                   "o_chunk_indices": m.chunk_indices} if getattr(rule, "supports_chunk_tables", False) else {})
++        core_attn_out, _, h = rule(query, key, value, g, beta, ssm_states, cache_indices, m.query_start_loc, **tables)
+         if t is not None:  # _track_mamba_state_extend
+             if t.h_src is not None and t.h_dst is not None:
+                 ssm_states[t.h_dst] = h.squeeze(0)[t.h_src].to(ssm_states.dtype)
+diff --git a/tests/gpu/test_real_kernels.py b/tests/gpu/test_real_kernels.py
+index b70d951..e33b89b 100644
+--- a/tests/gpu/test_real_kernels.py
++++ b/tests/gpu/test_real_kernels.py
+@@ -421,6 +421,14 @@ def test_triton_kv_indices_stays_within_its_definition(triton: Any) -> None:
+     triton.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, got_idx2)
+     ref.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, want_idx2)
+     assert torch.equal(got_idx2, want_idx2)
++    # The suffix may cross a TILE boundary or start inside one. Preserve the padded tail.
++    counts = [1, 3, 45, 1, 600]
++    qo = indptr_of(counts).to(DEVICE)
++    got_suffix = torch.full((sum(counts) + 9,), -11, dtype=torch.int64, device=DEVICE)
++    want_suffix = got_suffix.clone()
++    triton.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, got_idx2, got_suffix, qo)
++    ref.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, want_idx2, want_suffix, qo)
++    assert torch.equal(got_idx2, want_idx2) and torch.equal(got_suffix, want_suffix)
+ 
+ 
+ # ------------------------------------------------------------------ the worker stack, 4 layers in bf16
+diff --git a/tests/units/executors/test_paged_attention.py b/tests/units/executors/test_paged_attention.py
+index 5c3974f..6d06fa4 100644
+--- a/tests/units/executors/test_paged_attention.py
++++ b/tests/units/executors/test_paged_attention.py
+@@ -97,6 +97,10 @@ def test_the_kv_indices_reference_lays_out_the_same_lists_and_each_rows_last_slo
+     reference.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, buffer, last)
+     assert buffer.tolist() == [130, 131, 110, 111, 112, 113, 114, 120, -1, -1, -1, -1]
+     assert last.tolist() == [131, 114, 120]
++    # Suffix lengths 2, 3, 1; the second query begins at position 2.
++    suffix = torch.full((8,), -1, dtype=torch.int64)
++    reference.create_flashinfer_kv_indices(req_to_token, rows, lens, kv_indptr, buffer, suffix, indptr_of([2, 3, 1]))
++    assert suffix.tolist() == [130, 131, 112, 113, 114, 120, -1, -1]
+     for r in range(3):
+         alone, one = torch.full((5,), -1, dtype=torch.int32), torch.zeros(1, dtype=torch.int64)
+         reference.create_flashinfer_kv_indices(req_to_token, rows[r:r + 1], lens[r:r + 1], indptr_of([int(lens[r])]),
+diff --git a/tests/units/executors/test_prefix_track.py b/tests/units/executors/test_prefix_track.py
+index 8cf321f..9dafa83 100644
+--- a/tests/units/executors/test_prefix_track.py
++++ b/tests/units/executors/test_prefix_track.py
+@@ -94,3 +94,31 @@ def test_a_position_neither_at_the_end_nor_on_a_chunk_is_refused(worker: Worker)
+     d.add(0, PROMPT)
+     with pytest.raises(ValueError, match="not its end nor a multiple of 64"):
+         d.step({0: 100}, track=track([0], [6], [50]))
++
++
++@pytest.mark.parametrize("tables", [False, True], ids=["original-signature", "packed-chunk-tables"])
++def test_chunk_rule_receives_the_tables_only_if_it_accepts_them(worker: Worker, tables: bool) -> None:
++    backend = worker.service("layers.gdn@1")
++    key = ("prefill", "gdn.chunk_delta_rule@1")
++    reference = backend.kernels.fns[key]
++    calls = []
++
++    def original(*args: torch.Tensor):
++        assert len(args) == 8
++        calls.append(args[-1].tolist())
++        return reference(*args)
++
++    def packed(*args: torch.Tensor, chunk_indices: torch.Tensor, chunk_offsets: torch.Tensor,
++               o_chunk_indices: torch.Tensor):
++        assert chunk_indices.tolist() == [[0, 0], [0, 1], [1, 0]]
++        assert chunk_offsets.tolist() == [0, 2, 3]
++        assert o_chunk_indices is chunk_indices
++        return original(*args)
++
++    setattr(packed, "supports_chunk_tables", True)
++    backend.kernels.fns[key] = packed if tables else original
++    driver = Driver(worker)
++    driver.add(0, PROMPT)
++    driver.add(1, PROMPT[:5])
++    driver.step({0: 100, 1: 5})
++    assert calls and all(starts == [0, 100, 105] for starts in calls)
+diff --git a/engine/worker/staging.py b/engine/worker/staging.py
+new file mode 100644
+index 0000000..d260756
+--- /dev/null
++++ b/engine/worker/staging.py
+@@ -0,0 +1,37 @@
++"""Pinned host staging for asynchronous copies of per-step CPU metadata."""
++
++from __future__ import annotations
++
++import torch
++
++
++class PinnedUpload:
++    def __init__(self) -> None:
++        self._buffer: torch.Tensor | None = None
++        self._device: torch.device | None = None
++        self._events: list[torch.cuda.Event] = []
++        self._next = 0
++
++    def upload(self, values: torch.Tensor, device: torch.device) -> torch.Tensor:
++        if device.type != "cuda":
++            return values.to(device)
++        n = values.numel()
++        buf = self._buffer
++        if buf is None or device != self._device or values.dtype != buf.dtype or n > buf.shape[1]:
++            capacity = 1 << (max(64, n) - 1).bit_length()
++            buf = torch.empty((8, capacity), dtype=values.dtype, device="cpu", pin_memory=True)
++            self._buffer, self._device = buf, device
++            self._events = [torch.cuda.Event() for _ in range(len(buf))]
++            self._next = 0
++        i = self._next
++        self._next = (i + 1) % len(buf)
++        event = self._events[i]
++        if not event.query():
++            # DMA still owns this slot. PyTorch's pinned allocator retains a temporary
++            # source until its asynchronous copy finishes, including on another stream.
++            return values.pin_memory().to(device, non_blocking=True)
++        host = buf[i, :n].view(values.shape)
++        host.copy_(values)
++        result = host.to(device, non_blocking=True)
++        event.record(torch.cuda.current_stream(device))
++        return result

@@ -178,11 +178,11 @@ def summarize(raw, resamples):
         blocks = [block for rows, _, _ in values.values() for block in rows]
         pooled[key] = {**metrics(blocks), "counts": counts(blocks)}
     comparisons = {}
-    for control in ("B0", "B1"):
-        pair = [results.get(arm, {}) for arm in (control, "C4")]
+    for control, candidate in (("B0", "C4"), ("B1", "C4"), ("C4", "SyncFree")):
+        pair = [results.get(arm, {}) for arm in (control, candidate)]
         if all(r.keys() == {0, 1} and all(not d["errors"] and d["health_status"] == 200 for _, d, _ in r.values())
                for r in pair):
-            comparisons[f"C4 minus {control}"] = compare(*pair, resamples)
+            comparisons[f"{candidate} minus {control}"] = compare(*pair, resamples)
     return dict(trace_sha256=raw["trace_sha256"], window_s=raw["window_s"], block_s=BLOCK_S,
                 paired_block_resamples=resamples, seed=BOOT_SEED,
                 per_run=per_run, pooled=pooled, comparisons=comparisons)

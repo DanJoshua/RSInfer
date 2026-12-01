@@ -142,7 +142,7 @@
 3. **尚未覆盖的边界**：
    - 多卡 DP+EP（如 4×SM100 上的 DeepSeek-V4.1 / DS1017，涉及 MoE All-to-All 通信与 EPLB）未在物理机实测，不从本文单卡/四卡 DP 结果直接外推；
    - 持续泊松到达流在 2 / 3.5 / 12（单卡）与 24 req/s（四卡）均未持续饱和，开环极限饱和吞吐上限尚未测出；
-   - `control apply` 仅改 live 配置键时的 4–5 秒 CLI 检查延迟尚未优化。
+   - 当时纯 live 变更的 CLI 耗时为 4–5 秒。控制面优化和同机反序 A/B 见第 8 节。
 
 ---
 
@@ -165,3 +165,45 @@
 新增原始归档 `rsinfer-evaluation/4090d/validation/cadence-results-20261130.tar.xz` 含301证据文件（约62.9MB原文），压缩后15,913,532字节，SHA-256 `0c6b77277b519222be07d454df08168a420014d2843a58b793bf757da768537c`。已回传并逐文件校验，三个正式阶段在本地离线复算，与远端指标和区间在1e-9容差内一致；四份探索数据也可离线分析。源快照可由固定Git基线和保留补丁离线重建，三个engine哈希均匹配。
 
 详细表格、区间、负面结果与使用范围见 [后续确认报告](CAPACITY-RESULTS.md)、[阶段评估](CAPACITY-REVIEW.md)，复算命令见 [说明](README.md)。fork内上述链接直接可用；工作区根目录阅读时对应 `xp/doc/evaluations/2026-11-30-rsinfer-optimization/`。
+
+## 8. 单卡控制面静态检查、规划与热更新（2026-11-30）
+
+完整 Qwen3.5-2B BF16，RTX 4090 D。在同一台机器上比较 `after-dirb` 与其应用控制面补丁的副本，运行顺序为候选、基线、基线、候选。每版共 10 次空闲配置切换、4 次带流切换和 5 次采用不同注释的单文件源码 dry-run。[原始数据](rsinfer-evaluation/4090d/validation/control-apply-ab.json) · [汇总](rsinfer-evaluation/4090d/validation/control-apply-summary.json)
+
+| 中位耗时 | 基线 | 最终候选 |
+|---|---:|---:|
+| 空闲配置 apply，check+plan / CLI | 2.733 s / 3.637 s | 22.04 ms / 0.886 s |
+| 带流配置 apply，check+plan / CLI | 2.673 s / 3.464 s | 36.24 ms / 0.846 s |
+| 单文件源码 dry-run，服务端事务 / CLI | 3.155 s / 4.143 s | 0.190 s / 1.239 s |
+
+空闲端到端中位耗时减少 75.6%，最大值仍有 1.202 s。候选的 764 条短探针全部完成，其中 99 条在 CLI 切换期间发起，4 条长流均跨越引擎身份变更。应用补丁本身也经在线验证，空闲时只重载两个控制面单元。源码 dry-run 使用事件日志的事务时间，每个新进程的首次源码编辑仍需约 1.11 s。首轮实测曾只有 2.44× 的源码事务加速，分析归属查找后再次修改并复测，最终为 16.58×。[完整报告与计时口径](rsinfer-evaluation/4090d/validation/CONTROL-APPLY-REPORT.md) · [独立补丁](rsinfer-evaluation/4090d/control-apply-fast.patch)
+
+## 9. 单卡 Prefill / mixed 去同步（2026-11-30）
+
+完整 Qwen3.5-2B BF16，RTX 4090 D，CUDA Graph required。以相同 C4 配置对照 `after-dirb` 和只叠加本轮补丁的源码。CPU 按步构造 GDN chunk 表，Paged attention 融合 KV 索引和 query 写入槽，执行器与两个后端复用 pinned 上传槽。[独立补丁](rsinfer-evaluation/4090d/prefill-mixed-sync-free.patch) · [实测报告](rsinfer-evaluation/4090d/validation/PREFILL-SYNC-REPORT.md)
+
+| 测试 | C4 | C4 + SyncFree |
+|---|---:|---:|
+| 深度 2，S2 host submit 中位数 | 99.08 ms | 24.67 ms |
+| 深度 2，S1 可取回结果中位数 | 124.29 ms | 98.45 ms |
+| 分波，长 TTFT / 短请求最长停顿 p95 | 197.78 / 105.34 ms | 174.70 / 79.85 ms |
+| 12 req/s，长 TTFT p95 / p99 | 412.44 / 492.03 ms | 378.29 / 462.67 ms |
+| 12 req/s，短请求最长停顿 p95 / p99 | 134.80 / 138.84 ms | 112.62 / 118.65 ms |
+
+分波反序 A/B 共 224 条计量请求，吞吐 383.73 → 392.38 tok/s。泊松反序 A/B 共 4300 条请求，全部完成；窗口交付 777.64 → 779.89 tok/s，差值区间 [−0.04,+5.08] 跨零。短请求超过 150 ms 的停顿 7/882 → 0/882，差值区间上界为零。可见 ARC 正确 476/882 → 478/882，可见检索正确 402/530 → 416/530。[分波原始数据](rsinfer-evaluation/4090d/validation/prefill-sync/qa.json) · [泊松原始数据](rsinfer-evaluation/4090d/validation/prefill-sync/poisson-stress12.json)
+
+固定输入 13 条串行、2 条重叠记录的 logits 和采样 token 逐位一致；基线在首个 prefill 的 GPU `.tolist()` 触发同步异常，候选 16 次受检提交全部通过。暖态两个长 mixed 步的 pinned 分配调用 9/8 → 0/0，含新请求准入的其他步仍可能分配。完整两步的设备工作量相近，主线程可提前取回 S1 是主要收益。动态请求仍有文本和正确性差异。[微基准汇总](rsinfer-evaluation/4090d/validation/prefill-sync-micro-summary.json)
+
+本地 Pyright 452 个文件零诊断。四个官方 GPU 测试文件合计 41/41 通过；独立空闲热更新重新捕获 1、2、4、8 行图桶，进程 PID 稳定，短与跨块长提示在更新前后均逐字一致。[GPU 回归](rsinfer-evaluation/4090d/validation/prefill-sync/gpu-regression.log) · [热更新](rsinfer-evaluation/4090d/validation/prefill-sync/hotapply.json)
+
+## 10. GDN 因果卷积按有效块发射（2026-12-01）
+
+单卡 RTX 4090 D，在 SyncFree 原始 Triton launcher 上使用 Qwen3.5-2B 的真实通道、输入步长与卷积宽度，采用合成 BF16 数据做直接内核实验。18 种布局的卷积输出、状态和哨兵全部通过逐位校验。[实验报告](rsinfer-evaluation/4090d/validation/GDN-CONV-BLOCK-TABLE-REPORT.md)
+
+| 每步输入 | 单发配对差，µs/层 | 独立进程轮换 8 组缓冲配对差，µs/层 |
+|---|---:|---:|
+| 3968 + 3 个单 token | 0.00 | +0.26 |
+| 2048 + 3 个单 token | −1.02 | +0.13 |
+| 3968 + 31 个单 token | −100.35 | −73.60 |
+
+差值为紧凑网格减原矩形网格。四行目标的内核速度未能重复改善，按预定门槛终止集成，生产路径采用 SyncFree。25 行的额外对照在轮换缓冲下节省 35.20 µs/层，客户端收益及该极端形状的实际频率尚未测量。[首轮](rsinfer-evaluation/4090d/validation/gdn-conv-blocks/kernel.json) · [复核及上传开销](rsinfer-evaluation/4090d/validation/gdn-conv-blocks/kernel-confirm.json)

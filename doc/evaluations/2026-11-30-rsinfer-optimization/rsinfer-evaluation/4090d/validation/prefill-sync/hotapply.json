@@ -1,0 +1,313 @@
+{
+  "run": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/hotapply/live-b_pr48pa/run",
+  "flags": [
+    "--source",
+    "/root/autodl-tmp/rsinfer-ab/after-dirb",
+    "--model",
+    "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+    "--device",
+    "cuda",
+    "--dtype",
+    "bf16",
+    "--conv-dtype",
+    "bf16",
+    "--cuda-graph",
+    "required",
+    "--max-rows",
+    "8",
+    "--max-context",
+    "6144",
+    "--token-budget",
+    "4096",
+    "--overlap",
+    "--page-size",
+    "16",
+    "--set",
+    "state.kv.pages=2048",
+    "--set",
+    "state.gdn.slots=64",
+    "--set",
+    "policy.mixed_chunk=true",
+    "--mem-fraction",
+    "0.68",
+    "--timeout",
+    "180",
+    "--disable-radix-cache"
+  ],
+  "candidate": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/final",
+  "checker_sha256": "13ac5b52454ce11ab0309df0ab27930ec71327a125f5597036ddc7ad66c745b7",
+  "model": "Qwen3.8-27B",
+  "baseline": {
+    "short": {
+      "prompt_sha256": "17bbd717a244e1f28640dfafea3cb70672a88d87c46f87b4b86544d47b25f738",
+      "text_sha256": "605ada875848be082a9f6c0da4e29e2c70887e290b1cec6d51eec8f865a78a48",
+      "text": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**",
+      "usage": {
+        "prompt_tokens": 5,
+        "completion_tokens": 16,
+        "total_tokens": 21
+      },
+      "finish_reason": "length",
+      "identities": [
+        "33ce587e090bffa1"
+      ]
+    },
+    "long": {
+      "prompt_sha256": "ea4178595c12e58f15e12a203a89256da4d4a1a706963750958a552a6ec1bae1",
+      "text_sha256": "9a112ca27ee225b392dc5dd918c63899899f8deedb871d7d1250541fd5b12be2",
+      "text": "\n\n<think>\n\n</think>\n\nThe color that was repeated above is **blue**.\n\n",
+      "usage": {
+        "prompt_tokens": 4615,
+        "completion_tokens": 16,
+        "total_tokens": 4631
+      },
+      "finish_reason": "length",
+      "identities": [
+        "33ce587e090bffa1"
+      ]
+    }
+  },
+  "before": {
+    "identity": "33ce587e090bffa1",
+    "busy": false,
+    "queued": 0,
+    "recovery_required": false,
+    "pids": {
+      "host-a/frontend/0": 54332,
+      "host-a/sched/0": 54341,
+      "host-a/worker/0": 54348
+    },
+    "cuda_graph_records": [
+      {
+        "buckets": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "idle_experts": false,
+        "kept_bytes": 65011712,
+        "mode": "required",
+        "reason": "",
+        "seconds": {
+          "1": 0.078,
+          "2": 0.035,
+          "4": 0.035,
+          "8": 0.041
+        }
+      }
+    ]
+  },
+  "dry_run": {
+    "start_s": 8223306.723757562,
+    "end_s": 8223312.51620178,
+    "rc": 0,
+    "reply": {
+      "status": "planned",
+      "change_id": 2,
+      "identity": {
+        "old": "33ce587e090bffa1",
+        "new": "ab72ac8ef9257676"
+      },
+      "notes": [
+        "the engine must be empty first; if requests are in it: refuse the change (doc/specs/empty-apply.md)"
+      ],
+      "processes": {
+        "host-a/frontend/0": {
+          "drain": [
+            "frontend.http (if busy: refuse)"
+          ]
+        },
+        "host-a/sched/0": {
+          "drain": [
+            "core.sched (if busy: refuse)"
+          ]
+        },
+        "host-a/worker/0": {
+          "reload": [
+            "core.plan",
+            "executors.pytorch",
+            "kernels.reference",
+            "kernels.triton",
+            "layers.attn",
+            "layers.gdn"
+          ]
+        }
+      }
+    },
+    "stderr": ""
+  },
+  "apply": {
+    "start_s": 8223312.516284991,
+    "end_s": 8223318.230676548,
+    "rc": 0,
+    "reply": {
+      "status": "committed",
+      "change_id": 3,
+      "identity": {
+        "old": "33ce587e090bffa1",
+        "new": "ab72ac8ef9257676"
+      },
+      "notes": [
+        "the engine must be empty first; if requests are in it: wait until they end (doc/specs/empty-apply.md)"
+      ],
+      "processes": {
+        "host-a/frontend/0": {
+          "drain": [
+            "frontend.http (if busy: wait)"
+          ]
+        },
+        "host-a/sched/0": {
+          "drain": [
+            "core.sched (if busy: wait)"
+          ]
+        },
+        "host-a/worker/0": {
+          "reload": [
+            "core.plan",
+            "executors.pytorch",
+            "kernels.reference",
+            "kernels.triton",
+            "layers.attn",
+            "layers.gdn"
+          ]
+        }
+      },
+      "done": {
+        "host-a/frontend/0": {
+          "unloaded": [],
+          "loaded": [],
+          "modules_reimported": 0
+        },
+        "host-a/sched/0": {
+          "unloaded": [],
+          "loaded": [],
+          "modules_reimported": 0
+        },
+        "host-a/worker/0": {
+          "unloaded": [
+            "core.worker",
+            "executors.pytorch",
+            "core.plan",
+            "kernels.reference",
+            "kernels.triton",
+            "models.qwen38",
+            "layers.attn",
+            "layers.gdn"
+          ],
+          "loaded": [
+            "kernels.reference",
+            "kernels.triton",
+            "layers.attn",
+            "layers.gdn",
+            "models.qwen38",
+            "core.plan",
+            "executors.pytorch",
+            "core.worker"
+          ],
+          "modules_reimported": 11
+        }
+      },
+      "timings_s": {
+        "check+plan": 3.103,
+        "prepare": 0.615,
+        "drain": 0.005,
+        "pause": 0.014,
+        "execute": 0.334,
+        "commit": 0.747
+      }
+    },
+    "stderr": ""
+  },
+  "after": {
+    "identity": "ab72ac8ef9257676",
+    "busy": false,
+    "queued": 0,
+    "recovery_required": false,
+    "pids": {
+      "host-a/frontend/0": 54332,
+      "host-a/sched/0": 54341,
+      "host-a/worker/0": 54348
+    },
+    "cuda_graph_records": [
+      {
+        "buckets": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "idle_experts": false,
+        "kept_bytes": 65011712,
+        "mode": "required",
+        "reason": "",
+        "seconds": {
+          "1": 0.078,
+          "2": 0.035,
+          "4": 0.035,
+          "8": 0.041
+        }
+      },
+      {
+        "buckets": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "idle_experts": false,
+        "kept_bytes": 65011712,
+        "mode": "required",
+        "reason": "",
+        "seconds": {
+          "1": 0.044,
+          "2": 0.044,
+          "4": 0.044,
+          "8": 0.048
+        }
+      }
+    ]
+  },
+  "candidate_probes": {
+    "short": {
+      "prompt_sha256": "17bbd717a244e1f28640dfafea3cb70672a88d87c46f87b4b86544d47b25f738",
+      "text_sha256": "605ada875848be082a9f6c0da4e29e2c70887e290b1cec6d51eec8f865a78a48",
+      "text": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**",
+      "usage": {
+        "prompt_tokens": 5,
+        "completion_tokens": 16,
+        "total_tokens": 21
+      },
+      "finish_reason": "length",
+      "identities": [
+        "ab72ac8ef9257676"
+      ]
+    },
+    "long": {
+      "prompt_sha256": "ea4178595c12e58f15e12a203a89256da4d4a1a706963750958a552a6ec1bae1",
+      "text_sha256": "9a112ca27ee225b392dc5dd918c63899899f8deedb871d7d1250541fd5b12be2",
+      "text": "\n\n<think>\n\n</think>\n\nThe color that was repeated above is **blue**.\n\n",
+      "usage": {
+        "prompt_tokens": 4615,
+        "completion_tokens": 16,
+        "total_tokens": 4631
+      },
+      "finish_reason": "length",
+      "identities": [
+        "ab72ac8ef9257676"
+      ]
+    }
+  },
+  "checks": {
+    "planned": true,
+    "committed": true,
+    "idle_before": true,
+    "healthy_after": true,
+    "identity_changed": true,
+    "pid_stability": true,
+    "graph_capture": true,
+    "short_and_chunked": true,
+    "response_identity": true,
+    "replies_identical": true
+  }
+}

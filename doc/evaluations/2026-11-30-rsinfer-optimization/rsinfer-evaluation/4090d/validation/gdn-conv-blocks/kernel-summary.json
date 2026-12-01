@@ -1,0 +1,360 @@
+{
+  "s1": {
+    "lengths": [
+      3968,
+      1,
+      1,
+      1
+    ],
+    "median_us": {
+      "dense_control": 98.30400347709656,
+      "compact": 98.30400347709656,
+      "dense": 98.30400347709656
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": 0.0
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      0.0,
+      0.9919963777065277
+    ],
+    "cpu_build_median_us": 171.765
+  },
+  "s2": {
+    "lengths": [
+      2048,
+      1,
+      1,
+      1
+    ],
+    "median_us": {
+      "dense_control": 25.520000606775284,
+      "compact": 24.07999988645315,
+      "dense": 24.57600086927414
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": -1.0239984840154648
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      -1.024000346660614,
+      -0.9279996156692505
+    ],
+    "cpu_build_median_us": 88.944
+  },
+  "single_long": {
+    "lengths": [
+      3968
+    ],
+    "median_us": {
+      "dense_control": 101.34399682283401,
+      "compact": 101.3759970664978,
+      "dense": 100.35199671983719
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.04800036549568176,
+      "compact": 0.1759938895702362
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      0.0,
+      1.024000346660614
+    ],
+    "cpu_build_median_us": 170.917
+  },
+  "equal_long": {
+    "lengths": [
+      992,
+      992,
+      992,
+      992
+    ],
+    "median_us": {
+      "dense_control": 97.28000313043594,
+      "compact": 97.28000313043594,
+      "dense": 97.28000313043594
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": 0.0
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      0.0,
+      0.9279996156692505
+    ],
+    "cpu_build_median_us": 162.481
+  },
+  "balanced_long": {
+    "lengths": [
+      1000,
+      992,
+      1000,
+      992
+    ],
+    "median_us": {
+      "dense_control": 98.30400347709656,
+      "dense": 98.30400347709656,
+      "compact": 98.30400347709656
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": 0.0
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      0.0,
+      0.0959932804107666
+    ],
+    "cpu_build_median_us": 161.99
+  },
+  "moderate_skew": {
+    "lengths": [
+      1024,
+      512,
+      512,
+      512
+    ],
+    "median_us": {
+      "dense": 26.623999699950218,
+      "dense_control": 26.623999699950218,
+      "compact": 27.51999907195568
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": 0.5280002951622009
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      0.04800036549568176,
+      1.024000346660614
+    ],
+    "cpu_build_median_us": 107.789
+  },
+  "four_to_one": {
+    "lengths": [
+      1024,
+      256,
+      256,
+      256
+    ],
+    "median_us": {
+      "compact": 20.479999482631683,
+      "dense_control": 20.479999482631683,
+      "dense": 20.479999482631683
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": 0.0
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      -0.03200024366378784,
+      0.0
+    ],
+    "cpu_build_median_us": 78.922
+  },
+  "long_plus_7": {
+    "lengths": [
+      3968,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "median_us": {
+      "dense": 98.30400347709656,
+      "dense_control": 98.30400347709656,
+      "compact": 98.30400347709656
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": 0.0
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      -0.4479996860027313,
+      0.0
+    ],
+    "cpu_build_median_us": 173.78
+  },
+  "long_plus_15": {
+    "lengths": [
+      3968,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "median_us": {
+      "dense_control": 102.39999741315842,
+      "compact": 99.32799637317657,
+      "dense": 102.91199758648872
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": -3.072001039981842
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      -4.095997661352158,
+      -3.072001039981842
+    ],
+    "cpu_build_median_us": 177.706
+  },
+  "long_plus_31": {
+    "lengths": [
+      3968,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "median_us": {
+      "dense": 198.65599274635315,
+      "compact": 98.30400347709656,
+      "dense_control": 198.65599274635315
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": -100.35198926925659
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      -100.35198926925659,
+      -100.35198926925659
+    ],
+    "cpu_build_median_us": 187.508
+  },
+  "short_uniform": {
+    "lengths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "median_us": {
+      "compact": 6.144000217318535,
+      "dense": 5.96800004132092,
+      "dense_control": 5.600000033155084
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": 0.0
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      0.0,
+      0.09600026533007622
+    ],
+    "cpu_build_median_us": 23.322
+  },
+  "boundary_7_8_9": {
+    "lengths": [
+      7,
+      8,
+      9,
+      1,
+      15,
+      16,
+      17
+    ],
+    "median_us": {
+      "dense_control": 6.144000217318535,
+      "dense": 6.144000217318535,
+      "compact": 6.144000217318535
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": 0.0
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      0.0,
+      0.0
+    ],
+    "cpu_build_median_us": 12.341
+  },
+  "tiny_skew": {
+    "lengths": [
+      32,
+      1,
+      1,
+      1
+    ],
+    "median_us": {
+      "dense": 6.144000217318535,
+      "dense_control": 6.144000217318535,
+      "compact": 6.144000217318535
+    },
+    "median_paired_delta_us": {
+      "dense_control": 0.0,
+      "compact": 0.0
+    },
+    "compact_delta_block_bootstrap_95pct_us": [
+      0.0,
+      0.01600012183189392
+    ],
+    "cpu_build_median_us": 10.14
+  }
+}

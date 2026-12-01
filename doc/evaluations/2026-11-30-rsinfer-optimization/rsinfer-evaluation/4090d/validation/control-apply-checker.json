@@ -1,0 +1,303 @@
+{
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:13:31) [GCC 14.3.0]",
+  "machine": "x86_64",
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "source": "candidate-source",
+  "snapshot": "eb9033ac74350e48",
+  "n_files": 319,
+  "n_python": 251,
+  "n_unit_manifests": 44,
+  "topology": "control-apply-topology.json",
+  "topology_sha256": "7804d83c1cf1dde6ac112019a5aa2541abc15a6dd8097767f2e440b0cce0bef1",
+  "measurement": "perf_counter_ns around await checker.check only, pre-materialized snapshot, fresh interpreter and checker per block, config toggles on each call, first call cold",
+  "runs": [
+    {
+      "variant": "candidate",
+      "implementation": "candidate-implementation/engine",
+      "checks": [
+        {
+          "elapsed_ns": 923401200,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 38950,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 18816,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 15862,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 17485,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 15529,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 17998,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 14925,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 14752,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 14874,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 21474,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "implementation": "baseline-implementation/engine",
+      "checks": [
+        {
+          "elapsed_ns": 1155849024,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 701589553,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 740377550,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 760966119,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 696512695,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 762893217,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 734213500,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 666892392,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 680727750,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 728213357,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 678244497,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "implementation": "baseline-implementation/engine",
+      "checks": [
+        {
+          "elapsed_ns": 1067860861,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 695167874,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 700421180,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 719185945,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 646859933,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 693331230,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 784341669,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 685083229,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 693446309,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 745423803,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 659895196,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "implementation": "candidate-implementation/engine",
+      "checks": [
+        {
+          "elapsed_ns": 791675924,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 31026,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 17188,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 14756,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 14291,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 13858,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 13651,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 13934,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 13817,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 13888,
+          "mixed_chunk": true,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        },
+        {
+          "elapsed_ns": 13992,
+          "mixed_chunk": false,
+          "diagnostics": "a85a68d60629aafc24dd8aec733be26c32ffba2053ef511a61f0929463f1e8ad",
+          "n_diagnostics": 0
+        }
+      ]
+    }
+  ]
+}

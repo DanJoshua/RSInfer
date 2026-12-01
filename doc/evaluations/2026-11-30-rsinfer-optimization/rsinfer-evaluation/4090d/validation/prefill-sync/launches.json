@@ -1,0 +1,5952 @@
+{
+  "sources": {
+    "C4": {
+      "files": 319,
+      "sha256": "1e10e9ab0baf733e66ee934f4119b1efdd1dabd8cfc688f7d25eeff3345ef36b"
+    },
+    "SyncFree": {
+      "files": 320,
+      "sha256": "a0a90f0f802ad90a014d2c1ed510eda26fbc8d2111743dc0ced5049bd591a956"
+    }
+  },
+  "qa": [
+    {
+      "round": 0,
+      "arm": "C4",
+      "engine": {
+        "pid": 52030,
+        "url": "http://127.0.0.1:23336",
+        "model": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "recipe": "qwen38",
+        "served_model_name": "Qwen3.8-27B",
+        "source": "/root/autodl-tmp/rsinfer-ab/after-dirb",
+        "detached": false,
+        "started": 1796052513.2032938,
+        "control": "tcp://127.0.0.1:36219"
+      },
+      "config": {
+        "frontend.model": "Qwen3.8-27B",
+        "frontend.tokenizer_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.model_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.http_bind": "127.0.0.1",
+        "frontend.http_port": 23336,
+        "frontend.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "frontend.response_timeout_s": 180.0,
+        "sched.workers": [
+          {
+            "host": "host-a",
+            "role": "worker",
+            "index": 0
+          }
+        ],
+        "sched.domains": 1,
+        "sched.frontend_host": "host-a",
+        "sched.max_batch": 8,
+        "sched.token_budget": 4096,
+        "sched.overlap": true,
+        "alloc.radix_cache": true,
+        "spec.algorithm": "",
+        "spec.num_steps": 3,
+        "spec.eagle_topk": 1,
+        "spec.num_draft_tokens": 4,
+        "worker.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "weights.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.page_size": 16,
+        "state.kv.dtype": "auto",
+        "batch.max_rows": 8,
+        "batch.max_context_len": 6144,
+        "holder.mem_fraction": 0.68,
+        "holder.max_slots": 0,
+        "holder.cpu_bytes": 1073741824,
+        "plan.cuda_graph": "required",
+        "plan.graph_buckets": [],
+        "plan.graph_memory_bytes": 1073741824,
+        "alloc.states": [
+          {
+            "kind": "gdn.slots",
+            "layer": 0,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 1,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 2,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 3,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 4,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 5,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 6,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 7,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 8,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 9,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 10,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 11,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 12,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 13,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 14,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 15,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 16,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 17,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 18,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 19,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 20,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 21,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 22,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 23,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          }
+        ],
+        "model.dtype": "bf16",
+        "state.gdn.ssm_dtype": "auto",
+        "state.gdn.conv_dtype": "bf16",
+        "model.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.pages": 2048,
+        "state.gdn.slots": 64,
+        "policy.mixed_chunk": true
+      },
+      "plan": {
+        "cuda_graph": {
+          "buckets": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "idle_experts": false,
+          "kept_bytes": 65011712,
+          "mode": "required",
+          "reason": "",
+          "seconds": {
+            "1": 0.075,
+            "2": 0.033,
+            "4": 0.034,
+            "8": 0.039
+          }
+        },
+        "decode": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "device": [
+          "cuda",
+          "sm_89",
+          "cuda_graph"
+        ],
+        "graph": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "platform": "cuda_graph",
+        "prefill": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_extend@1": "flashinfer.attn.paged_extend@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.chunk_delta_rule@1": "triton.gdn.chunk_delta_rule@1",
+            "gdn.conv1d_fn@1": "triton.gdn.conv1d_fn@1",
+            "gdn.gating@1": "triton.gdn.gating@1"
+          }
+        },
+        "states": {
+          "gdn.slots": {
+            "conv": "bf16",
+            "temporal": "f32"
+          },
+          "kv.paged": {
+            "k": "bf16",
+            "page_size": 16,
+            "v": "bf16"
+          }
+        },
+        "verify": "disabled"
+      },
+      "role_tracebacks": {
+        "frontend": 0,
+        "sched": 0,
+        "worker": 0
+      },
+      "directory": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/e2e/qa-runs/round-0-4096mixed+ov_after-dirb"
+    },
+    {
+      "round": 0,
+      "arm": "SyncFree",
+      "engine": {
+        "pid": 52160,
+        "url": "http://127.0.0.1:23190",
+        "model": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "recipe": "qwen38",
+        "served_model_name": "Qwen3.8-27B",
+        "source": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/final",
+        "detached": false,
+        "started": 1796052543.8358307,
+        "control": "tcp://127.0.0.1:45833"
+      },
+      "config": {
+        "frontend.model": "Qwen3.8-27B",
+        "frontend.tokenizer_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.model_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.http_bind": "127.0.0.1",
+        "frontend.http_port": 23190,
+        "frontend.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "frontend.response_timeout_s": 180.0,
+        "sched.workers": [
+          {
+            "host": "host-a",
+            "role": "worker",
+            "index": 0
+          }
+        ],
+        "sched.domains": 1,
+        "sched.frontend_host": "host-a",
+        "sched.max_batch": 8,
+        "sched.token_budget": 4096,
+        "sched.overlap": true,
+        "alloc.radix_cache": true,
+        "spec.algorithm": "",
+        "spec.num_steps": 3,
+        "spec.eagle_topk": 1,
+        "spec.num_draft_tokens": 4,
+        "worker.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "weights.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.page_size": 16,
+        "state.kv.dtype": "auto",
+        "batch.max_rows": 8,
+        "batch.max_context_len": 6144,
+        "holder.mem_fraction": 0.68,
+        "holder.max_slots": 0,
+        "holder.cpu_bytes": 1073741824,
+        "plan.cuda_graph": "required",
+        "plan.graph_buckets": [],
+        "plan.graph_memory_bytes": 1073741824,
+        "alloc.states": [
+          {
+            "kind": "gdn.slots",
+            "layer": 0,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 1,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 2,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 3,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 4,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 5,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 6,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 7,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 8,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 9,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 10,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 11,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 12,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 13,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 14,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 15,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 16,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 17,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 18,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 19,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 20,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 21,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 22,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 23,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          }
+        ],
+        "model.dtype": "bf16",
+        "state.gdn.ssm_dtype": "auto",
+        "state.gdn.conv_dtype": "bf16",
+        "model.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.pages": 2048,
+        "state.gdn.slots": 64,
+        "policy.mixed_chunk": true
+      },
+      "plan": {
+        "cuda_graph": {
+          "buckets": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "idle_experts": false,
+          "kept_bytes": 65011712,
+          "mode": "required",
+          "reason": "",
+          "seconds": {
+            "1": 0.075,
+            "2": 0.035,
+            "4": 0.037,
+            "8": 0.041
+          }
+        },
+        "decode": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "device": [
+          "cuda",
+          "sm_89",
+          "cuda_graph"
+        ],
+        "graph": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "platform": "cuda_graph",
+        "prefill": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_extend@1": "flashinfer.attn.paged_extend@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.chunk_delta_rule@1": "triton.gdn.chunk_delta_rule@1",
+            "gdn.conv1d_fn@1": "triton.gdn.conv1d_fn@1",
+            "gdn.gating@1": "triton.gdn.gating@1"
+          }
+        },
+        "states": {
+          "gdn.slots": {
+            "conv": "bf16",
+            "temporal": "f32"
+          },
+          "kv.paged": {
+            "k": "bf16",
+            "page_size": 16,
+            "v": "bf16"
+          }
+        },
+        "verify": "disabled"
+      },
+      "role_tracebacks": {
+        "frontend": 0,
+        "sched": 0,
+        "worker": 0
+      },
+      "directory": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/e2e/qa-runs/round-0-4096mixed+ov_syncfree"
+    },
+    {
+      "round": 1,
+      "arm": "SyncFree",
+      "engine": {
+        "pid": 52274,
+        "url": "http://127.0.0.1:25290",
+        "model": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "recipe": "qwen38",
+        "served_model_name": "Qwen3.8-27B",
+        "source": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/final",
+        "detached": false,
+        "started": 1796052573.9429858,
+        "control": "tcp://127.0.0.1:33341"
+      },
+      "config": {
+        "frontend.model": "Qwen3.8-27B",
+        "frontend.tokenizer_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.model_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.http_bind": "127.0.0.1",
+        "frontend.http_port": 25290,
+        "frontend.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "frontend.response_timeout_s": 180.0,
+        "sched.workers": [
+          {
+            "host": "host-a",
+            "role": "worker",
+            "index": 0
+          }
+        ],
+        "sched.domains": 1,
+        "sched.frontend_host": "host-a",
+        "sched.max_batch": 8,
+        "sched.token_budget": 4096,
+        "sched.overlap": true,
+        "alloc.radix_cache": true,
+        "spec.algorithm": "",
+        "spec.num_steps": 3,
+        "spec.eagle_topk": 1,
+        "spec.num_draft_tokens": 4,
+        "worker.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "weights.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.page_size": 16,
+        "state.kv.dtype": "auto",
+        "batch.max_rows": 8,
+        "batch.max_context_len": 6144,
+        "holder.mem_fraction": 0.68,
+        "holder.max_slots": 0,
+        "holder.cpu_bytes": 1073741824,
+        "plan.cuda_graph": "required",
+        "plan.graph_buckets": [],
+        "plan.graph_memory_bytes": 1073741824,
+        "alloc.states": [
+          {
+            "kind": "gdn.slots",
+            "layer": 0,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 1,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 2,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 3,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 4,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 5,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 6,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 7,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 8,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 9,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 10,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 11,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 12,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 13,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 14,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 15,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 16,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 17,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 18,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 19,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 20,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 21,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 22,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 23,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          }
+        ],
+        "model.dtype": "bf16",
+        "state.gdn.ssm_dtype": "auto",
+        "state.gdn.conv_dtype": "bf16",
+        "model.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.pages": 2048,
+        "state.gdn.slots": 64,
+        "policy.mixed_chunk": true
+      },
+      "plan": {
+        "cuda_graph": {
+          "buckets": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "idle_experts": false,
+          "kept_bytes": 65011712,
+          "mode": "required",
+          "reason": "",
+          "seconds": {
+            "1": 0.077,
+            "2": 0.034,
+            "4": 0.035,
+            "8": 0.041
+          }
+        },
+        "decode": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "device": [
+          "cuda",
+          "sm_89",
+          "cuda_graph"
+        ],
+        "graph": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "platform": "cuda_graph",
+        "prefill": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_extend@1": "flashinfer.attn.paged_extend@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.chunk_delta_rule@1": "triton.gdn.chunk_delta_rule@1",
+            "gdn.conv1d_fn@1": "triton.gdn.conv1d_fn@1",
+            "gdn.gating@1": "triton.gdn.gating@1"
+          }
+        },
+        "states": {
+          "gdn.slots": {
+            "conv": "bf16",
+            "temporal": "f32"
+          },
+          "kv.paged": {
+            "k": "bf16",
+            "page_size": 16,
+            "v": "bf16"
+          }
+        },
+        "verify": "disabled"
+      },
+      "role_tracebacks": {
+        "frontend": 0,
+        "sched": 0,
+        "worker": 0
+      },
+      "directory": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/e2e/qa-runs/round-1-4096mixed+ov_syncfree"
+    },
+    {
+      "round": 1,
+      "arm": "C4",
+      "engine": {
+        "pid": 52406,
+        "url": "http://127.0.0.1:23621",
+        "model": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "recipe": "qwen38",
+        "served_model_name": "Qwen3.8-27B",
+        "source": "/root/autodl-tmp/rsinfer-ab/after-dirb",
+        "detached": false,
+        "started": 1796052604.9056606,
+        "control": "tcp://127.0.0.1:35713"
+      },
+      "config": {
+        "frontend.model": "Qwen3.8-27B",
+        "frontend.tokenizer_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.model_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.http_bind": "127.0.0.1",
+        "frontend.http_port": 23621,
+        "frontend.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "frontend.response_timeout_s": 180.0,
+        "sched.workers": [
+          {
+            "host": "host-a",
+            "role": "worker",
+            "index": 0
+          }
+        ],
+        "sched.domains": 1,
+        "sched.frontend_host": "host-a",
+        "sched.max_batch": 8,
+        "sched.token_budget": 4096,
+        "sched.overlap": true,
+        "alloc.radix_cache": true,
+        "spec.algorithm": "",
+        "spec.num_steps": 3,
+        "spec.eagle_topk": 1,
+        "spec.num_draft_tokens": 4,
+        "worker.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "weights.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.page_size": 16,
+        "state.kv.dtype": "auto",
+        "batch.max_rows": 8,
+        "batch.max_context_len": 6144,
+        "holder.mem_fraction": 0.68,
+        "holder.max_slots": 0,
+        "holder.cpu_bytes": 1073741824,
+        "plan.cuda_graph": "required",
+        "plan.graph_buckets": [],
+        "plan.graph_memory_bytes": 1073741824,
+        "alloc.states": [
+          {
+            "kind": "gdn.slots",
+            "layer": 0,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 1,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 2,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 3,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 4,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 5,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 6,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 7,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 8,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 9,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 10,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 11,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 12,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 13,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 14,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 15,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 16,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 17,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 18,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 19,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 20,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 21,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 22,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 23,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          }
+        ],
+        "model.dtype": "bf16",
+        "state.gdn.ssm_dtype": "auto",
+        "state.gdn.conv_dtype": "bf16",
+        "model.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.pages": 2048,
+        "state.gdn.slots": 64,
+        "policy.mixed_chunk": true
+      },
+      "plan": {
+        "cuda_graph": {
+          "buckets": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "idle_experts": false,
+          "kept_bytes": 65011712,
+          "mode": "required",
+          "reason": "",
+          "seconds": {
+            "1": 0.083,
+            "2": 0.036,
+            "4": 0.036,
+            "8": 0.04
+          }
+        },
+        "decode": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "device": [
+          "cuda",
+          "sm_89",
+          "cuda_graph"
+        ],
+        "graph": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "platform": "cuda_graph",
+        "prefill": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_extend@1": "flashinfer.attn.paged_extend@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.chunk_delta_rule@1": "triton.gdn.chunk_delta_rule@1",
+            "gdn.conv1d_fn@1": "triton.gdn.conv1d_fn@1",
+            "gdn.gating@1": "triton.gdn.gating@1"
+          }
+        },
+        "states": {
+          "gdn.slots": {
+            "conv": "bf16",
+            "temporal": "f32"
+          },
+          "kv.paged": {
+            "k": "bf16",
+            "page_size": 16,
+            "v": "bf16"
+          }
+        },
+        "verify": "disabled"
+      },
+      "role_tracebacks": {
+        "frontend": 0,
+        "sched": 0,
+        "worker": 0
+      },
+      "directory": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/e2e/qa-runs/round-1-4096mixed+ov_after-dirb"
+    }
+  ],
+  "poisson": [
+    {
+      "round": 0,
+      "arm": "C4",
+      "engine": {
+        "pid": 52509,
+        "url": "http://127.0.0.1:22750",
+        "model": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "recipe": "qwen38",
+        "served_model_name": "Qwen3.8-27B",
+        "source": "/root/autodl-tmp/rsinfer-ab/after-dirb",
+        "detached": false,
+        "started": 1796052637.2585979,
+        "control": "tcp://127.0.0.1:43079"
+      },
+      "config": {
+        "frontend.model": "Qwen3.8-27B",
+        "frontend.tokenizer_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.model_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.http_bind": "127.0.0.1",
+        "frontend.http_port": 22750,
+        "frontend.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "frontend.response_timeout_s": 180.0,
+        "sched.workers": [
+          {
+            "host": "host-a",
+            "role": "worker",
+            "index": 0
+          }
+        ],
+        "sched.domains": 1,
+        "sched.frontend_host": "host-a",
+        "sched.max_batch": 32,
+        "sched.token_budget": 4096,
+        "sched.overlap": true,
+        "alloc.radix_cache": true,
+        "spec.algorithm": "",
+        "spec.num_steps": 3,
+        "spec.eagle_topk": 1,
+        "spec.num_draft_tokens": 4,
+        "worker.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "weights.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.page_size": 16,
+        "state.kv.dtype": "auto",
+        "batch.max_rows": 32,
+        "batch.max_context_len": 6144,
+        "holder.mem_fraction": 0.72,
+        "holder.max_slots": 0,
+        "holder.cpu_bytes": 1073741824,
+        "plan.cuda_graph": "required",
+        "plan.graph_buckets": [],
+        "plan.graph_memory_bytes": 1073741824,
+        "alloc.states": [
+          {
+            "kind": "gdn.slots",
+            "layer": 0,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 1,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 2,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 3,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 4,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 5,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 6,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 7,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 8,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 9,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 10,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 11,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 12,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 13,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 14,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 15,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 16,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 17,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 18,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 19,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 20,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 21,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 22,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 23,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          }
+        ],
+        "model.dtype": "bf16",
+        "state.gdn.ssm_dtype": "auto",
+        "state.gdn.conv_dtype": "bf16",
+        "model.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.pages": 4096,
+        "state.gdn.slots": 128,
+        "policy.mixed_chunk": true
+      },
+      "plan": {
+        "cuda_graph": {
+          "buckets": [
+            1,
+            2,
+            4,
+            8,
+            12,
+            16,
+            24,
+            32
+          ],
+          "idle_experts": false,
+          "kept_bytes": 127926272,
+          "mode": "required",
+          "reason": "",
+          "seconds": {
+            "1": 0.081,
+            "12": 0.036,
+            "16": 0.038,
+            "2": 0.036,
+            "24": 0.04,
+            "32": 0.06,
+            "4": 0.036,
+            "8": 0.037
+          }
+        },
+        "decode": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "device": [
+          "cuda",
+          "sm_89",
+          "cuda_graph"
+        ],
+        "graph": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "platform": "cuda_graph",
+        "prefill": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_extend@1": "flashinfer.attn.paged_extend@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.chunk_delta_rule@1": "triton.gdn.chunk_delta_rule@1",
+            "gdn.conv1d_fn@1": "triton.gdn.conv1d_fn@1",
+            "gdn.gating@1": "triton.gdn.gating@1"
+          }
+        },
+        "states": {
+          "gdn.slots": {
+            "conv": "bf16",
+            "temporal": "f32"
+          },
+          "kv.paged": {
+            "k": "bf16",
+            "page_size": 16,
+            "v": "bf16"
+          }
+        },
+        "verify": "disabled"
+      },
+      "role_tracebacks": {
+        "frontend": 0,
+        "sched": 0,
+        "worker": 0
+      },
+      "directory": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/e2e/poisson-stress12-r0-C4-hjxaz5qb/run"
+    },
+    {
+      "round": 0,
+      "arm": "SyncFree",
+      "engine": {
+        "pid": 52766,
+        "url": "http://127.0.0.1:30936",
+        "model": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "recipe": "qwen38",
+        "served_model_name": "Qwen3.8-27B",
+        "source": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/final",
+        "detached": false,
+        "started": 1796052751.9643874,
+        "control": "tcp://127.0.0.1:33169"
+      },
+      "config": {
+        "frontend.model": "Qwen3.8-27B",
+        "frontend.tokenizer_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.model_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.http_bind": "127.0.0.1",
+        "frontend.http_port": 30936,
+        "frontend.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "frontend.response_timeout_s": 180.0,
+        "sched.workers": [
+          {
+            "host": "host-a",
+            "role": "worker",
+            "index": 0
+          }
+        ],
+        "sched.domains": 1,
+        "sched.frontend_host": "host-a",
+        "sched.max_batch": 32,
+        "sched.token_budget": 4096,
+        "sched.overlap": true,
+        "alloc.radix_cache": true,
+        "spec.algorithm": "",
+        "spec.num_steps": 3,
+        "spec.eagle_topk": 1,
+        "spec.num_draft_tokens": 4,
+        "worker.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "weights.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.page_size": 16,
+        "state.kv.dtype": "auto",
+        "batch.max_rows": 32,
+        "batch.max_context_len": 6144,
+        "holder.mem_fraction": 0.72,
+        "holder.max_slots": 0,
+        "holder.cpu_bytes": 1073741824,
+        "plan.cuda_graph": "required",
+        "plan.graph_buckets": [],
+        "plan.graph_memory_bytes": 1073741824,
+        "alloc.states": [
+          {
+            "kind": "gdn.slots",
+            "layer": 0,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 1,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 2,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 3,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 4,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 5,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 6,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 7,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 8,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 9,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 10,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 11,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 12,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 13,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 14,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 15,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 16,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 17,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 18,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 19,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 20,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 21,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 22,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 23,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          }
+        ],
+        "model.dtype": "bf16",
+        "state.gdn.ssm_dtype": "auto",
+        "state.gdn.conv_dtype": "bf16",
+        "model.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.pages": 4096,
+        "state.gdn.slots": 128,
+        "policy.mixed_chunk": true
+      },
+      "plan": {
+        "cuda_graph": {
+          "buckets": [
+            1,
+            2,
+            4,
+            8,
+            12,
+            16,
+            24,
+            32
+          ],
+          "idle_experts": false,
+          "kept_bytes": 127926272,
+          "mode": "required",
+          "reason": "",
+          "seconds": {
+            "1": 0.075,
+            "12": 0.034,
+            "16": 0.035,
+            "2": 0.033,
+            "24": 0.037,
+            "32": 0.056,
+            "4": 0.035,
+            "8": 0.034
+          }
+        },
+        "decode": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "device": [
+          "cuda",
+          "sm_89",
+          "cuda_graph"
+        ],
+        "graph": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "platform": "cuda_graph",
+        "prefill": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_extend@1": "flashinfer.attn.paged_extend@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.chunk_delta_rule@1": "triton.gdn.chunk_delta_rule@1",
+            "gdn.conv1d_fn@1": "triton.gdn.conv1d_fn@1",
+            "gdn.gating@1": "triton.gdn.gating@1"
+          }
+        },
+        "states": {
+          "gdn.slots": {
+            "conv": "bf16",
+            "temporal": "f32"
+          },
+          "kv.paged": {
+            "k": "bf16",
+            "page_size": 16,
+            "v": "bf16"
+          }
+        },
+        "verify": "disabled"
+      },
+      "role_tracebacks": {
+        "frontend": 0,
+        "sched": 0,
+        "worker": 0
+      },
+      "directory": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/e2e/poisson-stress12-r0-SyncFree-21703zp0/run"
+    },
+    {
+      "round": 1,
+      "arm": "SyncFree",
+      "engine": {
+        "pid": 53008,
+        "url": "http://127.0.0.1:21235",
+        "model": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "recipe": "qwen38",
+        "served_model_name": "Qwen3.8-27B",
+        "source": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/final",
+        "detached": false,
+        "started": 1796052864.5521252,
+        "control": "tcp://127.0.0.1:35545"
+      },
+      "config": {
+        "frontend.model": "Qwen3.8-27B",
+        "frontend.tokenizer_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.model_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.http_bind": "127.0.0.1",
+        "frontend.http_port": 21235,
+        "frontend.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "frontend.response_timeout_s": 180.0,
+        "sched.workers": [
+          {
+            "host": "host-a",
+            "role": "worker",
+            "index": 0
+          }
+        ],
+        "sched.domains": 1,
+        "sched.frontend_host": "host-a",
+        "sched.max_batch": 32,
+        "sched.token_budget": 4096,
+        "sched.overlap": true,
+        "alloc.radix_cache": true,
+        "spec.algorithm": "",
+        "spec.num_steps": 3,
+        "spec.eagle_topk": 1,
+        "spec.num_draft_tokens": 4,
+        "worker.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "weights.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.page_size": 16,
+        "state.kv.dtype": "auto",
+        "batch.max_rows": 32,
+        "batch.max_context_len": 6144,
+        "holder.mem_fraction": 0.72,
+        "holder.max_slots": 0,
+        "holder.cpu_bytes": 1073741824,
+        "plan.cuda_graph": "required",
+        "plan.graph_buckets": [],
+        "plan.graph_memory_bytes": 1073741824,
+        "alloc.states": [
+          {
+            "kind": "gdn.slots",
+            "layer": 0,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 1,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 2,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 3,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 4,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 5,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 6,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 7,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 8,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 9,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 10,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 11,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 12,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 13,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 14,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 15,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 16,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 17,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 18,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 19,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 20,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 21,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 22,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 23,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          }
+        ],
+        "model.dtype": "bf16",
+        "state.gdn.ssm_dtype": "auto",
+        "state.gdn.conv_dtype": "bf16",
+        "model.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.pages": 4096,
+        "state.gdn.slots": 128,
+        "policy.mixed_chunk": true
+      },
+      "plan": {
+        "cuda_graph": {
+          "buckets": [
+            1,
+            2,
+            4,
+            8,
+            12,
+            16,
+            24,
+            32
+          ],
+          "idle_experts": false,
+          "kept_bytes": 127926272,
+          "mode": "required",
+          "reason": "",
+          "seconds": {
+            "1": 0.077,
+            "12": 0.036,
+            "16": 0.037,
+            "2": 0.035,
+            "24": 0.039,
+            "32": 0.056,
+            "4": 0.034,
+            "8": 0.036
+          }
+        },
+        "decode": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "device": [
+          "cuda",
+          "sm_89",
+          "cuda_graph"
+        ],
+        "graph": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "platform": "cuda_graph",
+        "prefill": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_extend@1": "flashinfer.attn.paged_extend@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.chunk_delta_rule@1": "triton.gdn.chunk_delta_rule@1",
+            "gdn.conv1d_fn@1": "triton.gdn.conv1d_fn@1",
+            "gdn.gating@1": "triton.gdn.gating@1"
+          }
+        },
+        "states": {
+          "gdn.slots": {
+            "conv": "bf16",
+            "temporal": "f32"
+          },
+          "kv.paged": {
+            "k": "bf16",
+            "page_size": 16,
+            "v": "bf16"
+          }
+        },
+        "verify": "disabled"
+      },
+      "role_tracebacks": {
+        "frontend": 0,
+        "sched": 0,
+        "worker": 0
+      },
+      "directory": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/e2e/poisson-stress12-r1-SyncFree-xu8w5cro/run"
+    },
+    {
+      "round": 1,
+      "arm": "C4",
+      "engine": {
+        "pid": 53187,
+        "url": "http://127.0.0.1:22576",
+        "model": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "recipe": "qwen38",
+        "served_model_name": "Qwen3.8-27B",
+        "source": "/root/autodl-tmp/rsinfer-ab/after-dirb",
+        "detached": false,
+        "started": 1796052979.1445508,
+        "control": "tcp://127.0.0.1:33859"
+      },
+      "config": {
+        "frontend.model": "Qwen3.8-27B",
+        "frontend.tokenizer_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.model_path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "frontend.http_bind": "127.0.0.1",
+        "frontend.http_port": 22576,
+        "frontend.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "frontend.response_timeout_s": 180.0,
+        "sched.workers": [
+          {
+            "host": "host-a",
+            "role": "worker",
+            "index": 0
+          }
+        ],
+        "sched.domains": 1,
+        "sched.frontend_host": "host-a",
+        "sched.max_batch": 32,
+        "sched.token_budget": 4096,
+        "sched.overlap": true,
+        "alloc.radix_cache": true,
+        "spec.algorithm": "",
+        "spec.num_steps": 3,
+        "spec.eagle_topk": 1,
+        "spec.num_draft_tokens": 4,
+        "worker.scheduler": {
+          "host": "host-a",
+          "role": "sched",
+          "index": 0
+        },
+        "weights.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.page_size": 16,
+        "state.kv.dtype": "auto",
+        "batch.max_rows": 32,
+        "batch.max_context_len": 6144,
+        "holder.mem_fraction": 0.72,
+        "holder.max_slots": 0,
+        "holder.cpu_bytes": 1073741824,
+        "plan.cuda_graph": "required",
+        "plan.graph_buckets": [],
+        "plan.graph_memory_bytes": 1073741824,
+        "alloc.states": [
+          {
+            "kind": "gdn.slots",
+            "layer": 0,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 1,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 2,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 3,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 4,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 5,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 6,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 7,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 8,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 9,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 10,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 11,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 12,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 13,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 14,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 15,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 16,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 17,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 18,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 19,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 20,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 21,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "gdn.slots",
+            "layer": 22,
+            "tensors": {
+              "conv": [
+                [
+                  6144,
+                  3
+                ],
+                "bf16"
+              ],
+              "temporal": [
+                [
+                  16,
+                  128,
+                  128
+                ],
+                "f32"
+              ]
+            },
+            "lifetime": "slot",
+            "tokens_per_item": 0,
+            "snapshot_every": 0
+          },
+          {
+            "kind": "kv.paged",
+            "layer": 23,
+            "tensors": {
+              "k": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ],
+              "v": [
+                [
+                  16,
+                  2,
+                  256
+                ],
+                "bf16"
+              ]
+            },
+            "lifetime": "request",
+            "tokens_per_item": 16,
+            "snapshot_every": 0
+          }
+        ],
+        "model.dtype": "bf16",
+        "state.gdn.ssm_dtype": "auto",
+        "state.gdn.conv_dtype": "bf16",
+        "model.path": "/root/autodl-tmp/rsinfer-ab/qwen35-2b",
+        "state.kv.pages": 4096,
+        "state.gdn.slots": 128,
+        "policy.mixed_chunk": true
+      },
+      "plan": {
+        "cuda_graph": {
+          "buckets": [
+            1,
+            2,
+            4,
+            8,
+            12,
+            16,
+            24,
+            32
+          ],
+          "idle_experts": false,
+          "kept_bytes": 127926272,
+          "mode": "required",
+          "reason": "",
+          "seconds": {
+            "1": 0.077,
+            "12": 0.035,
+            "16": 0.035,
+            "2": 0.033,
+            "24": 0.037,
+            "32": 0.058,
+            "4": 0.035,
+            "8": 0.06
+          }
+        },
+        "decode": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "device": [
+          "cuda",
+          "sm_89",
+          "cuda_graph"
+        ],
+        "graph": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_decode@1": "flashinfer.attn.paged_decode@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.packed_decode@1": "triton.gdn.packed_decode@1",
+            "gdn.qkvzba_conv1d_update@1": "triton.gdn.qkvzba_conv1d_update@1",
+            "gdn.track_states@1": "triton.gdn.track_states@1"
+          }
+        },
+        "platform": "cuda_graph",
+        "prefill": {
+          "layers.attn@1": {
+            "attn.kv_indices@1": "triton.attn.kv_indices@1",
+            "attn.paged_extend@1": "flashinfer.attn.paged_extend@1",
+            "backend": "auto",
+            "kv.store@1": "cuda.kv.store@1"
+          },
+          "layers.gdn@1": {
+            "backend": "auto",
+            "gdn.chunk_delta_rule@1": "triton.gdn.chunk_delta_rule@1",
+            "gdn.conv1d_fn@1": "triton.gdn.conv1d_fn@1",
+            "gdn.gating@1": "triton.gdn.gating@1"
+          }
+        },
+        "states": {
+          "gdn.slots": {
+            "conv": "bf16",
+            "temporal": "f32"
+          },
+          "kv.paged": {
+            "k": "bf16",
+            "page_size": 16,
+            "v": "bf16"
+          }
+        },
+        "verify": "disabled"
+      },
+      "role_tracebacks": {
+        "frontend": 0,
+        "sched": 0,
+        "worker": 0
+      },
+      "directory": "/root/autodl-tmp/rsinfer-ab/prefill-sync-20261130/e2e/poisson-stress12-r1-C4-vv_0p8kx/run"
+    }
+  ]
+}

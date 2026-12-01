@@ -114,15 +114,16 @@ async def replay(url, trace):
         return dict(requests=rows, health_status=health.status_code, model=model)
 
 
-def serve_args(root, variant):
-    args = ["--source", str(root / SOURCES[variant]), "--model", str(root / "qwen35-2b"),
+def serve_args(root, variant, candidate_source=None):
+    source = candidate_source if variant == "SyncFree" else SOURCES[variant]
+    args = ["--source", str(root / source), "--model", str(root / "qwen35-2b"),
             "--device", "cuda", "--dtype", "bf16", "--conv-dtype", "bf16", "--cuda-graph", "required",
             "--max-rows", "32", "--max-context", "6144", "--page-size", "16",
             "--set", "state.kv.pages=4096", "--set", "state.gdn.slots=128",
             "--mem-fraction", "0.72", "--timeout", "180",
             "--token-budget", "2048" if variant == "B0" else "4096"]
     if variant != "B0":
-        args.extend(["--overlap", "--set", f"policy.mixed_chunk={'true' if variant == 'C4' else 'false'}"])
+        args.extend(["--overlap", "--set", f"policy.mixed_chunk={'true' if variant in ('C4', 'SyncFree') else 'false'}"])
     return args
 
 
@@ -132,6 +133,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--load", choices=RATES, required=True)
     parser.add_argument("--seed", type=int, default=20261129)
+    parser.add_argument("--compare-c4", metavar="SOURCE", help="compare C4 against another source with identical C4 settings")
     parser.add_argument("--preview", action="store_true", help="print trace statistics without starting a server")
     args = parser.parse_args()
     root, output = args.root.resolve(), args.output.resolve()
@@ -147,19 +149,26 @@ def main():
     path = output / f"poisson-{args.load}.json"
     raw = dict(load=args.load, rate=rate, seed=args.seed, duration_s=DURATION, window_s=WINDOW,
                trace_sha256=trace_hash, trace=manifest, runs=[])
+    if args.compare_c4:
+        raw["candidate_source"] = str((root / args.compare_c4).resolve())
     if path.exists():
         raw = json.loads(path.read_text())
+        expected_source = str((root / args.compare_c4).resolve()) if args.compare_c4 else None
+        if raw.get("candidate_source") != expected_source:
+            raise ValueError(f"{path} belongs to a different source comparison")
         if raw["trace_sha256"] != trace_hash or tuple(raw["window_s"]) != WINDOW:
             raise ValueError(f"{path} has a different trace or observation window")
     completed = {(r["round"], r["variant"]) for r in raw["runs"]}
     if any(row.get("error") for run in raw["runs"] for row in run["requests"]):
         raise ValueError(f"{path} contains a failed run; preserve it and use a fresh output directory")
     orders = (("B1", "C4"), ("C4", "B1")) if args.load == "stress12" else ORDERS
+    if args.compare_c4:
+        orders = (("C4", "SyncFree"), ("SyncFree", "C4"))
     for iteration, order in enumerate(orders):
         for variant in order:
             if (iteration, variant) in completed:
                 continue
-            launch = serve_args(root, variant)
+            launch = serve_args(root, variant, args.compare_c4)
             run_dir = Path(tempfile.mkdtemp(prefix=f"poisson-{args.load}-r{iteration}-{variant}-", dir=output)) / "run"
             print(run_dir, flush=True)
             with served(run_dir, *launch, ready_s=450) as url:

@@ -1,0 +1,17 @@
+pyright 1.1.414
+0 errors, 0 warnings, 0 informations
+Completed in 28.478sec
+
+Analysis stats
+Total files parsed and bound: 4349
+Total files checked: 452
+
+Timing stats
+Find Source Files:    0.03sec
+Read Source Files:    0.47sec
+Tokenize:             2.63sec
+Parse:                2.94sec
+Resolve Imports:      0.71sec
+Bind:                 8.81sec
+Check:                16.82sec
+Detect Cycles:        0sec
