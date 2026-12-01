@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: control apply caching and dependency planning.
 """core.deps (doc/specs/control-plane.md §4): one rule of the action ladder at a time, on small trees.
 
 Also context.md §6 tests 2 (live key: in place with a hook, reload without), 3 (plan key: rebuild
@@ -6,27 +7,36 @@ what was recorded from it) and 4 (startup key: reload only its readers).
 
 from __future__ import annotations
 
+import asyncio
 import json
+from collections import OrderedDict
+from collections.abc import Generator
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from unittest.mock import Mock, patch
 
 from msgspec.structs import replace
 
 from core.change.blobs import content_hash
+from core.change.coordinator import PlanInput
 from core.change.state import IdentityManifest
 from core.change.types import ActionPlan, ChangeMeta, ChangeSet, ProcActions, StateRequest, UnitAction, WhenBusy
 from core.common.framework import FrameworkModules
 from core.common.ids import HostId, Identity, ProcId, UnitId
 from core.common.manifest import parse_manifest
-from core.common.result import Failed
-from core.deps.planner import FORCE_DRAIN_S, World, plan
+from core.common.result import Failed, Ok
+from core.deps.planner import FORCE_DRAIN_S, ImportCache, World, _Planner, plan
+from core.deps.unit import Planner
 from core.sourcetree import read_tree
 from core.supervisor import HostSpec, Mesh, RankPlacement, RoleSpec, Topology
 from core.supervisor.topology import desired_procs
-from core.supervisor.protocol import ProcIntrospection, ReadRecord, UnitBrief
+from core.supervisor.protocol import Introspect, ProcIntrospection, ReadRecord, UnitBrief
+from core.supervisor.supervisor import ProcStatus
 from tests.framework.support import manifest_toml, write_tree
 from unit.runtime import DerivedArtifact, InstanceState
+from unit.runtime.imports import ImportGraph, imports_of
 
 H = HostId("h")
 W0 = ProcId(H, "worker", 0)
@@ -65,7 +75,7 @@ class Case:
     meta: ChangeMeta = field(default_factory=ChangeMeta)
     artifacts: list[DerivedArtifact] | None = None
 
-    def plan(self) -> ActionPlan | Failed:
+    def world(self) -> World:
         base_root = write_tree(self.tmp / "base" / "engine", self.base)
         new_root = write_tree(self.tmp / "new" / "engine", self.new)
         base = IdentityManifest(files=_hashes(base_root), topology=topology())
@@ -80,8 +90,11 @@ class Case:
             artifacts=self.artifacts if self.artifacts is not None else
                       [DerivedArtifact(UnitId("pkg.a"), "g", "pkg.rebuild", ["pkg.plan"], [])],
             config=dict(CURRENT))
-        r = plan(World(cs, base, new, read_tree(base_root), read_tree(new_root), {W0: intro}, None,
-                       FrameworkModules.default()))
+        return World(cs, base, new, read_tree(base_root), read_tree(new_root), {W0: intro}, None,
+                     FrameworkModules.default())
+
+    def plan(self) -> ActionPlan | Failed:
+        r = plan(self.world())
         return r if isinstance(r, Failed) else r.value
 
 
@@ -435,3 +448,112 @@ def test_the_same_inputs_give_the_same_plan(tmp_path: Path) -> None:
     a = Case(tmp_path / "1", config={"pkg.plan": 16, "pkg.live": 2}).plan()
     b = Case(tmp_path / "2", config={"pkg.plan": 16, "pkg.live": 2}).plan()
     assert a == b
+
+
+def test_config_plan_equals_eager_graphs_without_reading_imports(tmp_path: Path) -> None:
+    case = Case(tmp_path, config={"pkg.plan": 16, "pkg.live": 5})
+    # Evaluate the previous closure-based code-change predicate for every staying unit.
+    def eager_changed(p: _Planner, uid: UnitId) -> bool:
+        new = p.w.new_tree.units[uid].manifest.unit
+        old = p.base_tree.units[uid].manifest.unit
+        assert new == old and not new.build
+        reachable = p.new_graph.imports_closure([new.entry_module]) | p.base_graph.imports_closure([old.entry_module])
+        return bool(reachable & p.changed)
+
+    with patch.object(_Planner, "code_changed", eager_changed), \
+            patch("core.deps.planner.ImportGraph", wraps=ImportGraph) as graphs:
+        expected = case.plan()
+        assert graphs.call_count == 2
+    with patch.object(_Planner, "_graph", side_effect=AssertionError("config change built a graph")):
+        assert case.plan() == expected
+
+
+def test_import_cache_tracks_changed_imports_across_snapshots(tmp_path: Path) -> None:
+    imports: ImportCache = OrderedDict()
+    first = {**BASE, "pkg/lib.py": "# edited library\n"}
+    second = {**first, "pkg/a/unit.py": "from . import helper\nfrom pkg import lib\nclass Unit: pass\n"}
+    third = {**second, "pkg/lib.py": "# edited again\n"}
+    for i, (base, new, reloads) in enumerate(((BASE, first, ["pkg.b"]), (first, second, ["pkg.a"]),
+                                               (second, third, ["pkg.a", "pkg.b"]))):
+        case = Case(tmp_path / str(i), base=base, new=new)
+        expected = case.plan()
+        assert reloaded(only(expected)) == reloads
+        with patch("core.deps.planner.imports_of", wraps=imports_of) as read:
+            result = plan(case.world(), imports)
+            assert isinstance(result, Ok) and result.value == expected
+            if i:
+                assert read.call_count == 1
+                assert read.call_args.args[1] == ("pkg.a.unit" if i == 1 else "pkg.lib")
+
+
+def test_config_plans_share_a_pinned_tree_and_reopen_pruned_snapshots(tmp_path: Path) -> None:
+    case = Case(tmp_path, config={"pkg.live": 5})
+    world = case.world()
+    expected = case.plan()
+    root = world.new_tree.root
+    pins: list[Path] = []
+
+    @contextmanager
+    def analysing(files: dict[str, str]) -> Generator[Path]:
+        assert files == world.new.files and root.is_dir()
+        pins.append(root)
+        try:
+            yield root
+        finally:
+            pins.pop()
+
+    async def introspect(proc: ProcId, msg: Introspect) -> Ok[ProcIntrospection]:
+        assert pins == [root] and isinstance(msg, Introspect)
+        return Ok(world.running[proc])
+
+    host = Mock()
+    host.analysing.side_effect = analysing
+    host.introspect_self.return_value = None
+    planner = Planner(host, Mock(call=introspect))
+    inp = PlanInput(world.cs, Identity("b"), world.base, world.new, [ProcStatus(W0, "RUNNING", Identity("b"), [])])
+    with patch("core.deps.unit.read_tree", wraps=read_tree) as scan:
+        for _ in range(2):
+            result = asyncio.run(planner.plan(inp))
+            assert isinstance(result, Ok) and result.value == expected and pins == []
+        assert scan.call_count == 1 and host.analysing.call_count == 2
+        # A host may rematerialize the same bytes at a different path after eviction.
+        root = root.rename(tmp_path / "restored-engine")
+        result = asyncio.run(planner.plan(inp))
+        assert isinstance(result, Ok) and result.value == expected
+        assert scan.call_args.args == (root,) and scan.call_count == 2 and pins == []
+
+
+def test_returned_unit_specs_do_not_expose_cached_manifests(tmp_path: Path) -> None:
+    case = Case(tmp_path)
+    world = case.world()
+    host = Mock()
+    host.analysing.return_value = nullcontext(world.new_tree.root)
+    host.introspect_self.return_value = None
+
+    planner = Planner(host, Mock())
+    # No running workers: both plans contain a full ProcessPlan to spawn one.
+    inp = PlanInput(world.cs, Identity("b"), world.base, world.new, [])
+    first = asyncio.run(planner.plan(inp))
+    assert isinstance(first, Ok)
+    first.value.spawn[0].units[0].manifest.provides.services.clear()
+    second = asyncio.run(planner.plan(inp))
+    assert isinstance(second, Ok) and second.value.spawn[0].units[0].manifest.provides.services == ["pkg.a@1"]
+
+
+def test_tree_ownership_follows_the_nearest_accepted_manifest(tmp_path: Path) -> None:
+    files = {"lib.py": "", "pkg/unit.toml": manifest_toml("outer", "pkg.unit:Unit"), "pkg/unit.py": "",
+             "pkg/nested/unit.toml": manifest_toml("inner", "pkg.nested.unit:Unit"), "pkg/nested/unit.py": "",
+             "pkg/other/code.py": "", "z/unit.toml": manifest_toml("inner", "z.unit:Unit"), "z/unit.py": ""}
+    root = write_tree(tmp_path / "engine", files)
+    expected = {
+        "outer": ["pkg", "pkg.other", "pkg.other.code", "pkg.unit"],
+        "inner": ["pkg.nested", "pkg.nested.unit"],
+    }
+    for root_unit in (False, True):
+        if root_unit:
+            (root / "unit.toml").write_text(manifest_toml("root", "lib:Unit"))
+            expected["root"] = ["lib", "z", "z.unit"]
+        tree = read_tree(root)
+        assert [(d.subject, d.code) for d in tree.errors] == [("inner", "manifest.duplicate_unit")]
+        assert {uid: s.modules for uid, s in tree.units.items()} == expected
+        assert tree.owner == {module: uid for uid, modules in expected.items() for module in modules}

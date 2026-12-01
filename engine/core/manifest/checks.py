@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: control apply caching and dependency planning.
 """Static checks of an engine source tree (doc/specs/control-plane.md §3).
 
 Everything here reads files; nothing imports or runs unit code. The rules are
@@ -8,7 +9,9 @@ the cross-checks between what a unit declares and what its code does.
 from __future__ import annotations
 
 import ast
+from collections import OrderedDict
 from collections.abc import Mapping
+from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
 
@@ -36,13 +39,58 @@ READ_METHODS = frozenset({"get", "peek"})
 must still be declared."""
 
 
-def check_tree(root: Path, topology: Topology | None, framework: FrameworkModules
+@dataclass(frozen=True)
+class _ModuleFacts:
+    config_keys: frozenset[str]
+    imports: frozenset[str]
+    mutable_names: tuple[str, ...]
+    globals: tuple[str, ...]
+    calls_graph: bool
+
+
+class ModuleCache:
+    """Cache only file-local facts. Import resolution, ownership and manifest rules run per tree."""
+
+    def __init__(self) -> None:
+        self._facts: OrderedDict[tuple[str, str, bool, bool, bool], _ModuleFacts] = OrderedDict()
+
+    def read(self, path: Path, module: str, owned: bool, framework: bool, digest: str | None) -> _ModuleFacts:
+        if digest is None:
+            return _analyse_file(path, module, owned, framework)
+        key = (module, digest, path.name == "__init__.py", owned, framework)
+        if key in self._facts:
+            self._facts.move_to_end(key)
+            return self._facts[key]
+        facts = _analyse_file(path, module, owned, framework)
+        self._facts[key] = facts
+        if len(self._facts) > 2048:
+            self._facts.popitem(last=False)
+        return facts
+
+
+def _analyse_file(path: Path, module: str, owned: bool, framework: bool) -> _ModuleFacts:
+    mod = ast.parse(path.read_bytes(), filename=str(path))
+    mutable_names: list[str] = []
+    globals_: list[str] = []
+    if not framework:
+        for node in mod.body:
+            target, value = _assignment(node)
+            if target is not None and value is not None and not target.startswith("__") and _mutable(value):
+                mutable_names.append(target)
+        globals_ = [", ".join(node.names) for node in ast.walk(mod) if isinstance(node, ast.Global)]
+    return _ModuleFacts(frozenset(_config_keys(mod)) if owned else frozenset(),
+                        imports_of(path, module, path.name == "__init__.py") if owned else frozenset(),
+                        tuple(mutable_names), tuple(globals_), owned and not framework and _calls_graph(mod))
+
+
+def check_tree(root: Path, topology: Topology | None, framework: FrameworkModules,
+               modules: ModuleCache | None = None, hashes: Mapping[str, str] | None = None
                ) -> tuple[list[Diagnostic], list[Diagnostic]]:
     """Errors (nothing may run) and warnings."""
     tree = read_tree(root)
     errors = list(tree.errors)
     warnings: list[Diagnostic] = []
-    parsed = _parse_all(tree, errors)
+    parsed = _parse_all(tree, framework, modules or ModuleCache(), hashes or {}, errors)
     _entries(tree, errors)
     _config(tree, parsed, errors, warnings)
     _roles(tree, topology, errors)
@@ -52,15 +100,18 @@ def check_tree(root: Path, topology: Topology | None, framework: FrameworkModule
     return errors, warnings
 
 
-def _parse_all(tree: Tree, errors: list[Diagnostic]) -> dict[str, ast.Module]:
-    """Every module's syntax tree. A module that does not parse is an error, and the checks that
+def _parse_all(tree: Tree, framework: FrameworkModules, modules: ModuleCache,
+               hashes: Mapping[str, str], errors: list[Diagnostic]) -> dict[str, _ModuleFacts]:
+    """Facts extracted from each module. A module that does not parse is an error, and the checks that
     read code skip it: they cannot tell what it imports or reads."""
-    out: dict[str, ast.Module] = {}
+    out: dict[str, _ModuleFacts] = {}
     for module, path in sorted(tree.modules.items()):
+        rel = path.relative_to(tree.root).as_posix()
         try:
-            out[module] = ast.parse(path.read_bytes(), filename=str(path))
+            out[module] = modules.read(path, module, module in tree.owner, framework.contains(module),
+                                       hashes.get("engine/" + rel))
         except (SyntaxError, ValueError) as e:  # ValueError: undecodable source
-            where = f"{path.relative_to(tree.root).as_posix()}"
+            where = rel
             if isinstance(e, SyntaxError) and e.lineno is not None:
                 where += f", line {e.lineno}"
             reason = e.msg if isinstance(e, SyntaxError) else str(e)
@@ -85,7 +136,7 @@ def _entries(tree: Tree, errors: list[Diagnostic]) -> None:
                                code="manifest.cross_unit_import", hint="a unit builds with its own code"))
 
 
-def _config(tree: Tree, parsed: Mapping[str, ast.Module], errors: list[Diagnostic],
+def _config(tree: Tree, parsed: Mapping[str, _ModuleFacts], errors: list[Diagnostic],
             warnings: list[Diagnostic]) -> None:
     owners: dict[str, list[UnitId]] = {}
     for uid, s in tree.units.items():
@@ -104,7 +155,7 @@ def _config(tree: Tree, parsed: Mapping[str, ast.Module], errors: list[Diagnosti
         used: set[str] = set()
         for module in s.modules:
             if module in parsed:
-                used |= _config_keys(parsed[module])
+                used.update(parsed[module].config_keys)
         for key in sorted(used - readable):
             errors.append(diag(COMPONENT, "config", f"code reads {key!r}, which its manifest does not declare",
                                subject=uid, code="manifest.read_not_declared",
@@ -161,13 +212,12 @@ def _roles(tree: Tree, topology: Topology | None, errors: list[Diagnostic]) -> N
                                        hint="it would wait in PENDING forever"))
 
 
-def _imports(tree: Tree, parsed: Mapping[str, ast.Module], framework: FrameworkModules,
+def _imports(tree: Tree, parsed: Mapping[str, _ModuleFacts], framework: FrameworkModules,
              errors: list[Diagnostic]) -> None:
     for module, uid in sorted(tree.owner.items()):
         if module not in parsed:
             continue
-        path = tree.modules[module]
-        for name in sorted(imports_of(path, module, path.name == "__init__.py")):
+        for name in sorted(parsed[module].imports):
             target = _resolve(name, tree.modules)
             if target is None or framework.contains(target):
                 continue
@@ -189,26 +239,23 @@ def _resolve(name: str, modules: dict[str, Path]) -> str | None:
     return None
 
 
-def _modules(tree: Tree, parsed: Mapping[str, ast.Module], framework: FrameworkModules,
+def _modules(tree: Tree, parsed: Mapping[str, _ModuleFacts], framework: FrameworkModules,
              errors: list[Diagnostic]) -> None:
     for module, mod in sorted(parsed.items()):
         if framework.contains(module):
             continue
         uid = tree.owner.get(module)
         subject = uid or module
-        for node in mod.body:
-            target, value = _assignment(node)
-            if target is not None and value is not None and not target.startswith("__") and _mutable(value):
-                errors.append(diag(COMPONENT, "rules", f"{module}: module-level {target!r} is mutable", subject=subject,
-                                   code="manifest.mutable_global",
-                                   hint="keep it on the instance, or in a state unit if it must survive a reload; "
-                                        "constants can be tuples, frozensets or MappingProxyType"))
-        for node in ast.walk(mod):
-            if isinstance(node, ast.Global):
-                errors.append(diag(COMPONENT, "rules", f"{module}: 'global {', '.join(node.names)}'",
-                                   subject=subject, code="manifest.mutable_global"))
+        for target in mod.mutable_names:
+            errors.append(diag(COMPONENT, "rules", f"{module}: module-level {target!r} is mutable", subject=subject,
+                               code="manifest.mutable_global",
+                               hint="keep it on the instance, or in a state unit if it must survive a reload; "
+                                    "constants can be tuples, frozensets or MappingProxyType"))
+        for names in mod.globals:
+            errors.append(diag(COMPONENT, "rules", f"{module}: 'global {names}'",
+                               subject=subject, code="manifest.mutable_global"))
         captures = uid is not None and tree.units[uid].manifest.capabilities.captures_graph
-        if uid is not None and not captures and _calls_graph(mod):
+        if uid is not None and not captures and mod.calls_graph:
             errors.append(diag(COMPONENT, "rules", f"{module} calls platform.graph() but {uid} is not a plan unit",
                                subject=uid, code="manifest.graph_outside_plan",
                                hint="only units with capabilities.captures_graph record graphs"))

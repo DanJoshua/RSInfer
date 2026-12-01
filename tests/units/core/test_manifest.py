@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: control apply caching and dependency planning.
 """core.manifest (doc/specs/control-plane.md §3): static checks of a source tree, one rule at a time.
 
 Also platform.md §4 test 4 (only plan units record graphs) and context.md §6 test 5 (reads in the
@@ -6,14 +7,24 @@ code against the manifest), which needed this unit.
 
 from __future__ import annotations
 
+import ast
+import asyncio
+from contextlib import nullcontext
 from pathlib import Path
 from typing import Any
+from unittest.mock import Mock, patch
 
 import pytest
+from msgspec.structs import replace
 
+from core.change.blobs import content_hash
+from core.change.coordinator import PlanInput
+from core.change.state import IdentityManifest
+from core.change.types import ChangeSet
 from core.common.framework import FrameworkModules
-from core.common.ids import HostId, UnitId
+from core.common.ids import HostId, Identity, UnitId
 from core.manifest.checks import check_tree
+from core.manifest.unit import Checker
 from core.supervisor import HostSpec, Mesh, RankPlacement, RoleSpec, Topology
 from tests.framework.support import manifest_toml, write_tree
 
@@ -138,3 +149,55 @@ def test_code_that_does_not_parse_is_reported_with_its_line_and_checked_no_furth
                                                      ("manifest.syntax_error", "pkg.lib")]
     assert "pkg/b/unit.py, line 3" in errors[0].reason and "pkg/lib.py, line 1" in errors[1].reason
     assert warnings == []
+
+
+def _candidate(root: Path) -> PlanInput:
+    files = {"engine/" + path.relative_to(root).as_posix(): content_hash(path.read_bytes())
+             for path in root.rglob("*") if path.is_file()}
+    manifest = IdentityManifest(files, topology=TOPO)
+    identity = Identity("base")
+    return PlanInput(ChangeSet(identity), identity, manifest, manifest, [])
+
+
+def test_checker_cache_uses_files_and_topology_and_copies_diagnostics(tmp_path: Path) -> None:
+    no_read = USER.replace('        self.k = config["pkg.k"]\n', "")
+    root = write_tree(tmp_path / "engine", change(**{"pkg/b/unit.py": no_read}))
+    inp = _candidate(root)
+    host = Mock()
+    host.analysing.return_value = nullcontext(root)
+    checker = Checker(host)
+    first = asyncio.run(checker.check(inp))
+    assert first.ok and [d.code for d in first.diagnostics] == ["manifest.unused_read"]
+    first.diagnostics.clear()
+
+    config_only = replace(inp.new, files=dict(reversed(inp.new.files.items())), config={"pkg.k": 2})
+    again = asyncio.run(checker.check(replace(inp, new=config_only)))
+    assert again.ok and [d.code for d in again.diagnostics] == ["manifest.unused_read"]
+    host.analysing.assert_called_once()
+
+    bad_role = replace(TOPO, roles=[RoleSpec("sched", [UnitId("pkg.a")], hosts=[HostId("h")])])
+    wrong = replace(inp, new=replace(inp.new, topology=bad_role))
+    result = asyncio.run(checker.check(wrong))
+    assert not result.ok and [d.code for d in result.diagnostics] == ["manifest.wrong_role", "manifest.unused_read"]
+    result.diagnostics.clear()
+    assert len(asyncio.run(checker.check(wrong)).diagnostics) == 2
+    assert host.analysing.call_count == 2
+
+
+def test_checker_reanalyses_only_the_changed_file_across_snapshots(tmp_path: Path) -> None:
+    host = Mock()
+    checker = Checker(host)
+    for n, (source, expected) in enumerate([
+        (USER, []), ("import pkg.a.unit\n" + USER, ["manifest.cross_unit_import"]),
+        (USER + "        syntax = (\n", ["manifest.syntax_error"]),
+    ]):
+        root = write_tree(tmp_path / str(n) / "engine", change(**{"pkg/b/unit.py": source}))
+        host.analysing.return_value = nullcontext(root)
+        inp = _candidate(root)
+        with (patch.object(ast, "parse", wraps=ast.parse) as parse,
+              patch.object(Path, "read_bytes", autospec=True, side_effect=Path.read_bytes) as read):
+            result = asyncio.run(checker.check(inp))
+        assert [d.code for d in result.diagnostics] == expected
+        if n:
+            assert {call.kwargs["filename"] for call in parse.call_args_list} == {str(root / "pkg/b/unit.py")}
+            assert {call.args[0] for call in read.call_args_list} == {root / "pkg/b/unit.py"}

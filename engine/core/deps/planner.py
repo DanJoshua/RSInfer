@@ -1,3 +1,4 @@
+# Modified 2026-12-01 by DanJoshua: control apply caching and dependency planning.
 """From a change-set to an action plan (doc/specs/control-plane.md §4).
 
 Answers "what must move because of this change, and how": the cheapest rung of
@@ -15,7 +16,9 @@ closes a door, and they stop taking requests themselves once empty (a scheduler 
 
 from __future__ import annotations
 
+from collections import OrderedDict
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Any
 
 import msgspec
@@ -27,10 +30,10 @@ from core.common.ids import ProcId, UnitId
 from core.common.manifest import ConfigKeyDecl, UnitSection
 from core.common.result import Diagnostic, Failed, Ok, Result, diag
 from core.context.config import config_entries
-from core.sourcetree import Tree, module_of
+from core.sourcetree import Tree, module_of, snapshot_hashes
 from core.supervisor.protocol import ProcIntrospection
 from core.supervisor.topology import DesiredProc, Topology, desired_procs
-from unit.runtime.imports import ImportGraph
+from unit.runtime.imports import ImportGraph, imports_of, parents
 from unit.runtime.types import ProcessPlan, ReloadPlan, UnitSpec
 
 COMPONENT = "core.deps"
@@ -58,7 +61,31 @@ class World:
     notes: list[str] = field(default_factory=list[str])
 
 
-def plan(w: World) -> Result[ActionPlan]:
+type ImportCache = OrderedDict[tuple[str, str], frozenset[str]]
+
+
+class _SnapshotGraph(ImportGraph):
+    """Reuse raw import names across snapshots. Edges are filtered against this snapshot's modules,
+    since the same import can acquire or lose its target without any change to the importer."""
+    def __init__(self, tree: Tree, files: dict[str, str], imports: ImportCache) -> None:
+        hashes = snapshot_hashes(files)
+        self.modules = tree.modules
+        self.edges = {}
+        for name, path in tree.modules.items():
+            rel = "engine/" + path.relative_to(tree.root).as_posix()
+            key = (rel, hashes[rel])  # relative path determines module name and package-ness
+            targets = imports.get(key)
+            if targets is None:
+                targets = imports_of(path, name, path.name == "__init__.py").union(parents(name))
+                imports[key] = targets
+                if len(imports) > 2048:
+                    imports.popitem(last=False)
+            else:
+                imports.move_to_end(key)
+            self.edges[name] = {t for t in targets if t in self.modules and t != name}
+
+
+def plan(w: World, imports: ImportCache | None = None) -> Result[ActionPlan]:
     topo = w.new.topology
     if topo is None:
         return Failed([diag(COMPONENT, "plan", "the system has no topology", code="deps.no_topology")])
@@ -76,7 +103,7 @@ def plan(w: World) -> Result[ActionPlan]:
     if bad:
         return Failed(bad)
 
-    p = _Planner(w, changed_paths, changed_modules)
+    p = _Planner(w, changed_paths, changed_modules, imports)
     old_topo = w.base.topology or topo
     want = _desired(w.new_tree, topo)
     had = _desired(w.base_tree, old_topo)
@@ -167,15 +194,30 @@ def _roots(unit: UnitSection) -> list[str]:
 
 
 class _Planner:
-    def __init__(self, w: World, changed_paths: list[str], changed_modules: list[str]) -> None:
+    def __init__(self, w: World, changed_paths: list[str], changed_modules: list[str],
+                 imports: ImportCache | None) -> None:
         assert w.base_tree is not None
         self.w = w
         self.base_tree = w.base_tree
         self.changed_paths = changed_paths
         self.changed = set(changed_modules)
-        self.new_graph = ImportGraph(w.new_tree.modules)
-        self.base_graph = ImportGraph(w.base_tree.modules)
+        self.imports = imports
         self.owners = _owners(w.new_tree)
+
+    def _graph(self, tree: Tree, files: dict[str, str]) -> ImportGraph:
+        if self.imports is None:
+            return ImportGraph(tree.modules)
+        return _SnapshotGraph(tree, files, self.imports)
+
+    @cached_property
+    def new_graph(self) -> ImportGraph:
+        return self._graph(self.w.new_tree, self.w.new.files)
+
+    @cached_property
+    def base_graph(self) -> ImportGraph:
+        if self.base_tree is self.w.new_tree:
+            return self.new_graph
+        return self._graph(self.base_tree, self.w.base.files)
 
     def binding(self, key: str) -> str:
         owner = self.owners.get(key)
@@ -190,12 +232,16 @@ class _Planner:
         new, old = self.w.new_tree.units.get(uid), self.base_tree.units.get(uid)
         if new is None or old is None or new.manifest != old.manifest:
             return True
+        if not self.changed:
+            return False
         closure = self.new_graph.imports_closure(_roots(new.manifest.unit)) | \
             self.base_graph.imports_closure(_roots(old.manifest.unit))
         return bool(closure & self.changed)
 
     def stageable(self, uid: UnitId) -> bool:
         """New units load during prepare unless they import a changed module (unit-runtime.md §6.3)."""
+        if not self.changed:
+            return True
         s = self.w.new_tree.units[uid]
         return not (self.new_graph.imports_closure([s.manifest.unit.entry_module]) & self.changed)
 
